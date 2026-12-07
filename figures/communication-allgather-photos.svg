@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="178" viewBox="0 0 540 178" role="img" aria-labelledby="title desc">
+  <title id="title">AllGather 拼出两本相同的相册</title>
+  <desc id="desc">0 号的输入是日出，1 号的输入是灯塔。操作后 0 号和 1 号的相册都依次包含日出和灯塔。</desc>
+  <style>
+    text { font: 19px system-ui, sans-serif; fill: #203d39; text-anchor: middle; }
+    .strong { font-weight: 700; }
+  </style>
+  <defs>
+    <g id="sunrise">
+      <rect width="94" height="42" rx="6" fill="#fbecd0"/>
+      <g fill="none" stroke="#875315" stroke-width="2.5" stroke-linecap="round">
+        <path d="M8 27h23M11 24a8 8 0 0 1 16 0M19 11V8m-9 8-2-2m20 2 2-2"/>
+      </g>
+      <text x="64" y="28">日出</text>
+    </g>
+    <g id="lighthouse">
+      <rect width="94" height="42" rx="6" fill="#dcecf4"/>
+      <g fill="none" stroke="#315e77" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M9 31h22M14 30l2-12h8l2 12M14 17h12l-6-6zM17 22h6"/>
+      </g>
+      <text x="64" y="28">灯塔</text>
+    </g>
+  </defs>
+  <rect width="540" height="178" rx="12" fill="#f7f8f4"/>
+  <text class="strong" x="143" y="30">各自拍到</text>
+  <text class="strong" x="400" y="30">各自收齐</text>
+  <text x="44" y="78">0 号</text><text x="44" y="140">1 号</text>
+  <use href="#sunrise" x="96" y="50"/><use href="#lighthouse" x="96" y="112"/>
+  <g stroke="#56736b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M205 71h60m-8-7 8 7-8 7M205 133h60m-8-7 8 7-8 7"/>
+  </g>
+  <use href="#sunrise" x="303" y="50"/><use href="#lighthouse" x="405" y="50"/>
+  <use href="#sunrise" x="303" y="112"/><use href="#lighthouse" x="405" y="112"/>
+</svg>

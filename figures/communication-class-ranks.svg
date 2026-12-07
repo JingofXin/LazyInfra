@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="194" viewBox="0 0 540 194" role="img" aria-labelledby="title desc">
+  <title id="title">同一位同学有全班编号和小组内编号</title>
+  <desc id="desc">全班共四人。第一组的小林、小乔全班编号为 0、1，组内编号为 0、1。第二组的小周、小叶全班编号为 2、3，组内编号重新从 0、1 开始。</desc>
+  <style>
+    text { font: 19px system-ui, sans-serif; fill: #203d39; text-anchor: middle; }
+    .strong { font-weight: 700; }
+    .label { font-size: 17px; fill: #48605b; }
+  </style>
+  <rect width="540" height="194" rx="12" fill="#f7f8f4"/>
+  <text class="strong" x="270" y="30">全班 4 人（world size = 4）</text>
+  <g transform="translate(10 43)">
+    <rect width="254" height="141" rx="8" fill="#fff" stroke="#b9cac5"/>
+    <text class="strong" x="127" y="26">第一组 · 主机 A</text>
+    <path d="M0 38h254" stroke="#c9d4d0"/>
+    <g class="label"><text x="42" y="61">同学</text><text x="125" y="61">全班号</text><text x="210" y="61">组内号</text></g>
+    <text x="42" y="94">小林</text><text x="125" y="94">0</text><text x="210" y="94">0</text>
+    <text x="42" y="126">小乔</text><text x="125" y="126">1</text><text x="210" y="126">1</text>
+  </g>
+  <g transform="translate(276 43)">
+    <rect width="254" height="141" rx="8" fill="#fff" stroke="#b9cac5"/>
+    <text class="strong" x="127" y="26">第二组 · 主机 B</text>
+    <path d="M0 38h254" stroke="#c9d4d0"/>
+    <g class="label"><text x="42" y="61">同学</text><text x="125" y="61">全班号</text><text x="210" y="61">组内号</text></g>
+    <rect x="6" y="70" width="242" height="34" rx="5" fill="#d9eee5"/>
+    <g class="strong"><text x="42" y="94">小周</text><text x="125" y="94">2</text><text x="210" y="94">0</text></g>
+    <text x="42" y="126">小叶</text><text x="125" y="126">3</text><text x="210" y="126">1</text>
+  </g>
+</svg>
