@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="580" height="390" viewBox="0 0 580 390" role="img" aria-labelledby="title desc">
-  <title id="title">四卡 Tree AllReduce，逐层归约再广播</title>
-  <desc id="desc">卡 1 和卡 0 合并为 7、1、1、7，卡 3 和卡 2 合并为 3、3、2、8。卡 2 将部分和发给卡 0，根求得 S 等于 10、4、3、15。广播先从卡 0 到卡 2，再从卡 0 到卡 1、卡 2 到卡 3。实线箭头表示发送，虚线表示数据留在本卡。</desc>
+  <title id="title">树形合分，两两相加再广播总分表</title>
+  <desc id="desc">每行依次记录小林、小周、小陈、小叶的分数。王、李两人求得前两题小计 15、14、15、9，张、赵两人求得后两题小计 17、12、14、11。两行合成总分表 S，依次为 32、26、29、20。王先发给张，再由王、张分别发给李、赵。</desc>
   <style>
     text { font: 18px system-ui, sans-serif; fill: #203e37; text-anchor: middle; }
     .heading { font-size: 19px; font-weight: 700; text-anchor: start; }
@@ -15,33 +15,33 @@
     </marker>
   </defs>
   <rect width="580" height="390" rx="12" fill="#f5f7f3"/>
-  <text class="heading" x="16" y="28">向根归约</text>
-  <path class="send" d="M265 23h31"/><text class="small" x="348" y="29">跨卡发送</text>
-  <path class="local" d="M419 23h31"/><text class="small" x="507" y="29">留在本卡</text>
+  <text class="heading" x="16" y="28">两两合分</text>
+  <path class="send" d="M265 23h31"/><text class="small" x="348" y="29">传给同事</text>
+  <path class="local" d="M419 23h31"/><text class="small" x="507" y="29">自己保留</text>
   <g fill="white" stroke="#b7c8c0">
     <rect x="10" y="41" width="128" height="55" rx="7"/><rect x="154" y="41" width="128" height="55" rx="7"/>
     <rect x="298" y="41" width="128" height="55" rx="7"/><rect x="442" y="41" width="128" height="55" rx="7"/>
   </g>
-  <text x="74" y="63">卡 0</text><text x="218" y="63">卡 1</text><text x="362" y="63">卡 2</text><text x="506" y="63">卡 3</text>
-  <text x="74" y="85">[4, 1, 0, 3]</text><text x="218" y="85">[3, 0, 1, 4]</text><text x="362" y="85">[2, 3, 1, 2]</text><text x="506" y="85">[1, 0, 1, 6]</text>
+  <text x="74" y="63">王 · 第一题</text><text x="218" y="63">李 · 第二题</text><text x="362" y="63">张 · 第三题</text><text x="506" y="63">赵 · 第四题</text>
+  <text x="74" y="85">[8, 6, 9, 5]</text><text x="218" y="85">[7, 8, 6, 4]</text><text x="362" y="85">[9, 7, 8, 6]</text><text x="506" y="85">[8, 5, 6, 5]</text>
   <path class="local" d="M74 96l66 32"/><path class="send" d="M218 96l-66 32"/>
   <path class="local" d="M362 96l66 32"/><path class="send" d="M506 96l-66 32"/>
   <g fill="#fcf0d9" stroke="#d7bd8a">
     <rect x="49" y="130" width="194" height="38" rx="7"/><rect x="337" y="130" width="194" height="38" rx="7"/>
   </g>
-  <text x="146" y="155">卡 0 · [7, 1, 1, 7]</text><text x="434" y="155">卡 2 · [3, 3, 2, 8]</text>
+  <text x="146" y="155">王 · [15, 14, 15, 9]</text><text x="434" y="155">张 · [17, 12, 14, 11]</text>
   <path class="local" d="M146 168l103 33"/><path class="send" d="M434 168l-103 33"/>
   <rect x="159" y="203" width="262" height="39" rx="7" fill="#cbe5d7" stroke="#85ad98"/>
-  <text class="sum" x="290" y="229">根卡 0 · S = [10, 4, 3, 15]</text>
-  <text class="heading" x="16" y="259">沿树广播</text>
+  <text class="sum" x="290" y="229">王 · 总分表 S = [32, 26, 29, 20]</text>
+  <text class="heading" x="16" y="259">传回总分表</text>
   <path class="local" d="M250 242l-104 32"/><path class="send" d="M330 242l104 32"/>
   <g fill="#dceee5" stroke="#a8c9b7">
     <rect x="96" y="276" width="100" height="31" rx="6"/><rect x="384" y="276" width="100" height="31" rx="6"/>
     <rect x="24" y="344" width="100" height="32" rx="6"/><rect x="168" y="344" width="100" height="32" rx="6"/>
     <rect x="312" y="344" width="100" height="32" rx="6"/><rect x="456" y="344" width="100" height="32" rx="6"/>
   </g>
-  <text x="146" y="298">卡 0 · S</text><text x="434" y="298">卡 2 · S</text>
+  <text x="146" y="298">王 · S</text><text x="434" y="298">张 · S</text>
   <path class="local" d="M141 307l-67 35"/><path class="send" d="M151 307l67 35"/>
   <path class="local" d="M429 307l-67 35"/><path class="send" d="M439 307l67 35"/>
-  <text x="74" y="366">卡 0 · S</text><text x="218" y="366">卡 1 · S</text><text x="362" y="366">卡 2 · S</text><text x="506" y="366">卡 3 · S</text>
+  <text x="74" y="366">王 · S</text><text x="218" y="366">李 · S</text><text x="362" y="366">张 · S</text><text x="506" y="366">赵 · S</text>
 </svg>

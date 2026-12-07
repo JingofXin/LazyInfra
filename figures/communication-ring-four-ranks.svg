@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="580" height="365" viewBox="0 0 580 365" role="img" aria-labelledby="title desc">
-  <title id="title">四卡 Ring AllReduce，跟踪猫判为猫的 A 块</title>
-  <desc id="desc">第一轮卡 0 发 D 给卡 1，卡 1 发 A 给卡 2，卡 2 发 B 给卡 3，卡 3 发 C 给卡 0。前三轮 A 从卡 1 出发，经过卡 2、3、0，从 3 累加到 5、6、10。后三轮完成的 A 从卡 0 传到卡 1、2、3，值一直是 10。</desc>
+  <title id="title">环形合分，跟踪小林的四道题得分</title>
+  <desc id="desc">王、李、张、赵四位老师围成环。第一轮各发一名学生的分数。前三轮小林的小计从李老师出发，依次加上张、赵、王给的分数，从 7 分累加到 16、24、32 分。后三轮王老师把 32 分沿环传给另外三人。</desc>
   <style>
     text { font: 18px system-ui, sans-serif; fill: #203e37; text-anchor: middle; }
     .heading { font-size: 19px; font-weight: 700; text-anchor: start; }
@@ -14,30 +14,30 @@
     </marker>
   </defs>
   <rect width="580" height="365" rx="12" fill="#f5f7f3"/>
-  <text class="heading" x="18" y="28">第一轮 · 四条边同时传块</text>
+  <text class="heading" x="18" y="28">第一轮 · 每位老师同时传一名学生的分数</text>
   <g fill="#fff" stroke="#b7c8c0">
     <rect x="26" y="47" width="76" height="34" rx="6"/><rect x="178" y="47" width="76" height="34" rx="6"/>
     <rect x="330" y="47" width="76" height="34" rx="6"/><rect x="482" y="47" width="76" height="34" rx="6"/>
   </g>
-  <text x="64" y="71">卡 0</text><text x="216" y="71">卡 1</text><text x="368" y="71">卡 2</text><text x="520" y="71">卡 3</text>
+  <text x="64" y="71">王老师</text><text x="216" y="71">李老师</text><text x="368" y="71">张老师</text><text x="520" y="71">赵老师</text>
   <path class="route" d="M106 66h66"/><path class="route" d="M258 66h66"/><path class="route" d="M410 66h66"/>
-  <text class="small" x="139" y="58">D</text><text class="small" x="291" y="58">A</text><text class="small" x="443" y="58">B</text>
+  <text class="small" x="139" y="58">小叶</text><text class="small" x="291" y="58">小林</text><text class="small" x="443" y="58">小周</text>
   <path class="route" d="M520 82v20H64V85"/>
-  <rect x="277" y="91" width="26" height="23" fill="#f5f7f3"/><text class="small" x="290" y="108">C</text>
-  <text class="heading" x="18" y="147">前三轮 · A 块沿环累加</text>
+  <rect x="269" y="91" width="42" height="23" fill="#f5f7f3"/><text class="small" x="290" y="108">小陈</text>
+  <text class="heading" x="18" y="147">前三轮 · 小林的四题得分沿环累加</text>
   <g fill="#fcf0d9" stroke="#d7bd8a">
     <rect x="12" y="161" width="117" height="61" rx="7"/><rect x="158" y="161" width="117" height="61" rx="7"/>
     <rect x="304" y="161" width="117" height="61" rx="7"/><rect x="450" y="161" width="117" height="61" rx="7"/>
   </g>
-  <text x="70" y="184">卡 1</text><text x="216" y="184">卡 2</text><text x="362" y="184">卡 3</text><text x="508" y="184">卡 0</text>
-  <text class="value" x="70" y="210">3</text><text class="value" x="216" y="210">3 + 2 = 5</text><text class="value" x="362" y="210">5 + 1 = 6</text><text class="value" x="508" y="210">6 + 4 = 10</text>
+  <text x="70" y="184">李老师</text><text x="216" y="184">张老师</text><text x="362" y="184">赵老师</text><text x="508" y="184">王老师</text>
+  <text class="value" x="70" y="210">7</text><text class="value" x="216" y="210">7 + 9 = 16</text><text class="value" x="362" y="210">16 + 8 = 24</text><text class="value" x="508" y="210">24 + 8 = 32</text>
   <path class="route" d="M131 191h24"/><path class="route" d="M277 191h24"/><path class="route" d="M423 191h24"/>
-  <text class="small" x="290" y="247">此时各卡持有的完整块：卡 0 · A=10，卡 1 · B=4，卡 2 · C=3，卡 3 · D=15</text>
-  <text class="heading" x="18" y="289">后三轮 · A 块沿环复制</text>
+  <text class="small" x="290" y="247">王存小林 32 分　·　李存小周 26 分　·　张存小陈 29 分　·　赵存小叶 20 分</text>
+  <text class="heading" x="18" y="289">后三轮 · 已算好的 32 分沿环传给每个人</text>
   <g fill="#dceee5" stroke="#a8c9b7">
     <rect x="12" y="304" width="117" height="43" rx="7"/><rect x="158" y="304" width="117" height="43" rx="7"/>
     <rect x="304" y="304" width="117" height="43" rx="7"/><rect x="450" y="304" width="117" height="43" rx="7"/>
   </g>
-  <text x="70" y="332">卡 0 · 10</text><text x="216" y="332">卡 1 · 10</text><text x="362" y="332">卡 2 · 10</text><text x="508" y="332">卡 3 · 10</text>
+  <text x="70" y="332">王 · 32 分</text><text x="216" y="332">李 · 32 分</text><text x="362" y="332">张 · 32 分</text><text x="508" y="332">赵 · 32 分</text>
   <path class="route" d="M131 326h24"/><path class="route" d="M277 326h24"/><path class="route" d="M423 326h24"/>
 </svg>
