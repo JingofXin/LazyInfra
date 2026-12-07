@@ -244,7 +244,7 @@ RMSNorm 用本行均方根缩放；LayerNorm 还先减均值。两者共享行�
 
 > 环算法 | 树算法 | collective
 
-[阅读正文](../chapters/communication.md#ring-的轮次与每卡通信量)
+[阅读正文](../chapters/communication.md#ringtree-与分层归约)
 
 环与树用不同的步骤和依赖组织集合通信；消息大小、启动成本、带宽及共享网卡影响实际选择。
 
