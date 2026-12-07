@@ -53,7 +53,7 @@
   },
   {
     "section": "6.1",
-    "heading": "数据并行为什么对参数梯度做AllReduce",
+    "heading": "数据并行中的参数梯度 AllReduce",
     "file": "d2l-ps.svg",
     "caption": "参数服务器式的集中汇总与更新示意，用于对照正文的各副本AllReduce后本地更新；这不是AllReduce拓扑图。",
     "source": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/img/ps.svg",
@@ -87,15 +87,15 @@
     "license": "本书原创插图",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "沿 GPU 到 CPU 查找共用链路及网口。四 GPU 主机图用于练习辨认汇合点；在真实机器上复现时，先采集目标节点的拓扑，再填入各段容量。若八卡主机的 GPU 0–3 靠近 NIC0、4–7 靠近另一 NUMA 域的 NIC1，把流量全放到 NIC0 既集中出口，也可能让部分卡多走 PCIe 或跨 NUMA。检查实际是否用 GPUDirect RDMA。如果回退到 host staging，即经主机内存中转，还要算 PCIe、CPU 和主机内存开销。",
+    "anchor_text": "沿 GPU 到 CPU 查找共用链路及网口。图中四张 GPU 的出站流量汇入同一条上联。目标机器上的汇合点取决于实际接线，可以从拓扑和端口宽度逐段确认。若八卡主机的 GPU 0–3 靠近 NIC0、4–7 靠近另一 NUMA 域的 NIC1，把流量全放到 NIC0 既集中出口，也可能让部分卡多走 PCIe 或跨 NUMA。检查实际是否用 GPUDirect RDMA。如果回退到 host staging，即经主机内存中转，还要算 PCIe、CPU 和主机内存开销。",
     "anchor_id": "fig-3-4-3",
     "adaptation": "独立绘制的四 GPU 共享上行教学图"
   },
   {
     "section": "6.2",
-    "heading": "NVLink 域中的带宽属于谁",
+    "heading": "NVLink 的单链路与单卡聚合带宽",
     "file": "d2l-nvlink-twoloop.svg",
-    "caption": "这是《动手学深度学习》中的八张 V100 直连 NVLink 历史示例，用来练习将逻辑环映回物理链路。上图按 1→2→3→4→5→6→7→8→1 成环，每段使用两条并行链路；下图按 1→4→6→3→5→8→2→7→1 成环，每段使用单条链路。两环的容量不同，不能仅数环数来合计带宽；该图不是 H100 NVSwitch 接线图。",
+    "caption": "这是《动手学深度学习》中的八张 V100 直连 NVLink 历史示例，显示了两个逻辑环各自占用的物理链路。上图按 1→2→3→4→5→6→7→8→1 成环，每段使用两条并行链路；下图按 1→4→6→3→5→8→2→7→1 成环，每段使用单条链路。两环的容量不同，不能仅数环数来合计带宽；该图不是 H100 NVSwitch 接线图。",
     "source": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/img/nvlink-twoloop.svg",
     "author": "Zhang、Lipton、Li、Smola《动手学深度学习》",
     "license": "CC BY-SA 4.0",
@@ -106,7 +106,7 @@
   },
   {
     "section": "6.3",
-    "heading": "数据经过谁的内存和链路",
+    "heading": "通信占用的显存与链路",
     "file": "d2l-threading.svg",
     "caption": "前端提交和后端执行有各自的时间顺序。主机调用返回只说明可以继续提交；要量消费者的等待，需要找到后端完成与结果被读取的时刻。",
     "source": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/img/threading.svg",

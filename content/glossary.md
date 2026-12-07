@@ -212,7 +212,7 @@ RMSNorm 用本行均方根缩放；LayerNorm 还先减均值。两者共享行�
 
 > AR | 全归约 | 全规约 | all-reduce
 
-[阅读正文](../chapters/communication.md#allreduce-如何让每个副本获得同一份和)
+[阅读正文](../chapters/communication.md#allreduce-把逐元素和交给每个成员)
 
 把各 rank 对相同坐标的贡献归约，并把结果交给每个 rank；求和语义的可微反向同样归约输出梯度。
 
@@ -244,7 +244,7 @@ RMSNorm 用本行均方根缩放；LayerNorm 还先减均值。两者共享行�
 
 > 环算法 | 树算法 | collective
 
-[阅读正文](../chapters/communication.md#何时-ring-更好)
+[阅读正文](../chapters/communication.md#ring-的轮次与每卡通信量)
 
 环与树用不同的步骤和依赖组织集合通信；消息大小、启动成本、带宽及共享网卡影响实际选择。
 

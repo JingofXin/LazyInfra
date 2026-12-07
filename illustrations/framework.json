@@ -1,7 +1,7 @@
 [
   {
     "section": "6.1",
-    "heading": "AllReduce 如何让每个副本获得同一份和",
+    "heading": "AllReduce 把逐元素和交给每个成员",
     "file": "pytorch-distributed-all_reduce.webp",
     "caption": "上排四个 rank 各持一个输入。沿箭头做逐元素归约，下排每个 rank 都得到同一个结果。框下的四色标记表示四个输入都参与了运算。若操作为 SUM、四个标量分别为 1、2、3、4，则每个 rank 得到 10。",
     "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/all_reduce.png",
@@ -30,7 +30,7 @@
   },
   {
     "section": "6.1",
-    "heading": "Broadcast 和 Reduce 由谁读写根节点的值",
+    "heading": "Broadcast 和 Reduce 的根节点",
     "file": "pytorch-distributed-broadcast.webp",
     "caption": "根进程的一份输入复制给多个接收者。按箭头检查各副本来源；这张图只说明Broadcast的前向数据去向。",
     "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/broadcast.png",
@@ -46,7 +46,7 @@
   },
   {
     "section": "6.1",
-    "heading": "Gather 和 Scatter 怎样保留每个来源的位置",
+    "heading": "Gather 和 Scatter 的来源顺序",
     "file": "pytorch-distributed-gather.webp",
     "caption": "Gather保留各来源的槽位并在根收集，不对这些元素求和。",
     "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/gather.png",
@@ -62,7 +62,7 @@
   },
   {
     "section": "6.1",
-    "heading": "Gather 和 Scatter 怎样保留每个来源的位置",
+    "heading": "Gather 和 Scatter 的来源顺序",
     "file": "pytorch-distributed-scatter.webp",
     "caption": "从根进程的槽位反向追踪 Scatter：每个接收进程只取得指定的部分。这与把整个根张量广播给每个进程有不同的结果形状。",
     "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/scatter.png",
@@ -75,7 +75,7 @@
   },
   {
     "section": "6.1",
-    "heading": "Send 和 Recv 怎样跨过流水线的切口",
+    "heading": "Send 和 Recv 在流水线边界的配对收发",
     "file": "pytorch-distributed-send_recv.webp",
     "caption": "配对查看发送端与接收端。流水线跨 stage 传激活时，还需约定消息的源、目的、形状与微批，否则单端出现发送调用仍不能证明收发成功。",
     "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/send_recv.png",
