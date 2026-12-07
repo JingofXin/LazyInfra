@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="315" viewBox="0 0 600 315" role="img" aria-labelledby="title desc">
+  <title id="title">四卡集体通信的输出布局</title>
+  <desc id="desc">rank r 输入等长张量 Xᵣ。AllGather 在每卡依序保留全部四份输入。求和 AllReduce 在每卡保留 S，即四个输入的逐元素和。ReduceScatter 后 rank 0 至 3 分别只持有 S 的 A、B、C、D 块。</desc>
+  <style>
+    text { font: 17px "PingFang SC",system-ui,sans-serif; fill: #212735; }
+    .title { font-size: 24px; font-weight: 700; }
+    .note { font-size: 16px; fill: #43515f; }
+    .label { font-weight: 650; }
+    .cell { text-anchor: middle; }
+  </style>
+  <defs>
+    <g id="inputs">
+      <rect width="100" height="29" rx="3" fill="#eee9f7"/>
+      <path d="M25 2v25m25-25v25m25-25v25" stroke="#b9abd1"/>
+      <g class="cell"><text x="12.5" y="20">X₀</text><text x="37.5" y="20">X₁</text><text x="62.5" y="20">X₂</text><text x="87.5" y="20">X₃</text></g>
+    </g>
+    <g id="sum">
+      <rect width="100" height="29" rx="3" fill="#d8eee8"/>
+      <path d="M25 2v25m25-25v25m25-25v25" stroke="#92bdb3"/>
+      <g class="cell"><text x="12.5" y="20">A</text><text x="37.5" y="20">B</text><text x="62.5" y="20">C</text><text x="87.5" y="20">D</text></g>
+    </g>
+  </defs>
+  <rect width="600" height="315" fill="#fbfaf7"/>
+  <text class="title" x="18" y="31">相同的输入，不同的输出布局</text>
+  <text class="note" x="18" y="58">四个 rank 各输入一个等长张量。每一行独立执行一种集体操作。</text>
+  <path d="M18 71h564M18 132h564M18 250h564" stroke="#ccd1d1"/>
+  <g class="cell">
+    <text x="183" y="96">rank 0</text><text x="297" y="96">rank 1</text><text x="411" y="96">rank 2</text><text x="525" y="96">rank 3</text>
+    <text x="183" y="122">X₀</text><text x="297" y="122">X₁</text><text x="411" y="122">X₂</text><text x="525" y="122">X₃</text>
+  </g>
+  <text x="18" y="121">本地输入</text>
+  <text class="label" x="18" y="160">AllGather</text>
+  <use xlink:href="#inputs" x="133" y="140"/><use xlink:href="#inputs" x="247" y="140"/><use xlink:href="#inputs" x="361" y="140"/><use xlink:href="#inputs" x="475" y="140"/>
+  <text class="label" x="18" y="198">AllReduce</text>
+  <use xlink:href="#sum" x="133" y="178"/><use xlink:href="#sum" x="247" y="178"/><use xlink:href="#sum" x="361" y="178"/><use xlink:href="#sum" x="475" y="178"/>
+  <text class="label" x="18" y="236">ReduceScatter</text>
+  <g fill="#d8eee8"><rect x="170" y="216" width="26" height="29" rx="3"/><rect x="284" y="216" width="26" height="29" rx="3"/><rect x="398" y="216" width="26" height="29" rx="3"/><rect x="512" y="216" width="26" height="29" rx="3"/></g>
+  <g class="cell"><text x="183" y="236">A</text><text x="297" y="236">B</text><text x="411" y="236">C</text><text x="525" y="236">D</text></g>
+  <text class="note" x="18" y="277">A、B、C、D 为逐元素和 S = X₀ + X₁ + X₂ + X₃ 的四个等长块。</text>
+  <text class="note" x="18" y="300">每卡输入 n 个元素时，三种操作的每卡输出依次为 4n、n、n/4。</text>
+</svg>

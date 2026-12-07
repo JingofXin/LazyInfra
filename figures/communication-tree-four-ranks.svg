@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="498" viewBox="0 0 600 498" role="img" aria-labelledby="title desc">
-  <title id="title">树形合分：两轮归约，两轮广播</title>
-  <desc id="desc">从上向下读，每位老师固定在一列。第一轮李发给王、赵发给张，两对同时求和。第二轮张发给王，王得到小林、小周、小陈、小叶的总分表 32、26、29、20。第三轮王传给张，第四轮王传给李、张传给赵，每人各有完整的总分表。</desc>
+  <title id="title">四卡 Tree AllReduce 的逐层归约与广播</title>
+  <desc id="desc">第一轮 rank 1 向 0 发送 X₁，rank 3 向 2 发送 X₃。第二轮 rank 2 将后两个张量的部分和传给 0 并完成全局归约。第三轮 rank 0 将结果广播到 2，第四轮 0 和 2 分别将结果发给 1 和 3。</desc>
   <style>
     text { font-family: "PingFang SC","Noto Sans CJK SC",system-ui,sans-serif; fill: #212735; }
     .title { font-size: 27px; font-weight: 700; }
     .term { font: 16px ui-monospace,Menlo,monospace; fill: #53606d; }
     .subtitle { font-size: 17px; fill: #43515f; }
-    .teacher { font-size: 20px; font-weight: 650; }
+    .rank { font-size: 20px; font-weight: 650; }
     .values { font-size: 18px; font-variant-numeric: tabular-nums; }
     .round { font-size: 17px; font-weight: 650; }
     .action { font-size: 16px; fill: #52616b; }
@@ -26,53 +26,53 @@
     </marker>
   </defs>
   <rect width="600" height="498" fill="#fbfaf7"/>
-  <text class="title" x="22" y="36">两两合分，再原路分发</text>
+  <text class="title" x="22" y="36">逐层归约，再反向广播</text>
   <text class="term" x="578" y="35" text-anchor="end">Tree AllReduce</text>
-  <text class="subtitle" x="22" y="64">每人一列，从上往下读。分数依次对应小林、小周、小陈、小叶。</text>
+  <text class="subtitle" x="22" y="64">每列是一个 rank。Xᵣ 是 rank r 的完整输入张量，箭头表示整张量传输。</text>
   <path d="M22 82h556" stroke="#d2d6d6"/>
   <g text-anchor="middle">
-    <g class="teacher">
-      <text x="157" y="111">王老师</text><text x="280" y="111">李老师</text>
-      <text x="405" y="111">张老师</text><text x="530" y="111">赵老师</text>
+    <g class="rank">
+      <text x="157" y="111">rank 0</text><text x="280" y="111">rank 1</text>
+      <text x="405" y="111">rank 2</text><text x="530" y="111">rank 3</text>
     </g>
     <g class="values">
-      <text x="157" y="137">[8, 6, 9, 5]</text><text x="280" y="137">[7, 8, 6, 4]</text>
-      <text x="405" y="137">[9, 7, 8, 6]</text><text x="530" y="137">[8, 5, 6, 5]</text>
+      <text x="157" y="137">X₀</text><text x="280" y="137">X₁</text>
+      <text x="405" y="137">X₂</text><text x="530" y="137">X₃</text>
     </g>
   </g>
-  <text class="action" x="22" y="136">各题得分</text>
+  <text class="action" x="22" y="136">本地输入</text>
   <!-- Time runs down the page; each diagonal represents one actual peer transfer. -->
   <g fill="#6049a5">
     <circle cx="157" cy="149" r="3.5"/><circle cx="280" cy="149" r="3.5"/>
     <circle cx="405" cy="149" r="3.5"/><circle cx="530" cy="149" r="3.5"/>
   </g>
-  <text class="round purple" x="22" y="181">第 1 轮</text><text class="action" x="22" y="202">配对合分</text>
+  <text class="round purple" x="22" y="181">第 1 轮</text><text class="action" x="22" y="202">组内归约</text>
   <path class="keep" d="M157 155v41 M405 155v41"/>
   <path class="add" d="M274 153 164 198"/><path class="add" d="M524 153 412 198"/>
   <g class="values purple" text-anchor="middle">
-    <text x="157" y="222">[15, 14, 15, 9]</text><text x="405" y="222">[17, 12, 14, 11]</text>
+    <text x="157" y="222">X₀ + X₁</text><text x="405" y="222">X₂ + X₃</text>
   </g>
   <circle cx="157" cy="232" r="3.5" fill="#6049a5"/><circle cx="405" cy="232" r="3.5" fill="#6049a5"/>
-  <text class="round purple" x="22" y="253">第 2 轮</text><text class="action" x="22" y="274">合成总表</text>
+  <text class="round purple" x="22" y="253">第 2 轮</text><text class="action" x="22" y="274">根上归约</text>
   <path class="keep" d="M157 238v31"/>
   <path class="add" d="M398 234 168 273"/>
   <rect x="92" y="279" width="130" height="30" rx="4" fill="#d8eee8"/>
-  <text class="values teal" x="157" y="301" text-anchor="middle" font-weight="700">[32, 26, 29, 20]</text>
-  <text class="note" x="240" y="300">王老师已拿到四名学生的总分</text>
-  <text class="round teal" x="22" y="333">第 3 轮</text><text class="action" x="22" y="354">分出一份</text>
+  <text class="values teal" x="157" y="301" text-anchor="middle" font-weight="700">S</text>
+  <text class="note" x="240" y="300">S = X₀ + X₁ + X₂ + X₃</text>
+  <text class="round teal" x="22" y="333">第 3 轮</text><text class="action" x="22" y="354">根发给 2</text>
   <path class="keep" d="M157 310v41"/>
   <path class="copy" d="M163 311 398 353"/>
   <g class="values teal" text-anchor="middle">
-    <text x="157" y="374">总分表</text><text x="405" y="374">总分表</text>
+    <text x="157" y="374">S</text><text x="405" y="374">S</text>
   </g>
-  <text class="round teal" x="22" y="406">第 4 轮</text><text class="action" x="22" y="427">两路并发</text>
+  <text class="round teal" x="22" y="406">第 4 轮</text><text class="action" x="22" y="427">并行广播</text>
   <path class="keep" d="M157 380v41 M405 380v41"/>
   <path class="copy" d="M163 380 274 422"/><path class="copy" d="M411 380 524 422"/>
   <g class="values teal" text-anchor="middle" font-weight="650">
-    <text x="157" y="446">王 · 总分表</text><text x="280" y="446">李 · 总分表</text>
-    <text x="405" y="446">张 · 总分表</text><text x="530" y="446">赵 · 总分表</text>
+    <text x="157" y="446">S</text><text x="280" y="446">S</text>
+    <text x="405" y="446">S</text><text x="530" y="446">S</text>
   </g>
   <path d="M22 460h556" stroke="#d2d6d6"/>
-  <path d="M24 479h30m-7-4 7 4-7 4" fill="none" stroke="#52616b" stroke-width="2"/><text class="note" x="65" y="485">交给另一位老师</text>
-  <path class="keep" d="M226 479h30"/><text class="note" x="267" y="485">留在当前老师手中</text>
+  <path d="M24 479h30m-7-4 7 4-7 4" fill="none" stroke="#52616b" stroke-width="2"/><text class="note" x="65" y="485">发送至另一 rank</text>
+  <path class="keep" d="M226 479h30"/><text class="note" x="267" y="485">保留在本地</text>
 </svg>

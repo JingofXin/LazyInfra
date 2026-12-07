@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="410" viewBox="0 0 600 410" role="img" aria-labelledby="title desc">
-  <title id="title">环形合分：同一个座次，先累加，再复制</title>
-  <desc id="desc">两幅环图的老师位置相同，均按王、李、张、赵顺时针排列，只突出小林的成绩。左图从李的 7 分出发，张加 9 得 16，赵加 8 得 24，王加 8 得 32。右图从王出发，将 32 分依次原样交给李、张、赵。其他学生的小计同时沿环流动。</desc>
+  <title id="title">四卡 Ring AllReduce 的分块归约与收集</title>
+  <desc id="desc">rank 依次为 0、1、2、3。块 A 从 rank 1 出发，依次合入 A₂、A₃、A₀，三轮后 rank 0 拥有完整 A。后三轮由 rank 0 将 A 沿环发送到 rank 1、2、3。其他块同时流动。</desc>
   <style>
     text { font-family: "PingFang SC","Noto Sans CJK SC",system-ui,sans-serif; fill: #212735; }
     .title { font-size: 27px; font-weight: 700; }
@@ -10,12 +10,12 @@
     .purple { fill: #6049a5; }
     .teal { fill: #08756a; }
     .node { fill: #fff; stroke-width: 1.8; }
-    .teacher { font-size: 16px; }
-    .score { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .rank { font-size: 14px; }
+    .count { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .add { font-size: 18px; font-weight: 650; fill: #6049a5; }
     .track { fill: none; stroke-width: 2.8; }
     .return { fill: none; stroke: #c3c9cd; stroke-width: 1.5; stroke-dasharray: 3 4; }
-    .total { font-size: 18px; font-weight: 650; }
+    .ownership { font-size: 18px; font-weight: 650; }
   </style>
   <defs>
     <marker id="partial" viewBox="0 0 8 8" markerWidth="3.9" markerHeight="3.9" refX="7" refY="4" orient="auto">
@@ -26,13 +26,12 @@
     </marker>
   </defs>
   <rect width="600" height="410" fill="#fbfaf7"/>
-  <text class="title" x="22" y="36">小林的分数沿环传递</text>
+  <text class="title" x="22" y="36">一个分块在四卡环中的路径</text>
   <text class="term" x="578" y="35" text-anchor="end">Ring AllReduce</text>
-  <text class="subtitle" x="22" y="64">箭头跟踪小林。每一轮，另外三条边也在传其他学生的分数。</text>
+  <text class="subtitle" x="22" y="64">只跟踪 A 块。左图圆内为已合入的贡献数，右图 A 表示完整归约块。</text>
   <path d="M22 82h556M300 99v220" stroke="#d2d6d6"/>
-  <text class="phase purple" x="25" y="111">第 1–3 轮 · 逐站累加</text>
-  <text class="phase teal" x="325" y="111">第 4–6 轮 · 原值传递</text>
-  <!-- Both panels share the same seats. The muted arc closes the ring but is not traversed by this student's block in this phase. -->
+  <text class="phase purple" x="25" y="111">第 1–3 轮 · ReduceScatter</text>
+  <text class="phase teal" x="325" y="111">第 4–6 轮 · AllGather</text>
   <g transform="translate(150 226)" text-anchor="middle">
     <path class="return" d="M28 -72 A77 77 0 0 1 72 -28"/>
     <g class="track" stroke="#6049a5" marker-end="url(#partial)">
@@ -41,17 +40,17 @@
       <path d="M-72 -28 A77 77 0 0 1 -28 -72"/>
     </g>
     <g class="add">
-      <text x="80" y="74">+9</text><text x="-80" y="74">+8</text><text x="-80" y="-61">+8</text>
+      <text x="80" y="74">+A₂</text><text x="-80" y="74">+A₃</text><text x="-80" y="-61">+A₀</text>
     </g>
     <g class="node" stroke="#a795d0">
       <circle cx="77" cy="0" r="26"/><circle cx="0" cy="77" r="26"/><circle cx="-77" cy="0" r="26"/>
     </g>
     <circle cx="0" cy="-77" r="26" fill="#d8eee8" stroke="#08756a" stroke-width="2"/>
-    <text class="teacher" x="77" y="-5">李</text><text class="score purple" x="77" y="18">7</text>
-    <text class="teacher" x="0" y="72">张</text><text class="score purple" x="0" y="95">16</text>
-    <text class="teacher" x="-77" y="-5">赵</text><text class="score purple" x="-77" y="18">24</text>
-    <text class="teacher" x="0" y="-82">王</text><text class="score teal" x="0" y="-59">32</text>
-    <text class="subtitle" x="0" y="5">从李出发</text>
+    <text class="rank" x="77" y="-5">rank 1</text><text class="count purple" x="77" y="18">1/4</text>
+    <text class="rank" x="0" y="72">rank 2</text><text class="count purple" x="0" y="95">2/4</text>
+    <text class="rank" x="-77" y="-5">rank 3</text><text class="count purple" x="-77" y="18">3/4</text>
+    <text class="rank" x="0" y="-82">rank 0</text><text class="count teal" x="0" y="-59">4/4</text>
+    <text class="subtitle" x="0" y="5">起点 rank 1</text>
   </g>
   <g transform="translate(450 226)" text-anchor="middle">
     <path class="return" d="M-72 -28 A77 77 0 0 1 -28 -72"/>
@@ -63,16 +62,16 @@
     <g fill="#e2f1eb" stroke="#529787" stroke-width="1.8">
       <circle cx="0" cy="-77" r="26"/><circle cx="77" cy="0" r="26"/><circle cx="0" cy="77" r="26"/><circle cx="-77" cy="0" r="26"/>
     </g>
-    <text class="teacher" x="0" y="-82">王</text><text class="score teal" x="0" y="-59">32</text>
-    <text class="teacher" x="77" y="-5">李</text><text class="score teal" x="77" y="18">32</text>
-    <text class="teacher" x="0" y="72">张</text><text class="score teal" x="0" y="95">32</text>
-    <text class="teacher" x="-77" y="-5">赵</text><text class="score teal" x="-77" y="18">32</text>
-    <text class="subtitle" x="0" y="5">从王出发</text>
+    <text class="rank" x="0" y="-82">rank 0</text><text class="count teal" x="0" y="-59">A</text>
+    <text class="rank" x="77" y="-5">rank 1</text><text class="count teal" x="77" y="18">A</text>
+    <text class="rank" x="0" y="72">rank 2</text><text class="count teal" x="0" y="95">A</text>
+    <text class="rank" x="-77" y="-5">rank 3</text><text class="count teal" x="-77" y="18">A</text>
+    <text class="subtitle" x="0" y="5">起点 rank 0</text>
   </g>
   <path d="M22 344h556" stroke="#d2d6d6"/>
-  <text class="foot" x="22" y="369">第 3 轮结束时，每位老师各有一名学生的总分</text>
-  <g class="total">
-    <text x="22" y="395">王 · 小林 32</text><text x="166" y="395">李 · 小周 26</text>
-    <text x="313" y="395">张 · 小陈 29</text><text x="454" y="395">赵 · 小叶 20</text>
+  <text class="foot" x="22" y="369">ReduceScatter 完成后的分片归属</text>
+  <g class="ownership">
+    <text x="22" y="395">rank 0 · A</text><text x="166" y="395">rank 1 · B</text>
+    <text x="313" y="395">rank 2 · C</text><text x="454" y="395">rank 3 · D</text>
   </g>
 </svg>
