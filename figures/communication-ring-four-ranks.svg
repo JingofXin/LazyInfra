@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="365" viewBox="0 0 580 365" role="img" aria-labelledby="title desc">
+  <title id="title">四卡 Ring AllReduce，跟踪猫判为猫的 A 块</title>
+  <desc id="desc">第一轮卡 0 发 D 给卡 1，卡 1 发 A 给卡 2，卡 2 发 B 给卡 3，卡 3 发 C 给卡 0。前三轮 A 从卡 1 出发，经过卡 2、3、0，从 3 累加到 5、6、10。后三轮完成的 A 从卡 0 传到卡 1、2、3，值一直是 10。</desc>
+  <style>
+    text { font: 18px system-ui, sans-serif; fill: #203e37; text-anchor: middle; }
+    .heading { font-size: 19px; font-weight: 700; text-anchor: start; }
+    .value { font-size: 20px; font-weight: 700; }
+    .small { font-size: 16px; }
+    .route { fill: none; stroke: #4d6860; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#4d6860"/>
+    </marker>
+  </defs>
+  <rect width="580" height="365" rx="12" fill="#f5f7f3"/>
+  <text class="heading" x="18" y="28">第一轮 · 四条边同时传块</text>
+  <g fill="#fff" stroke="#b7c8c0">
+    <rect x="26" y="47" width="76" height="34" rx="6"/><rect x="178" y="47" width="76" height="34" rx="6"/>
+    <rect x="330" y="47" width="76" height="34" rx="6"/><rect x="482" y="47" width="76" height="34" rx="6"/>
+  </g>
+  <text x="64" y="71">卡 0</text><text x="216" y="71">卡 1</text><text x="368" y="71">卡 2</text><text x="520" y="71">卡 3</text>
+  <path class="route" d="M106 66h66"/><path class="route" d="M258 66h66"/><path class="route" d="M410 66h66"/>
+  <text class="small" x="139" y="58">D</text><text class="small" x="291" y="58">A</text><text class="small" x="443" y="58">B</text>
+  <path class="route" d="M520 82v20H64V85"/>
+  <rect x="277" y="91" width="26" height="23" fill="#f5f7f3"/><text class="small" x="290" y="108">C</text>
+  <text class="heading" x="18" y="147">前三轮 · A 块沿环累加</text>
+  <g fill="#fcf0d9" stroke="#d7bd8a">
+    <rect x="12" y="161" width="117" height="61" rx="7"/><rect x="158" y="161" width="117" height="61" rx="7"/>
+    <rect x="304" y="161" width="117" height="61" rx="7"/><rect x="450" y="161" width="117" height="61" rx="7"/>
+  </g>
+  <text x="70" y="184">卡 1</text><text x="216" y="184">卡 2</text><text x="362" y="184">卡 3</text><text x="508" y="184">卡 0</text>
+  <text class="value" x="70" y="210">3</text><text class="value" x="216" y="210">3 + 2 = 5</text><text class="value" x="362" y="210">5 + 1 = 6</text><text class="value" x="508" y="210">6 + 4 = 10</text>
+  <path class="route" d="M131 191h24"/><path class="route" d="M277 191h24"/><path class="route" d="M423 191h24"/>
+  <text class="small" x="290" y="247">此时各卡持有的完整块：卡 0 · A=10，卡 1 · B=4，卡 2 · C=3，卡 3 · D=15</text>
+  <text class="heading" x="18" y="289">后三轮 · A 块沿环复制</text>
+  <g fill="#dceee5" stroke="#a8c9b7">
+    <rect x="12" y="304" width="117" height="43" rx="7"/><rect x="158" y="304" width="117" height="43" rx="7"/>
+    <rect x="304" y="304" width="117" height="43" rx="7"/><rect x="450" y="304" width="117" height="43" rx="7"/>
+  </g>
+  <text x="70" y="332">卡 0 · 10</text><text x="216" y="332">卡 1 · 10</text><text x="362" y="332">卡 2 · 10</text><text x="508" y="332">卡 3 · 10</text>
+  <path class="route" d="M131 326h24"/><path class="route" d="M277 326h24"/><path class="route" d="M423 326h24"/>
+</svg>
