@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 367" role="img" aria-labelledby="title desc">
+  <title id="title">两卡合算 E3，归约结果返回两卡</title>
+  <desc id="desc">两卡按中间通道切开上投影和门控投影，门值与对应特征相乘。下投影产生同一输出坐标的部分和，经 AllReduce 两卡各得到完整值。</desc>
+  <style>text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }</style>
+  <defs><marker id="arr" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#688477"/></marker></defs>
+  <rect x="100" y="7" width="300" height="37" rx="5" fill="#f1f3ef" stroke="#aabbb1" />
+  <text x="250.0" y="31.62" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">命中 E3 的同一批输入行</text>
+  <path d="M250 45V58H126V70" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <path d="M250 58H374V70" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <rect x="9" y="74" width="236" height="169" rx="5" fill="#edf6f0" stroke="#aabbb1" />
+  <text x="127" y="99" font-size="18" font-weight="660" text-anchor="middle" fill="#243e35">卡甲 · 上投影与门控投影</text>
+  <rect x="23" y="112" width="48" height="31" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="47.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">0</text>
+  <rect x="76" y="112" width="48" height="31" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="100.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">1</text>
+  <rect x="129" y="112" width="48" height="31" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="153.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">2</text>
+  <rect x="182" y="112" width="48" height="31" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="206.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">3</text>
+  <text x="127" y="165" font-size="16" font-weight="550" text-anchor="middle" fill="#243e35">同通道门值 × 上投影特征</text>
+  <path d="M127 173v12" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <text x="127" y="208" font-size="17" font-weight="580" text-anchor="middle" fill="#243e35">本地下投影</text>
+  <text x="127" y="231" font-size="17" font-weight="640" text-anchor="middle" fill="#243e35">坐标 j 的部分和 p₀</text>
+  <rect x="255" y="74" width="236" height="169" rx="5" fill="#fcf5e8" stroke="#aabbb1" />
+  <text x="373" y="99" font-size="18" font-weight="660" text-anchor="middle" fill="#243e35">卡乙 · 上投影与门控投影</text>
+  <rect x="269" y="112" width="48" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="293.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">4</text>
+  <rect x="322" y="112" width="48" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="346.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">5</text>
+  <rect x="375" y="112" width="48" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="399.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">6</text>
+  <rect x="428" y="112" width="48" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="452.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">7</text>
+  <text x="373" y="165" font-size="16" font-weight="550" text-anchor="middle" fill="#243e35">同通道门值 × 上投影特征</text>
+  <path d="M373 173v12" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <text x="373" y="208" font-size="17" font-weight="580" text-anchor="middle" fill="#243e35">本地下投影</text>
+  <text x="373" y="231" font-size="17" font-weight="640" text-anchor="middle" fill="#243e35">坐标 j 的部分和 p₁</text>
+  <path d="M127 243v13H250" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M373 243v13H250" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="111" y="258" width="278" height="36" rx="5" fill="#f1f3ef" stroke="#aabbb1" />
+  <text x="250.0" y="282.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">AllReduce · 逐坐标求和</text>
+  <path d="M250 295v10H128v10" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <path d="M250 305H374v10" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <rect x="12" y="319" width="230" height="36" rx="5" fill="#edf6f0" stroke="#aabbb1" />
+  <text x="127.0" y="343.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">卡甲    yⱼ = p₀ + p₁</text>
+  <rect x="258" y="319" width="230" height="36" rx="5" fill="#fcf5e8" stroke="#aabbb1" />
+  <text x="373.0" y="343.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">卡乙    yⱼ = p₀ + p₁</text>
+</svg>

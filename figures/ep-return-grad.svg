@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 418" role="img" aria-labelledby="title desc">
+  <title id="title">同一条远端专家路径的两次前向、两次反向传输</title>
+  <desc id="desc">前向卡零发输入二，卡一回专家输出十。反向卡零发 E2 的输出梯度零点三，卡一回对输入的贡献一点五，卡零加本地二点一得三点六。横向箭头均为跨卡传输。</desc>
+  <style>text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }</style>
+  <defs><marker id="arr" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#688477"/></marker></defs>
+  <rect x="12" y="7" width="213" height="37" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="118.5" y="31.62" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">卡 0 · 源位置 a、专家 E0</text>
+  <rect x="275" y="7" width="213" height="37" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="381.5" y="31.62" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">卡 1 · 远端专家 E2</text>
+  <path d="M105 60V398" fill="none" stroke="#c0ccc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <path d="M395 60V398" fill="none" stroke="#c0ccc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  <text x="12" y="71" font-size="17" font-weight="700" text-anchor="start" fill="#243e35">前向</text>
+  <text x="250" y="85" font-size="17" font-weight="630" text-anchor="middle" fill="#243e35">输入 a = 2</text>
+  <path d="M105 91H394" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <rect x="10" y="101" width="193" height="33" rx="5" fill="#edf6f0" stroke="#aabbb1" />
+  <text x="106.5" y="123.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">本地 E0：3 × 2 = 6</text>
+  <rect x="297" y="101" width="193" height="33" rx="5" fill="#fcf5e8" stroke="#aabbb1" />
+  <text x="393.5" y="123.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">远端 E2：5 × 2 = 10</text>
+  <text x="250" y="157" font-size="17" font-weight="630" text-anchor="middle" fill="#243e35">专家输出 10</text>
+  <path d="M395 163H106" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <rect x="10" y="174" width="225" height="33" rx="5" fill="#edf6f0" stroke="#aabbb1" />
+  <text x="122.5" y="195.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">0.7 × 6 + 0.3 × 10 = 7.2</text>
+  <path d="M12 222H488" fill="none" stroke="#c0ccc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="12" y="248" font-size="17" font-weight="700" text-anchor="start" fill="#243e35">反向</text>
+  <text x="105" y="250" font-size="16" font-weight="600" text-anchor="middle" fill="#243e35">上游梯度 1</text>
+  <text x="250" y="279" font-size="17" font-weight="630" text-anchor="middle" fill="#243e35">E2 的输出梯度  1 × 0.3 = 0.3</text>
+  <path d="M105 285H394" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <rect x="10" y="297" width="193" height="33" rx="5" fill="#edf6f0" stroke="#aabbb1" />
+  <text x="106.5" y="319.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">本地：0.7 × 3 = 2.1</text>
+  <rect x="297" y="297" width="193" height="33" rx="5" fill="#fcf5e8" stroke="#aabbb1" />
+  <text x="393.5" y="319.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">远端：0.3 × 5 = 1.5</text>
+  <text x="250" y="352" font-size="17" font-weight="630" text-anchor="middle" fill="#243e35">对输入 a 的梯度贡献  1.5</text>
+  <path d="M395 358H106" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <rect x="10" y="372" width="193" height="33" rx="5" fill="#edf6f0" stroke="#aabbb1" />
+  <text x="106.5" y="394.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">2.1 + 1.5 = 3.6</text>
+</svg>

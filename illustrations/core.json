@@ -134,7 +134,8 @@
     "license_url": "",
     "method": "imagegen",
     "anchor_text": "两片分别用本地 gate、up 权重",
-    "anchor_id": "fig-1-5-3"
+    "anchor_id": "fig-1-5-3",
+    "replaced_by": "topic-9-1-用-etp-切分一个专家"
   },
   {
     "section": "9.2",
@@ -148,7 +149,8 @@
     "method": "imagegen",
     "adaptation": "裁切本书生成图的独立面板",
     "anchor_text": "与此处温和的 2/1/2/3 分布相比",
-    "anchor_id": "fig-1-5-4"
+    "anchor_id": "fig-1-5-4",
+    "replaced_by": "topic-9-2-用负载分布解释慢步"
   },
   {
     "section": "9.2",
@@ -161,7 +163,8 @@
     "license_url": "",
     "method": "imagegen",
     "anchor_text": "有了源/目的表，才能比较两种派发办法",
-    "anchor_id": "fig-1-5-5"
+    "anchor_id": "fig-1-5-5",
+    "replaced_by": "topic-9-2-按目的设备计算派发载荷"
   },
   {
     "section": "9.2",
@@ -175,7 +178,8 @@
     "method": "svg",
     "anchor_text": "沿用一个标量检查：源值 2，本地专家乘 3、远端专家乘 5，得到 6、10；$0.6\\times6+0.",
     "anchor_id": "fig-1-5-6",
-    "adaptation": "确定性 SVG：按正文数据重绘"
+    "adaptation": "确定性 SVG：按正文数据重绘",
+    "replaced_by": "topic-9-2-两路输出怎样合回一行"
   },
   {
     "section": "9.3",
@@ -189,7 +193,8 @@
     "method": "svg",
     "anchor_text": "先用一个**独立教学账本**",
     "anchor_id": "fig-1-5-9",
-    "adaptation": "确定性 SVG：按正文数据重绘"
+    "adaptation": "确定性 SVG：按正文数据重绘",
+    "replaced_by": "topic-9-3-专家副本放置与负载预测"
   },
   {
     "section": "10.1",
@@ -1246,7 +1251,8 @@
     "method": "imagegen",
     "adaptation": "截取本书原图中的独立依赖关系",
     "anchor_text": "一条 token 通往一个专家的任务叫一个**路由槽**（slot）。因此四条 token 各选两个专家",
-    "anchor_id": "fig-1-5-2"
+    "anchor_id": "fig-1-5-2",
+    "replaced_by": "topic-9-2-每条路由都要有回程地址"
   },
   {
     "section": "1.2",
@@ -1338,7 +1344,8 @@
     "license_url": "",
     "method": "imagegen",
     "anchor_text": "若把回程 slot 互换",
-    "anchor_id": "fig-1-5-7"
+    "anchor_id": "fig-1-5-7",
+    "replaced_by": "topic-9-2-两路输出怎样合回一行"
   },
   {
     "section": "10.1",
@@ -2065,7 +2072,8 @@
     "license_url": "",
     "method": "svg",
     "anchor_text": "先看一条最短路径：R0 上的 token a",
-    "anchor_id": "fig-1-5-1"
+    "anchor_id": "fig-1-5-1",
+    "replaced_by": "topic-9-2-每条路由都要有回程地址"
   },
   {
     "section": "10.3",

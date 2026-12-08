@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 240" role="img" aria-labelledby="title desc">
+  <title id="title">两份专家副本与一个集中的专家</title>
+  <desc id="desc">每卡各算六十四行，改为集中后，卡零把六十四行交给卡一的 E2，卡一合计计算一百二十八行。</desc>
+  <style>text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }</style>
+  <defs><marker id="arr" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#688477"/></marker></defs>
+  <text x="143" y="26" font-size="20" font-weight="680" text-anchor="middle" fill="#243e35">各卡持有 E2</text>
+  <text x="373" y="26" font-size="20" font-weight="680" text-anchor="middle" fill="#243e35">E2 放在卡 1</text>
+  <rect x="8" y="47" width="484" height="83" rx="5" fill="#edf6f0" stroke="#aabbb1" />
+  <text x="37" y="96" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">卡 0</text>
+  <rect x="8" y="146" width="484" height="83" rx="5" fill="#fcf5e8" stroke="#aabbb1" />
+  <text x="37" y="195" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">卡 1</text>
+  <rect x="73" y="66" width="146" height="46" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="146.0" y="95.46000000000001" font-size="19" font-weight="620" text-anchor="middle" fill="#243e35">E2   ·   64 行</text>
+  <rect x="73" y="165" width="146" height="46" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="146.0" y="187" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">E2   ·   64 行</text>
+  <rect x="295" y="66" width="166" height="46" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="378.0" y="95.46000000000001" font-size="19" font-weight="620" text-anchor="middle" fill="#243e35">64 行输入</text>
+  <rect x="295" y="165" width="166" height="46" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="378.0" y="187" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">E2 · 128 行</text>
+  <text x="378" y="205" font-size="15" text-anchor="middle" fill="#51695e">本地 64 ＋ 远端 64</text>
+  <path d="M378 113V160" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <path d="M253 54V222" fill="none" stroke="#a9b6ae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+</svg>

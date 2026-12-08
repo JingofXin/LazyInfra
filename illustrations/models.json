@@ -117,7 +117,8 @@
     "license_url": "",
     "reference": "https://ai-infra-atlas.scse1082.chatgpt.site/architectures#topic-4-2",
     "anchor_text": "源端按原 token 行号和专家槽位找回原有权重",
-    "anchor_id": "fig-4-2-6"
+    "anchor_id": "fig-4-2-6",
+    "replaced_by": "topic-9-2-按目的设备计算派发载荷"
   },
   {
     "section": "3.1",

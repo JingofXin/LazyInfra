@@ -196,6 +196,7 @@ main.quick-layout{display:block}
 #quick-detail .katex math{font-family:"STIX Two Math","Cambria Math",math;max-width:none}
 #quick-detail .math-display math{width:max-content;min-width:100%;font-size:1.1em}
 #quick-detail .book-plate,#quick-detail .inline-diagram{margin:16px auto;max-width:100%}
+#quick-detail .inline-diagram[id^="diagram-ep-"]{max-width:min(100%,32.5rem)}
 #quick-detail .plate-image{display:block;text-align:center}
 #quick-detail img{display:block;max-width:100%;width:auto;height:auto;max-height:38rem;object-fit:contain;margin:auto}
 #quick-detail figcaption{font-size:13px;color:var(--muted);margin:6px 0;line-height:1.6}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 302" role="img" aria-labelledby="title desc">
+  <title id="title">两张源卡到两张执行卡的派发表</title>
+  <desc id="desc">源卡零的任务数为一和三，源卡一的任务数为二和二。绿色和黄色的深色格是跨卡流量，浅色是本地任务。</desc>
+  <style>text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }</style>
+  <defs><marker id="arr" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#688477"/></marker></defs>
+  <text x="210" y="29" font-size="20" font-weight="660" text-anchor="middle" fill="#243e35">到卡 0</text>
+  <text x="392" y="29" font-size="20" font-weight="660" text-anchor="middle" fill="#243e35">到卡 1</text>
+  <text x="210" y="52" font-size="16" font-weight="520" text-anchor="middle" fill="#243e35">E0、E1</text>
+  <text x="392" y="52" font-size="16" font-weight="520" text-anchor="middle" fill="#243e35">E2、E3</text>
+  <text x="57" y="102" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">来自卡 0</text>
+  <text x="57" y="129" font-size="17" font-weight="520" text-anchor="middle" fill="#243e35">a、b</text>
+  <text x="57" y="201" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">来自卡 1</text>
+  <text x="57" y="228" font-size="17" font-weight="520" text-anchor="middle" fill="#243e35">c、d</text>
+  <rect x="126" y="65" width="171" height="91" rx="5" fill="#edf6f0" stroke="#aabbb1" />
+  <text x="211" y="117" font-size="21" font-weight="640" text-anchor="middle" fill="#243e35">a → E0</text>
+  <rect x="306" y="65" width="171" height="91" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="391" y="102" font-size="21" font-weight="640" text-anchor="middle" fill="#243e35">a、b → E2</text>
+  <text x="391" y="134" font-size="21" font-weight="640" text-anchor="middle" fill="#243e35">b → E3</text>
+  <rect x="126" y="164" width="171" height="91" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="211" y="201" font-size="21" font-weight="640" text-anchor="middle" fill="#243e35">c → E1</text>
+  <text x="211" y="233" font-size="21" font-weight="640" text-anchor="middle" fill="#243e35">d → E0</text>
+  <rect x="306" y="164" width="171" height="91" rx="5" fill="#fcf5e8" stroke="#aabbb1" />
+  <text x="391" y="216" font-size="21" font-weight="640" text-anchor="middle" fill="#243e35">c、d → E3</text>
+  <text x="210" y="287" font-size="19" font-weight="660" text-anchor="middle" fill="#243e35">合计 3 行</text>
+  <text x="392" y="287" font-size="19" font-weight="660" text-anchor="middle" fill="#243e35">合计 5 行</text>
+</svg>

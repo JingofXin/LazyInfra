@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 278" role="img" aria-labelledby="title desc">
+  <title id="title">按专家容量比较真实路由、空位与溢出</title>
+  <desc id="desc">E0 二行，E1 一行，E2 二行，E3 三行。容量二多出一条，容量三空四格，变长批保留八条真实任务。</desc>
+  <style>text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }</style>
+  <defs><marker id="arr" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#688477"/></marker></defs>
+  <text x="25" y="27" font-size="18" font-weight="660" text-anchor="start" fill="#243e35">专家</text>
+  <text x="141" y="27" font-size="19" font-weight="660" text-anchor="middle" fill="#243e35">容量 2</text>
+  <text x="282" y="27" font-size="19" font-weight="660" text-anchor="middle" fill="#243e35">容量 3</text>
+  <text x="428" y="27" font-size="19" font-weight="660" text-anchor="middle" fill="#243e35">按实际长度</text>
+  <text x="25" y="72" font-size="19" font-weight="650" text-anchor="start" fill="#243e35">E0</text>
+  <rect x="81" y="47" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="98" y="70" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">a</text>
+  <rect x="119" y="47" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="136" y="70" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">d</text>
+  <rect x="216" y="47" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="233" y="70" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">a</text>
+  <rect x="254" y="47" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="271" y="70" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">d</text>
+  <rect x="292" y="47" width="34" height="34" rx="4" fill="#fff" stroke="#9caf9f" stroke-dasharray="4 3"/>
+  <text x="309" y="70" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">–</text>
+  <rect x="360" y="47" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="377" y="70" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">a</text>
+  <rect x="398" y="47" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="415" y="70" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">d</text>
+  <text x="25" y="121" font-size="19" font-weight="650" text-anchor="start" fill="#243e35">E1</text>
+  <rect x="81" y="96" width="34" height="34" rx="4" fill="#f7e2ba" stroke="#9caf9f" />
+  <text x="98" y="119" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">c</text>
+  <rect x="119" y="96" width="34" height="34" rx="4" fill="#fff" stroke="#9caf9f" stroke-dasharray="4 3"/>
+  <text x="136" y="119" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">–</text>
+  <rect x="216" y="96" width="34" height="34" rx="4" fill="#f7e2ba" stroke="#9caf9f" />
+  <text x="233" y="119" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">c</text>
+  <rect x="254" y="96" width="34" height="34" rx="4" fill="#fff" stroke="#9caf9f" stroke-dasharray="4 3"/>
+  <text x="271" y="119" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">–</text>
+  <rect x="292" y="96" width="34" height="34" rx="4" fill="#fff" stroke="#9caf9f" stroke-dasharray="4 3"/>
+  <text x="309" y="119" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">–</text>
+  <rect x="360" y="96" width="34" height="34" rx="4" fill="#f7e2ba" stroke="#9caf9f" />
+  <text x="377" y="119" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">c</text>
+  <text x="25" y="170" font-size="19" font-weight="650" text-anchor="start" fill="#243e35">E2</text>
+  <rect x="81" y="145" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="98" y="168" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">a</text>
+  <rect x="119" y="145" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="136" y="168" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">b</text>
+  <rect x="216" y="145" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="233" y="168" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">a</text>
+  <rect x="254" y="145" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="271" y="168" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">b</text>
+  <rect x="292" y="145" width="34" height="34" rx="4" fill="#fff" stroke="#9caf9f" stroke-dasharray="4 3"/>
+  <text x="309" y="168" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">–</text>
+  <rect x="360" y="145" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="377" y="168" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">a</text>
+  <rect x="398" y="145" width="34" height="34" rx="4" fill="#cee7d9" stroke="#9caf9f" />
+  <text x="415" y="168" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">b</text>
+  <text x="25" y="219" font-size="19" font-weight="650" text-anchor="start" fill="#243e35">E3</text>
+  <rect x="81" y="194" width="34" height="34" rx="4" fill="#f7e2ba" stroke="#9caf9f" />
+  <text x="98" y="217" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">b</text>
+  <rect x="119" y="194" width="34" height="34" rx="4" fill="#f7e2ba" stroke="#9caf9f" />
+  <text x="136" y="217" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">c</text>
+  <rect x="157" y="194" width="34" height="34" rx="4" fill="#f5ddd4" stroke="#b66650" />
+  <text x="174" y="217" font-size="18" font-weight="650" text-anchor="middle" fill="#843d2b">d</text>
+  <rect x="216" y="194" width="34" height="34" rx="4" fill="#f7e2ba" stroke="#9caf9f" />
+  <text x="233" y="217" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">b</text>
+  <rect x="254" y="194" width="34" height="34" rx="4" fill="#f7e2ba" stroke="#9caf9f" />
+  <text x="271" y="217" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">c</text>
+  <rect x="292" y="194" width="34" height="34" rx="4" fill="#f7e2ba" stroke="#9caf9f" />
+  <text x="309" y="217" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">d</text>
+  <rect x="360" y="194" width="34" height="34" rx="4" fill="#f7e2ba" stroke="#9caf9f" />
+  <text x="377" y="217" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">b</text>
+  <rect x="398" y="194" width="34" height="34" rx="4" fill="#f7e2ba" stroke="#9caf9f" />
+  <text x="415" y="217" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">c</text>
+  <rect x="436" y="194" width="34" height="34" rx="4" fill="#f7e2ba" stroke="#9caf9f" />
+  <text x="453" y="217" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">d</text>
+  <text x="250" y="262" font-size="17" font-weight="560" text-anchor="middle" fill="#243e35">虚线格是空位　·　红色 d 是超出容量的路由</text>
+</svg>

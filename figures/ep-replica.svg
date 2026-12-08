@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 280" role="img" aria-labelledby="title desc">
+  <title id="title">E3 副本摊开计算并归并梯度</title>
+  <desc id="desc">b 的 E3 路由从卡一挪到卡零。卡零的 b 梯度和卡一的 c、d 梯度在专家更新前归并。</desc>
+  <style>text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }</style>
+  <defs><marker id="arr" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#688477"/></marker></defs>
+  <text x="70" y="28" font-size="17" font-weight="650" text-anchor="middle" fill="#243e35">执行卡</text>
+  <text x="184" y="28" font-size="19" font-weight="670" text-anchor="middle" fill="#243e35">单份 E3</text>
+  <text x="382" y="28" font-size="19" font-weight="670" text-anchor="middle" fill="#243e35">增加 E3 副本</text>
+  <rect x="9" y="46" width="482" height="43" rx="5" fill="#edf6f0" stroke="#aabbb1" />
+  <text x="44" y="74" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">卡 0</text>
+  <rect x="97" y="52" width="30" height="31" rx="5" fill="#e4ece7" stroke="#aabbb1" />
+  <text x="112.0" y="72.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">a₀</text>
+  <rect x="129" y="52" width="30" height="31" rx="5" fill="#e4ece7" stroke="#aabbb1" />
+  <text x="144.0" y="72.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">d₀</text>
+  <rect x="161" y="52" width="30" height="31" rx="5" fill="#e4ece7" stroke="#aabbb1" />
+  <text x="176.0" y="72.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">c₁</text>
+  <rect x="303" y="52" width="30" height="31" rx="5" fill="#e4ece7" stroke="#aabbb1" />
+  <text x="318.0" y="72.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">a₀</text>
+  <rect x="335" y="52" width="30" height="31" rx="5" fill="#e4ece7" stroke="#aabbb1" />
+  <text x="350.0" y="72.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">d₀</text>
+  <rect x="367" y="52" width="30" height="31" rx="5" fill="#e4ece7" stroke="#aabbb1" />
+  <text x="382.0" y="72.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">c₁</text>
+  <rect x="399" y="52" width="30" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="414.0" y="72.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">b₃</text>
+  <text x="269" y="75" font-size="20" font-weight="650" text-anchor="middle" fill="#243e35">→</text>
+  <rect x="9" y="98" width="482" height="43" rx="5" fill="#fcf5e8" stroke="#aabbb1" />
+  <text x="44" y="126" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">卡 1</text>
+  <rect x="97" y="104" width="30" height="31" rx="5" fill="#e4ece7" stroke="#aabbb1" />
+  <text x="112.0" y="124.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">a₂</text>
+  <rect x="129" y="104" width="30" height="31" rx="5" fill="#e4ece7" stroke="#aabbb1" />
+  <text x="144.0" y="124.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">b₂</text>
+  <rect x="161" y="104" width="30" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="176.0" y="124.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">b₃</text>
+  <rect x="193" y="104" width="30" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="208.0" y="124.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">c₃</text>
+  <rect x="225" y="104" width="30" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="240.0" y="124.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">d₃</text>
+  <rect x="303" y="104" width="30" height="31" rx="5" fill="#e4ece7" stroke="#aabbb1" />
+  <text x="318.0" y="124.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">a₂</text>
+  <rect x="335" y="104" width="30" height="31" rx="5" fill="#e4ece7" stroke="#aabbb1" />
+  <text x="350.0" y="124.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">b₂</text>
+  <rect x="367" y="104" width="30" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="382.0" y="124.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">c₃</text>
+  <rect x="399" y="104" width="30" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="414.0" y="124.94" font-size="16" font-weight="620" text-anchor="middle" fill="#243e35">d₃</text>
+  <text x="269" y="127" font-size="20" font-weight="650" text-anchor="middle" fill="#243e35">→</text>
+  <text x="250" y="157" font-size="16" font-weight="520" text-anchor="middle" fill="#243e35">下标是专家号。b₃ 改在卡 0 执行。</text>
+  <rect x="16" y="182" width="214" height="37" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="123.0" y="206.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">E3 梯度 · 来自 b</text>
+  <rect x="270" y="182" width="214" height="37" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="377.0" y="206.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">E3 梯度 · 来自 c、d</text>
+  <path d="M123 220V236H244" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <path d="M377 220V236H256" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <text x="250" y="265" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">归并 → 更新 E3 → 两份权重使用同一新版本</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 254" role="img" aria-labelledby="title desc">
+  <title id="title">接收、按专家计算、恢复来源顺序都在卡零</title>
+  <desc id="desc">卡零收到带目标专家编号的 a、c、d，按 E0 的 a、d 和 E1 的 c 计算。逆置换后已经产生的输出恢复为 a、c、d 的顺序，下一步才回传。</desc>
+  <style>text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }</style>
+  <defs><marker id="arr" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#688477"/></marker></defs>
+  <text x="250" y="24" font-size="19" font-weight="680" text-anchor="middle" fill="#243e35">卡 0 的本地缓冲区</text>
+  <text x="80" y="56" font-size="18" font-weight="640" text-anchor="middle" fill="#243e35">按来源接收</text>
+  <text x="250" y="56" font-size="18" font-weight="640" text-anchor="middle" fill="#243e35">按专家计算</text>
+  <text x="419" y="56" font-size="18" font-weight="640" text-anchor="middle" fill="#243e35">恢复来源顺序</text>
+  <rect x="20" y="71" width="119" height="38" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="79.5" y="96.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">a → E0</text>
+  <rect x="20" y="124" width="119" height="38" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="79.5" y="149.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">c → E1</text>
+  <rect x="20" y="177" width="119" height="38" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="79.5" y="202.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">d → E0</text>
+  <rect x="190" y="71" width="119" height="38" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="249.5" y="96.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">E0(a)</text>
+  <rect x="190" y="124" width="119" height="38" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="249.5" y="149.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">E0(d)</text>
+  <rect x="190" y="177" width="119" height="38" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="249.5" y="202.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">E1(c)</text>
+  <rect x="360" y="71" width="119" height="38" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="419.5" y="96.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">E0(a)</text>
+  <rect x="360" y="124" width="119" height="38" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="419.5" y="149.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">E1(c)</text>
+  <rect x="360" y="177" width="119" height="38" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="419.5" y="202.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">E0(d)</text>
+  <path d="M141 90C157 90 171 90 186 90" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <path d="M311 90C327 90 341 90 356 90" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <path d="M141 143C157 143 171 196 186 196" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <path d="M311 196C327 196 341 143 356 143" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <path d="M141 196C157 196 171 143 186 143" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <path d="M311 143C327 143 341 196 356 196" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <text x="80" y="240" font-size="15" font-weight="560" text-anchor="middle" fill="#243e35">本地 a｜远端 c、d</text>
+  <text x="250" y="240" font-size="15" font-weight="560" text-anchor="middle" fill="#243e35">E0 两行 · E1 一行</text>
+  <text x="419" y="240" font-size="15" font-weight="620" text-anchor="middle" fill="#243e35">三行仍在卡 0</text>
+</svg>

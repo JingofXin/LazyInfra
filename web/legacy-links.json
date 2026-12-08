@@ -368,9 +368,9 @@
     "topic-1-5-按目的设备计算派发载荷": "topic-9-2-按目的设备计算派发载荷",
     "topic-1-5-用负载分布解释慢步": "topic-9-2-用负载分布解释慢步",
     "topic-1-5-辅助损失怎样改变后续路由": "topic-3-2-辅助损失怎样改变后续路由",
-    "topic-1-5-问-256-experts-top-6-用-allgather-会不会一定更慢": "topic-9-2-问-256-experts-top-6-用-allgather-会不会一定更慢",
-    "topic-1-5-问-为何普通-ep-把副本分散-fsep-却有人提议把副本放近-历史负载可靠么": "topic-9-3-问-为何普通-ep-把副本分散-fsep-却有人提议把副本放近-历史负载可靠么",
-    "topic-1-5-问-四卡每卡-2-个专家和-5-个-token-前反向具体怎么走": "topic-9-2-问-四卡每卡-2-个专家和-5-个-token-前反向具体怎么走",
+    "topic-1-5-问-256-experts-top-6-用-allgather-会不会一定更慢": "topic-9-2-按目的设备计算派发载荷",
+    "topic-1-5-问-为何普通-ep-把副本分散-fsep-却有人提议把副本放近-历史负载可靠么": "topic-9-3-在执行位置重建专家",
+    "topic-1-5-问-四卡每卡-2-个专家和-5-个-token-前反向具体怎么走": "topic-9-2-两路输出怎样合回一行",
     "topic-1-5-问-训练数据属于相近领域-expert-会集中吗-aux-loss-会训练更多专家吗": "topic-3-2-问-训练数据属于相近领域-expert-会集中吗-aux-loss-会训练更多专家吗",
     "topic-1-6-mot-双分支的空输入与多步验收": "topic-10-2-mot-双分支的空输入与多步验收",
     "topic-1-6-进阶-gtp-票据和-mot-历史实验": "topic-10-2-进阶-gtp-票据和-mot-历史实验",
@@ -422,7 +422,7 @@
     "topic-4-1-rope-在一个-head-内怎样编码位置": "topic-2-2-rope-在一个-head-内怎样编码位置",
     "topic-4-2-专家容量-溢出与最慢设备": "topic-3-3-专家容量-溢出与最慢设备",
     "topic-4-2-固定路由后的反向与实现检查": "topic-3-2-固定路由后的反向与实现检查",
-    "topic-4-2-问-专家有-256-个-top-k-6-时-allgather-一定比-alltoall-浪费吗": "topic-9-2-问-专家有-256-个-top-k-6-时-allgather-一定比-alltoall-浪费吗",
+    "topic-4-2-问-专家有-256-个-top-k-6-时-allgather-一定比-alltoall-浪费吗": "topic-9-2-按目的设备计算派发载荷",
     "topic-4-5-glm-5-3-与-glm-5-3-flash": "topic-5-2-3-glm-5-3-与-glm-5-3-flash",
     "topic-4-5-kimi-k2-与-kimi-linear": "topic-5-2-5-kimi-k2-与-kimi-linear",
     "topic-4-5-minimax-lightning-attention-与-msa": "topic-5-2-4-minimax-lightning-attention-与-msa",
@@ -467,6 +467,12 @@
     "topic-a-3-历史提问与可复查边界": "topic-a-2-历史提问与可复查边界",
     "topic-a-3-复盘例题-历史-mot-生命周期变化": "topic-a-2-复盘例题-历史-mot-生命周期变化",
     "topic-a-3-证据入口与范围": "topic-a-2-证据入口与范围",
-    "topic-r-5-从第二次更新的偏差回溯第一个错误张量": "topic-r-5-从第二次前向的偏差回溯第一个错误张量"
+    "topic-r-5-从第二次更新的偏差回溯第一个错误张量": "topic-r-5-从第二次前向的偏差回溯第一个错误张量",
+    "topic-9-1-每条路由都要有回程地址": "topic-9-2-每条路由都要有回程地址",
+    "topic-9-2-问-四卡每卡-2-个专家和-5-个-token-前反向具体怎么走": "topic-9-2-两路输出怎样合回一行",
+    "topic-9-2-问-256-experts-top-6-用-allgather-会不会一定更慢": "topic-9-2-按目的设备计算派发载荷",
+    "topic-9-2-问-专家有-256-个-top-k-6-时-allgather-一定比-alltoall-浪费吗": "topic-9-2-按目的设备计算派发载荷",
+    "topic-9-3-问-为何普通-ep-把副本分散-fsep-却有人提议把副本放近-历史负载可靠么": "topic-9-3-在执行位置重建专家",
+    "diagram-moe-dispatch-return": "topic-9-2-每条路由都要有回程地址"
   }
 }

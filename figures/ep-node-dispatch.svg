@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 224" role="img" aria-labelledby="title desc">
+  <title id="title">同一目的节点内转发给两位专家</title>
+  <desc id="desc">源节点经 IB 发送一份 b 到远端节点的接收卡，然后经机内链路分别送到 E2、E3。</desc>
+  <style>text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }</style>
+  <defs><marker id="arr" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#688477"/></marker></defs>
+  <rect x="8" y="52" width="135" height="128" rx="5" fill="#edf6f0" stroke="#aabbb1" />
+  <rect x="268" y="25" width="224" height="186" rx="5" fill="#fcf5e8" stroke="#aabbb1" />
+  <text x="76" y="79" font-size="19" font-weight="650" text-anchor="middle" fill="#243e35">源节点</text>
+  <text x="379" y="52" font-size="19" font-weight="650" text-anchor="middle" fill="#243e35">目的节点</text>
+  <rect x="25" y="101" width="102" height="44" rx="5" fill="#cee7d9" stroke="#aabbb1" />
+  <text x="76.0" y="129.46" font-size="19" font-weight="620" text-anchor="middle" fill="#243e35">输入 b</text>
+  <rect x="285" y="98" width="74" height="46" rx="5" fill="#f1f3ef" stroke="#aabbb1" />
+  <text x="322.0" y="126.78" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">接收卡</text>
+  <rect x="404" y="67" width="71" height="41" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="439.5" y="93.96000000000001" font-size="19" font-weight="620" text-anchor="middle" fill="#243e35">E2</text>
+  <rect x="404" y="151" width="71" height="41" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
+  <text x="439.5" y="177.96" font-size="19" font-weight="620" text-anchor="middle" fill="#243e35">E3</text>
+  <path d="M130 123H281" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <text x="205" y="106" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">IB · 一行</text>
+  <path d="M361 120H376V87H400" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <path d="M376 120V171H400" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <text x="428" y="137" font-size="15" font-weight="610" text-anchor="middle" fill="#243e35">NVLink</text>
+</svg>
