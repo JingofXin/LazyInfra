@@ -80,7 +80,8 @@
     "license_url": "",
     "method": "svg",
     "anchor_text": "只跟踪一个参数 $w$ 的梯度；真实模型对每个参数坐标分别做同样的合并。每个有效监督 token 等权时，rank 的贡献随有效 token 数变化。下面每格依次记录监督数和梯度和，统计范围覆盖一次更新的两个微批。",
-    "anchor_id": "fig-1-1-5"
+    "anchor_id": "fig-1-1-5",
+    "replaced_by": "topic-7-1-微批累积与有效-token-归一化"
   },
   {
     "section": "7.3",
@@ -93,7 +94,8 @@
     "license_url": "",
     "method": "imagegen",
     "anchor_text": "两次有效 token 数相同，设备轨道分别长 80 和 90 ms。若它们比取数晚启动 20 和 5 ms，且都结束于更新完成，墙钟就是 100 和 95 ms，设备片段的排序与整步相反。同步训练还要以最慢的必要参与者为准。",
-    "anchor_id": "fig-1-1-19"
+    "anchor_id": "fig-1-1-19",
+    "replaced_by": "topic-7-3-梯度分桶与更新前的等待"
   },
   {
     "section": "8.2",
@@ -1285,7 +1287,8 @@
     "license_url": "",
     "method": "imagegen",
     "anchor_text": "逐微批 RS 可以把结果直接加到本地分片，末批同步的实现则可能暂留完整梯度。大矩阵的临时 dW 和多个在",
-    "anchor_id": "fig-1-1-13"
+    "anchor_id": "fig-1-1-13",
+    "replaced_by": "topic-7-2-三级切分的显存与通信代价"
   },
   {
     "section": "8.1",
@@ -1518,7 +1521,6 @@
   },
   {
     "section": "7.3",
-    "heading": "Megatron 的梯度桶如何识别最后一份贡献",
     "file": "systems-r1-bucket-ready.svg",
     "caption": "与正文同一时间模型：R0 在 2 ms 就绪，R1 在 7 ms 就绪，归约于 7–10 ms 完成。R0 等到结果可读的 8 ms 包括 5 ms 伙伴等待与 3 ms 归约；入队时刻不等于数据全组就绪时刻。",
     "source": "",
@@ -1526,8 +1528,8 @@
     "license": "本书原创插图",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "通知齐全也会有到达差。R0 在 2 ms 就绪，R1 在 7 ms 就绪，双方到齐后再传 3 ms，最早在 10 ms 完成。R0 看到的 8 ms 包括等 R1 的 5 ms。",
     "anchor_id": "fig-1-1-3",
+    "replaced_by": "topic-7-3-梯度分桶与更新前的等待",
     "adaptation": "确定性 SVG：按正文数据重绘"
   },
   {
@@ -1620,7 +1622,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "数据并行（DP）让多个训练进程各持一份模型、读取不同数据。每个进程以 rank 编号。一次更新中，各 rank 先用同一版权重计算，再合并本地梯度，得到共同的更新方向。",
-    "anchor_id": "fig-1-1-1"
+    "anchor_id": "fig-1-1-1",
+    "replaced_by": "topic-7-1-从平均损失推导梯度同步"
   },
   {
     "section": "7.1",
@@ -1633,11 +1636,11 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "把所有归约放到最后一层反向之后，更新前就会多出一段纯通信时间。后文用这条时间线衡量提前发桶能省多少等待。",
-    "anchor_id": "fig-1-1-2"
+    "anchor_id": "fig-1-1-2",
+    "replaced_by": "topic-7-3-梯度分桶与更新前的等待"
   },
   {
     "section": "7.3",
-    "heading": "Megatron 的梯度桶如何识别最后一份贡献",
     "file": "core-hf-dp_overlap3.svg",
     "caption": "将若干梯度放进同一桶会改变归约的发起粒度；桶中最后一个必要贡献决定本地可发送时刻。",
     "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/dp_overlap3.svg",
@@ -1645,8 +1648,8 @@
     "license": "Apache-2.0",
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
-    "anchor_text": "在 XLM Megatron Core 快照 `b073652e5` 的普通 GPU 缓冲路径，hook 先累加 `main_grad`，再调用 `register_grad_ready`。就绪按参数通知计数，通信按 bucket group 调度，一个组可含多个桶。启用重叠时，第一个训练迭代在反向尾部发通信；这里的“首批”指包含全部累积微批的首次迭代。随后 `reset` 记录这次迭代末微批的通知次数，作为以后判断完成的本地模板。例如 {T:2,V:1} 表示 T 要收到两次通知、V 要收到一次，并不表示它们的梯度数值是 2 和 1。之后的迭代只有在本地计数完全匹配时，hook 才发出该组。各 rank 独立判断，无需交换时刻或据此重排桶。",
-    "anchor_id": "fig-1-1-4"
+    "anchor_id": "fig-1-1-4",
+    "replaced_by": "topic-7-3-梯度分桶与更新前的等待"
   },
   {
     "section": "7.2",
@@ -1659,7 +1662,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "先让 owner 得到自己的全局梯度。最直观的做法是对完整梯度做 AllReduce；owner 再更新",
-    "anchor_id": "fig-1-1-6"
+    "anchor_id": "fig-1-1-6",
+    "replaced_by": "topic-7-2-zero-1"
   },
   {
     "section": "7.2",
@@ -1672,7 +1676,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "先让 owner 得到自己的全局梯度。最直观的做法是对完整梯度做 AllReduce；owner 再更新",
-    "anchor_id": "fig-1-1-7"
+    "anchor_id": "fig-1-1-7",
+    "replaced_by": "topic-7-2-zero-1"
   },
   {
     "section": "7.2",
@@ -1685,7 +1690,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "沿用 A、B 两段，把已归约的梯度也按 owner 保存。设两卡监督数相同且局部 loss 均取均值，R",
-    "anchor_id": "fig-1-1-9"
+    "anchor_id": "fig-1-1-9",
+    "replaced_by": "topic-7-2-zero-2"
   },
   {
     "section": "7.2",
@@ -1699,7 +1705,8 @@
     "method": "source",
     "adaptation": "截取参数和梯度缓冲区所有权图；省略原图的索引表",
     "anchor_text": "按组内约定的有效全局索引拼回梯度，跳过对齐填充，再对照单卡平均梯度。读回下一步前向结果，再验参数交换与 Adam 动量恢复。",
-    "anchor_id": "fig-1-1-10"
+    "anchor_id": "fig-1-1-10",
+    "replaced_by": "topic-7-2-zero-2"
   },
   {
     "section": "7.2",
@@ -1712,7 +1719,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "ZeRO-3 将计算参数也分片。PyTorch 的全分片数据并行（Fully Sharded Data ",
-    "anchor_id": "fig-1-1-11"
+    "anchor_id": "fig-1-1-11",
+    "replaced_by": "topic-7-2-zero-3与fsdp"
   },
   {
     "section": "7.3",
@@ -1725,7 +1733,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "一个 FSDP 单元可是一层、数层或子模块。前向用 AG 恢复该单元，若反向前已重新分片，则按反向需要再恢复。dW 通过 RS 回到各分片的更新者。ZeRO-1/2 的计算参数通常已齐全，参数同步一般用于分发更新后的权重。",
-    "anchor_id": "fig-1-1-15"
+    "anchor_id": "fig-1-1-15",
+    "replaced_by": "topic-7-3-前向释放权重后的反向拼回"
   },
   {
     "section": "7.3",
@@ -1738,7 +1747,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "沿用两个独立单元，且一步只有一个微批。前向按 1、2 分别收集并释放，反向按 2、1 各收集一次，共四次逻辑 AG。若单元 2 的前向缓冲一直留到反向，就省掉它的第二次收集，同时延长显存占用。",
-    "anchor_id": "fig-1-1-16"
+    "anchor_id": "fig-1-1-16",
+    "replaced_by": "topic-7-3-预取-prefetch"
   },
   {
     "section": "7.3",
@@ -1751,7 +1761,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "宽度 4,096、长度 32,768 的 BF16 残差为 256 MiB。八卡仅做 DP 时，每卡这笔残差仍按 256 MiB 记。若另有两个同样大的缓冲恰在峰值同时存活，会多出 512 MiB，若早已释放则未必影响整步峰值。",
-    "anchor_id": "fig-1-1-18"
+    "anchor_id": "fig-1-1-18",
+    "replaced_by": "topic-7-3-本章小结"
   },
   {
     "section": "7.3",
@@ -1765,7 +1776,8 @@
     "method": "source",
     "adaptation": "原图裁切，仅保留完整可读的量化数据面板",
     "anchor_text": "常驻状态能容纳时，若反向被注意力激活撑满，试算序列切分或选择性重算的收益。激活检查点只留选定的前向边界值，反向在边界重跑一段前向以恢复所需中间量，因此用更多计算换较短的激活驻留。ZeRO 的模型状态账本只涵盖权重、梯度和优化器状态。若加载或保存才 OOM，单测是否临时收齐了模型或优化器状态。",
-    "anchor_id": "fig-1-1-14"
+    "anchor_id": "fig-1-1-14",
+    "replaced_by": "topic-7-3-预取-prefetch"
   },
   {
     "section": "8.1",

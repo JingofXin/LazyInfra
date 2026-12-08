@@ -228,3 +228,11 @@ class Catalog:
                 self.source_links[page.removesuffix(".html") + ".md#" + anchor] = url
                 for alias in plate.get("anchor_aliases", []):
                     targets[quote(alias)] = url
+
+        # Preserve published figure bookmarks when a chapter replaces its diagrams.
+        for plate in illustrations.superseded:
+            url = targets[quote(plate["replaced_by"])]
+            page = url.split("#", 1)[0].removesuffix(".html")
+            for anchor in [plate["anchor_id"], *plate.get("anchor_aliases", [])]:
+                targets[quote(anchor)] = url
+                self.source_links[f"{page}.md#{anchor}"] = url

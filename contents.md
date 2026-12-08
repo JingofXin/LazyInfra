@@ -28,7 +28,7 @@
 先用两张卡算懂通信，再决定怎样切分数据、模型状态、层与专家。最后把并行组放回实际的设备和链路。
 
 - [第 6 章 · 通信原语、拓扑与底层网络](chapters/communication.md)
-- [第 7 章 · 数据并行与状态切分](chapters/data-parallel.md)
+- [第 7 章 · 数据并行与训练状态切分](chapters/data-parallel.md)
 - [第 8 章 · 模型切分：张量、序列、上下文与流水线并行](chapters/model-parallel.md)
 - [第 9 章 · 专家并行与 MoE 路由调度](chapters/expert-parallel.md)
 - [第 10 章 · 多维并行布局与权重生命周期](chapters/parallel-layout.md)

@@ -180,7 +180,7 @@ DDP 的反向钩子在梯度就绪时通知桶。无图 rank 若跳过视觉分�
 
 用两个标量分别代表主干和视觉参数。两个等权样本的局部导数分别是 rank 0 的 (2,6) 和 rank 1 的 (4,0)，所以两个全局平均梯度都是 3。无图损失对视觉参数的导数为零，但没有钩子时，桶不会自动得到通知。通过未用参数检测、显式零贡献或共同更新边界处理后，逐项验梯度和一步更新，抓出漏更新或把本地的 6 当成平均值的错误。
 
-即使视觉参数有单独并行组，也要汇总全部有效贡献。若目标是全局有效 token 平均损失，以整次更新的全局有效数为分母，再依归约是求和还是求平均缩放每个 rank 的局部损失和。 [§7.1 两 rank × 两 microbatch 求全局 token mean](data-parallel.md#两-rank--两-microbatch-求全局-token-mean)
+即使视觉参数有单独并行组，也要汇总全部有效贡献。若目标是全局有效 token 平均损失，以整次更新的全局有效数为分母，再依归约是求和还是求平均缩放每个 rank 的局部损失和。 [§7.1 微批累积与有效 token 归一化](data-parallel.md#微批累积与有效-token-归一化)
 
 占位输入（dummy 或 fake）可以保持各 rank 执行同一分支。即使掩码使其损失贡献为零，执行过的算子仍耗时占显存。分别记有效任务 token、实际执行的占位 token、无数据只填零梯度三种账目。零梯度、None 梯度与冻结权重对优化器和指数移动平均（EMA） 的含义可能不同。用 recipe、输入计数与 trace 确认占位长度及执行路径。
 
@@ -192,7 +192,7 @@ DDP 的反向钩子在梯度就绪时通知桶。无图 rank 若跳过视觉分�
 
 ### 进阶：梯度桶的发起顺序和框架设置
 
-在 §7.3 的两 rank CPU 模型（单链路假设）中，可分别检查共同发起顺序与缺失通知。两卡都按 A、B 发起，15 ms 完成。都按 B、A 发起，13 ms 完成。rank 1 少 A 的就绪事件则报错。 [§7.3 两卡桶就绪实验](data-parallel.md#megatron-的梯度桶如何识别最后一份贡献)
+两 rank 的 CPU 实验把链路简化为串行传输，用来检查共同发起顺序与缺失通知。两卡都按 A、B 发起，15 ms 完成。都按 B、A 发起，13 ms 完成。rank 1 少 A 的就绪事件则报错。 [两卡桶就绪实验](../labs/bucket_readiness.py) · [§7.3 梯度分桶与更新前的等待](data-parallel.md#梯度分桶与更新前的等待)
 
 动态分支造成缺通知时，检查 `find_unused_parameters=True`，并单测遍历 autograd 图的成本。累积时用 `no_sync()` 包住末微批之前的前向与反向，末微批正常同步，验证早期贡献。只有所有 rank 全程保持同一未用参数集合才用 `skip_all_reduce_unused_params`。静态图也要求使用集合和图跨步稳定。换分布式栈时重新核对这些规则。 [PyTorch DDP 内部机制](https://docs.pytorch.org/docs/stable/notes/ddp.html) [PyTorch DDP API](https://docs.pytorch.org/docs/2.15/generated/torch.nn.parallel.DistributedDataParallel.html)
 

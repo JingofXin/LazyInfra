@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="224" viewBox="0 0 510 224" role="img" aria-labelledby="title desc">
+  <title id="title">一个全分片单元的权重与梯度</title>
+  <desc id="desc">前向和反向的每次 AG 都有两笔传输。蓝色实线向右传 A，绿色虚线向左传 B。前向后释放完整缓冲，反向后梯度按坐标归位。沿用图 7-7d 的 SGD 更新后，下一轮开始前两卡只保留各自的新版权重片。</desc>
+  <style>
+    text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
+    .label { font-size: 14px; fill: #506c65; }
+    .bold { font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="send-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#186bb5"/>
+    </marker>
+    <marker id="send-b" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#147347"/>
+    </marker>
+  </defs>
+  <rect width="510" height="224" fill="#fcfdfb"/>
+  <text x="12" y="20" text-anchor="start" class="bold">当前层</text>
+  <text x="206" y="20" text-anchor="middle" class="bold">rank 0</text>
+  <text x="407" y="20" text-anchor="middle" class="bold">rank 1</text>
+  <path d="M8 28 L503 28" stroke="#c4d4ca" fill="none"/>
+  <path d="M306 32 L306 198" stroke="#c4d4ca" fill="none"/>
+  <g transform="translate(0 -2)">
+  <text x="8" y="49" text-anchor="start" class="label">计算前常驻</text>
+  <rect x="116" y="33" width="85" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="158.5" y="49.0" text-anchor="middle" class="">A [1, 2]</text>
+  <rect x="405" y="33" width="85" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="447.5" y="49.0" text-anchor="middle" class="">B [3, 4]</text>
+  </g>
+  <g fill="none" stroke="#186bb5" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M158.5 53 V57 H279" marker-end="url(#send-a)"/>
+    <path d="M279 57 H358.5 V70" marker-end="url(#send-a)"/>
+  </g>
+  <g fill="none" stroke="#147347" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 2.5">
+    <path d="M447.5 53 V64 H329" marker-end="url(#send-b)"/>
+    <path d="M329 64 H247.5 V70" marker-end="url(#send-b)"/>
+  </g>
+  <g transform="translate(0 10)">
+  <text x="8" y="76" text-anchor="start" class="label">前向 AG</text>
+  <rect x="116" y="60" width="85" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="158.5" y="76.0" text-anchor="middle" class="">A [1, 2]</text>
+  <rect x="205" y="60" width="85" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="247.5" y="76.0" text-anchor="middle" class="">B [3, 4]</text>
+  <rect x="316" y="60" width="85" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="358.5" y="76.0" text-anchor="middle" class="">A [1, 2]</text>
+  <rect x="405" y="60" width="85" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="447.5" y="76.0" text-anchor="middle" class="">B [3, 4]</text>
+  </g>
+  <g transform="translate(0 12)">
+  <text x="8" y="103" text-anchor="start" class="label">释放完整缓冲</text>
+  <rect x="116" y="87" width="85" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="158.5" y="103.0" text-anchor="middle" class="">A [1, 2]</text>
+  <rect x="405" y="87" width="85" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="447.5" y="103.0" text-anchor="middle" class="">B [3, 4]</text>
+  </g>
+  <g fill="none" stroke="#186bb5" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M158.5 121 V125 H279" marker-end="url(#send-a)"/>
+    <path d="M279 125 H358.5 V140" marker-end="url(#send-a)"/>
+  </g>
+  <g fill="none" stroke="#147347" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 2.5">
+    <path d="M447.5 121 V132 H329" marker-end="url(#send-b)"/>
+    <path d="M329 132 H247.5 V140" marker-end="url(#send-b)"/>
+  </g>
+  <g transform="translate(0 26)">
+  <text x="8" y="130" text-anchor="start" class="label">反向 AG</text>
+  <rect x="116" y="114" width="85" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="158.5" y="130.0" text-anchor="middle" class="">A [1, 2]</text>
+  <rect x="205" y="114" width="85" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="247.5" y="130.0" text-anchor="middle" class="">B [3, 4]</text>
+  <rect x="316" y="114" width="85" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="358.5" y="130.0" text-anchor="middle" class="">A [1, 2]</text>
+  <rect x="405" y="114" width="85" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="447.5" y="130.0" text-anchor="middle" class="">B [3, 4]</text>
+  </g>
+  <g transform="translate(0 28)">
+  <text x="8" y="157" text-anchor="start" class="label">梯度 RS ÷ 2</text>
+  <rect x="116" y="141" width="85" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="158.5" y="157.0" text-anchor="middle" class="">A [3, 4]</text>
+  <rect x="405" y="141" width="85" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="447.5" y="157.0" text-anchor="middle" class="">B [5, 6]</text>
+  </g>
+  <g transform="translate(0 30)">
+  <text x="8" y="184" text-anchor="start" class="label">更新后常驻</text>
+  <rect x="116" y="168" width="85" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="158.5" y="184.0" text-anchor="middle" class="">A [0.7, 1.6]</text>
+  <rect x="405" y="168" width="85" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="447.5" y="184.0" text-anchor="middle" class="">B [2.5, 3.4]</text>
+  </g>
+</svg>

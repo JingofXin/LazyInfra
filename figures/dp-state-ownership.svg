@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="182" viewBox="0 0 510 182" role="img" aria-labelledby="title desc">
+  <title id="title">DDP 与 ZeRO 的每卡显存及通信量</title>
+  <desc id="desc">按 70 亿参数、八卡均分计，四行显存依次是 112、38.5、26.25、14 GB。每步每卡发送 24.5、24.5 或 36.75、24.5、36.75 GB。</desc>
+  <style>
+    text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
+    .label { font-size: 14px; fill: #506c65; }
+    .bold { font-weight: 600; }
+  </style>
+  <rect width="510" height="182" fill="#fcfdfb"/>
+  <text x="10" y="20" text-anchor="start" class="bold">7B · 8 卡</text>
+  <text x="112" y="20" text-anchor="start" class="label">常驻状态 / 卡（GB）</text>
+  <text x="387" y="20" text-anchor="start" class="label">每步发送（GB）</text>
+  <path d="M10 28 L503 28" stroke="#c4d4ca" fill="none"/>
+  <text x="10" y="53" text-anchor="start" class="bold">DDP</text>
+  <rect x="108" y="38" width="201.6" height="18" rx="3" fill="#9bbbb0" stroke="none"/>
+  <text x="317.6" y="53" text-anchor="start" class="">112</text>
+  <text x="437" y="53" text-anchor="middle" class="">24.5</text>
+  <text x="10" y="82" text-anchor="start" class="bold">ZeRO-1</text>
+  <rect x="108" y="67" width="69.3" height="18" rx="3" fill="#9bbbb0" stroke="none"/>
+  <text x="185.3" y="82" text-anchor="start" class="">38.5</text>
+  <text x="437" y="82" text-anchor="middle" class="">24.5 或 36.75</text>
+  <text x="10" y="111" text-anchor="start" class="bold">ZeRO-2</text>
+  <rect x="108" y="96" width="47.25" height="18" rx="3" fill="#9bbbb0" stroke="none"/>
+  <text x="163.25" y="111" text-anchor="start" class="">26.25</text>
+  <text x="437" y="111" text-anchor="middle" class="">24.5</text>
+  <text x="10" y="140" text-anchor="start" class="bold">ZeRO-3</text>
+  <rect x="108" y="125" width="25.2" height="18" rx="3" fill="#9bbbb0" stroke="none"/>
+  <text x="141.2" y="140" text-anchor="start" class="">14</text>
+  <text x="437" y="140" text-anchor="middle" class="">36.75</text>
+  <text x="12" y="173" text-anchor="start" class="label">ZeRO-1 的两种发送量分别对应梯度 RS、梯度 AR。</text>
+</svg>

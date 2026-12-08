@@ -445,7 +445,7 @@ Adam m/v|56
 
 分片摊薄的是由组内各卡分担的状态。下面沿用 7B 的状态精度假设。例如八个数据并行 rank 各自保存完整的 BF16 权重与梯度，仅将主权重和两个矩状态均分。每卡的模型状态就从 112 GB 降为 $14+14+(28+56)/8=38.5$ GB。读分片图时，逐项找出分母对应哪个进程组。
 
-盘点真实实现时，在模型加载后、反向后、首次优化器更新后分别检查张量的 dtype、元素数和本卡持有的范围。首次更新可能才创建优化器状态，梯度累积也可能另用 FP32 缓冲。Megatron Core 的 BF16 参数、FP32 梯度分布式优化器采用另一套口径，每参数为 $6+12/d$ 字节，$d$ 为数据并行度。[分布式优化器的存储口径](https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/features/dist_optimizer.html) · [参数何时收集与释放](data-parallel.md#71-朴素数据并行的显存瓶颈与梯度同步)
+盘点真实实现时，在模型加载后、反向后、首次优化器更新后分别检查张量的 dtype、元素数和本卡持有的范围。首次更新可能才创建优化器状态，梯度累积也可能另用 FP32 缓冲。Megatron Core 的 BF16 参数、FP32 梯度分布式优化器采用另一套口径，每参数为 $6+12/d$ 字节，$d$ 为数据并行度。[分布式优化器的存储口径](https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/features/dist_optimizer.html) · [参数何时收集与释放](data-parallel.md#前向释放权重后的反向拼回)
 
 ### 从张量的存活时间算显存峰值
 

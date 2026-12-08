@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="506" height="185" viewBox="0 0 506 185" role="img" aria-labelledby="title desc">
+  <title id="title">ZeRO-2：先更新本片，再收齐新权重</title>
+  <desc id="desc">rank 0 将 A 的 [1,2] 减去 0.1 乘 [3,4]，rank 1 将 B 的 [3,4] 减去 0.1 乘 [5,6]。两卡分别得到 A=[0.7,1.6] 和 B=[2.5,3.4]，各向对方发送自己的新版计算权重片，最终都读到 [0.7,1.6,2.5,3.4]。</desc>
+  <style>
+    text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
+    .head { font-weight: 600; text-anchor: middle; }
+    .label { font-size: 14px; fill: #49665f; }
+    .cell { text-anchor: middle; font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1l5 2.5L1 6" fill="none" stroke="#517d98" stroke-width="1.3"/></marker>
+    <marker id="b" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1l5 2.5L1 6" fill="none" stroke="#467b68" stroke-width="1.3"/></marker>
+  </defs>
+  <rect width="506" height="185" fill="#fcfdfb"/>
+  <text x="189" y="20" class="head">rank 0</text>
+  <text x="405" y="20" class="head">rank 1</text>
+  <path d="M9 28h487 M297 8v169" stroke="#d1ded7" fill="none"/>
+  <text x="10" y="52" class="label">平均梯度片</text>
+  <rect x="98" y="35" width="88" height="24" rx="4" fill="#e4edf3"/>
+  <text x="142" y="52" class="cell">A [3, 4]</text>
+  <rect x="408" y="35" width="88" height="24" rx="4" fill="#e0ede5"/>
+  <text x="452" y="52" class="cell">B [5, 6]</text>
+  <text x="10" y="83" class="label">本片旧权重</text>
+  <rect x="98" y="66" width="88" height="24" rx="4" fill="#e4edf3"/>
+  <text x="142" y="83" class="cell">A [1, 2]</text>
+  <rect x="408" y="66" width="88" height="24" rx="4" fill="#e0ede5"/>
+  <text x="452" y="83" class="cell">B [3, 4]</text>
+  <text x="10" y="114" class="label">本片新权重</text>
+  <rect x="98" y="97" width="88" height="24" rx="4" fill="#e4edf3"/>
+  <text x="142" y="114" class="cell">A [0.7, 1.6]</text>
+  <rect x="408" y="97" width="88" height="24" rx="4" fill="#e0ede5"/>
+  <text x="452" y="114" class="cell">B [2.5, 3.4]</text>
+  <path d="M129 121 V149 M465 121 V149" fill="none" stroke="#879890" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <path d="M142 121 V130 H358 V149" fill="none" stroke="#517d98" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M452 121 V140 H236 V149" fill="none" stroke="#467b68" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="10" y="168" class="label">AG 后的权重</text>
+  <rect x="98" y="151" width="88" height="24" rx="4" fill="#e4edf3"/>
+  <text x="142" y="168" class="cell">A [0.7, 1.6]</text>
+  <rect x="192" y="151" width="88" height="24" rx="4" fill="#e0ede5"/>
+  <text x="236" y="168" class="cell">B [2.5, 3.4]</text>
+  <rect x="314" y="151" width="88" height="24" rx="4" fill="#e4edf3"/>
+  <text x="358" y="168" class="cell">A [0.7, 1.6]</text>
+  <rect x="408" y="151" width="88" height="24" rx="4" fill="#e0ede5"/>
+  <text x="452" y="168" class="cell">B [2.5, 3.4]</text>
+</svg>

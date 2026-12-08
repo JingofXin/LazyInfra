@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="196" viewBox="0 0 510 196" role="img" aria-labelledby="title desc">
+  <title id="title">桶就绪、归约与更新等待</title>
+  <desc id="desc">坐标 3、2 的本地梯度在 1、3 ms 写完，组成桶 1。坐标 1、0 的本地梯度在 5、6 ms 写完，组成桶 2。反向在 6 ms 结束。一个大桶从 6 ms 传到 10 ms。分为两个小桶时，桶 1 从 3 ms 传到 5 ms，桶 2 从 6 ms 传到 8 ms。</desc>
+  <style>
+    text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
+    .label { font-size: 14px; fill: #506c65; }
+    .bold { font-weight: 600; }
+  </style>
+  <rect width="510" height="196" fill="#fcfdfb"/>
+  <text x="10" y="20" text-anchor="start" class="label">时间 / ms</text>
+  <path d="M100 27 L490 27" stroke="#c4d4ca" fill="none"/>
+  <text x="100" y="20" text-anchor="middle" class="label">0</text>
+  <path d="M100 28 L100 152" stroke="#dce5df" fill="none" stroke-dasharray="2 4"/>
+  <text x="139" y="20" text-anchor="middle" class="label">1</text>
+  <text x="217" y="20" text-anchor="middle" class="label">3</text>
+  <path d="M217 28 L217 152" stroke="#dce5df" fill="none" stroke-dasharray="2 4"/>
+  <text x="295" y="20" text-anchor="middle" class="label">5</text>
+  <path d="M295 28 L295 152" stroke="#dce5df" fill="none" stroke-dasharray="2 4"/>
+  <text x="334" y="20" text-anchor="middle" class="label">6</text>
+  <path d="M334 28 L334 152" stroke="#dce5df" fill="none" stroke-dasharray="2 4"/>
+  <text x="412" y="20" text-anchor="middle" class="label">8</text>
+  <path d="M412 28 L412 152" stroke="#dce5df" fill="none" stroke-dasharray="2 4"/>
+  <text x="490" y="20" text-anchor="middle" class="label">10</text>
+  <path d="M490 28 L490 152" stroke="#dce5df" fill="none" stroke-dasharray="2 4"/>
+  <text x="10" y="55" text-anchor="start" class="">梯度坐标</text>
+  <rect x="101" y="36" width="37" height="26" rx="3" fill="#deede4"/>
+  <text x="119.5" y="54" text-anchor="middle">3</text>
+  <rect x="140" y="36" width="76" height="26" rx="3" fill="#deede4"/>
+  <text x="178.0" y="54" text-anchor="middle">2</text>
+  <rect x="218" y="36" width="76" height="26" rx="3" fill="#deede4"/>
+  <text x="256.0" y="54" text-anchor="middle">1</text>
+  <rect x="296" y="36" width="37" height="26" rx="3" fill="#deede4"/>
+  <text x="314.5" y="54" text-anchor="middle">0</text>
+  <path d="M101 63v4h115v-4 M218 63v4h115v-4" fill="none" stroke="#91ab9c"/>
+  <text x="158" y="83" text-anchor="middle" class="label">桶 1 就绪</text>
+  <text x="275" y="83" text-anchor="middle" class="label">桶 2 就绪</text>
+  <text x="341" y="55" text-anchor="start" class="label">反向结束</text>
+  <g transform="translate(0 20)">
+  <text x="10" y="92" text-anchor="start" class="">一个大桶</text>
+  <rect x="334" y="74" width="156" height="25" rx="3" fill="#f3e7cf" stroke="none"/>
+  <text x="412.0" y="91.5" text-anchor="middle" class="">合并归约 · 4 ms</text>
+  <text x="10" y="130" text-anchor="start" class="">两个小桶</text>
+  <rect x="217" y="112" width="78" height="25" rx="3" fill="#e2eaf2" stroke="none"/>
+  <text x="256.0" y="129.5" text-anchor="middle" class="">桶 1</text>
+  <rect x="334" y="112" width="78" height="25" rx="3" fill="#f3e7cf" stroke="none"/>
+  <text x="373.0" y="129.5" text-anchor="middle" class="">桶 2</text>
+  <path d="M334 9 L334 148" stroke="#597768" fill="none" stroke-dasharray="4 3"/>
+  <text x="10" y="162" text-anchor="start" class="label">蓝色传输与反向重叠，黄色传输落在更新前的等待段。</text>
+  </g>
+</svg>
