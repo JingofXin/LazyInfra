@@ -15,7 +15,7 @@
 | 单条序列太长 | [CP](model-parallel.md#82-cp跨卡历史因果负载与变长调度) | 沿序列位置切分。注意力按掩码使用所需的远端键和值（KV），也可通过 All-to-All 转成按注意力头分片的布局。因果掩码只允许访问当前位置及之前的位置。核对实际发送的字节数、额外缓冲和梯度是否回到原分片。 |
 | 单卡或单个模型组放不下全部层 | [PP / VPP](model-parallel.md#83-ppvppmicrobatch1f1b交错流水与-zero-bubble) | 流水线并行（PP）按层划分阶段，在阶段之间发送边界张量。VPP 让一张卡轮流执行多个层段，需要权衡流水线气泡的变化和新增点对点通信的代价。 |
 | MoE 专家总参数过大，或单个专家矩阵过大 | [EP / ETP](expert-parallel.md#91-ep-与-etp-的切分逻辑) | EP 划分专家的归属，需检查 token 派发及发往远端的字节数。ETP 切分单个专家的矩阵，需检查组内通信。若执行负载不均，先查各专家收到的 token 数及专家所在的 rank，再核对有副本的参数如何归约梯度。 |
-| XLM 需要按需拼回每个 TP rank 所需的本地参数 | [GTP](parallel-layout.md#101-xlm-gtp权重分片按需拼回和异步释放) | AllGather 按需拼回本 TP rank 所需的参数分片。ReduceScatter 归约梯度，再把各段交回持有对应分片的 rank。检查临时拼回参数所用缓冲区的存续时间，以及跨训练步的调度。 |
+| XLM 需要按需拼回每个 TP rank 所需的本地参数 | [GTP](parallel-layout.md#权重的三层视图) | AllGather 按需拼回本 TP rank 所需的参数分片。ReduceScatter 归约梯度，再把各段交回持有对应分片的 rank。检查临时拼回参数所用缓冲区的存续时间，以及跨训练步的调度。 |
 
 PP 按完整层分段，微批跑完左侧阶段后把边界激活送给右侧阶段。
 

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="237" viewBox="0 0 640 237" role="img" aria-labelledby="title desc">
+<title id="title">异步检查点的两个完成时刻</title>
+<desc id="desc">第 3 步状态先复制到稳定暂存区，再在后台写入持久存储并提交元数据。暂存完成解除源状态的覆写限制，持久提交完成才可恢复。</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#485c68"/></marker></defs>
+<rect width="640" height="237" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="140" y="35" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">第 3 步结束</text>
+<path d="M140 46 L140 180" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="326" y="35" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">暂存完成</text>
+<path d="M326 46 L326 180" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="531" y="35" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">持久写入完成</text>
+<path d="M531 46 L531 180" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="17" y="91" fill="#243746" font-size="18" font-weight="650" text-anchor="start">训练</text>
+<text x="17" y="152" fill="#243746" font-size="18" font-weight="650" text-anchor="start">检查点</text>
+<rect x="140" y="66" width="184" height="36" rx="6" fill="#f9eacb" stroke="none"/>
+<text x="232.0" y="89.44" fill="#81520d" font-size="16" font-weight="650" text-anchor="middle">保护本版源状态</text>
+<rect x="327" y="66" width="286" height="36" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="470.0" y="89.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">可改写源状态，训练继续</text>
+<rect x="140" y="127" width="184" height="36" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="232.0" y="150.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">复制到暂存区</text>
+<rect x="327" y="127" width="203" height="36" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="428.5" y="150.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">后台写各分片</text>
+<path d="M532 146 L590 146" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="569" y="188" fill="#15695e" font-size="15" font-weight="650" text-anchor="middle">发布完整版</text>
+<text x="310" y="218" fill="#485c68" font-size="17" font-weight="450" text-anchor="middle">如果在后台写入时中断，仍从上一份完整检查点恢复。</text></g>
+</svg>

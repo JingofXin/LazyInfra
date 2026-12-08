@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="267" viewBox="0 0 640 267" role="img" aria-labelledby="title desc">
+<title id="title">换卡数时同时重建权重与样本</title>
+<desc id="desc">原四个物理参数片在两张新卡上重组成两个完整 TP 块。下一次更新的样本仍为 13 到 16，从两副本并行变成一副本分两次计算。</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#485c68"/></marker></defs>
+<rect width="640" height="267" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="22" y="30" fill="#243746" font-size="18" font-weight="650" text-anchor="start">原布局　TP2 × DP2</text>
+<text x="356" y="30" fill="#243746" font-size="18" font-weight="650" text-anchor="start">恢复布局　TP2 × DP1</text>
+<rect x="18" y="47" width="111" height="34" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="73.5" y="69.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">R0 左上</text>
+<rect x="138" y="47" width="111" height="34" rx="6" fill="#f9eacb" stroke="none"/>
+<text x="193.5" y="69.44" fill="#81520d" font-size="16" font-weight="650" text-anchor="middle">R2 左下</text>
+<rect x="18" y="100" width="111" height="34" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="73.5" y="122.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">R1 右上</text>
+<rect x="138" y="100" width="111" height="34" rx="6" fill="#f0e8f2" stroke="none"/>
+<text x="193.5" y="122.44" fill="#6e5078" font-size="16" font-weight="650" text-anchor="middle">R3 右下</text>
+<path d="M254 64 L326 64" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="343" y="47" width="259" height="34" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="472.5" y="69.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">新左卡　左块 4 × 2</text>
+<path d="M254 117 L326 117" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="343" y="100" width="259" height="34" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="472.5" y="122.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">新右卡　右块 4 × 2</text>
+<path d="M18 153 L622 153" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20" y="182" fill="#243746" font-size="17" font-weight="650" text-anchor="start">下一次更新的样本</text>
+<text x="20" y="209" fill="#485c68" font-size="16" font-weight="450" text-anchor="start">旧：两副本各算两条</text>
+<text x="322" y="209" fill="#485c68" font-size="16" font-weight="450" text-anchor="start">新：一副本依次算两个微批</text>
+<rect x="18" y="221" width="127" height="30" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="81.5" y="241.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">13、14</text>
+<rect x="153" y="221" width="127" height="30" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="216.5" y="241.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">15、16</text>
+<rect x="324" y="221" width="106" height="30" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="377.0" y="241.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">13、14</text>
+<path d="M436 236 L465 236" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="470" y="221" width="106" height="30" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="523.0" y="241.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">15、16</text></g>
+</svg>

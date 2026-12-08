@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="254" viewBox="0 0 640 254" role="img" aria-labelledby="title desc">
+<title id="title">同样的八毫秒，两种不同的等待</title>
+<desc id="desc">案例 A 中 R0 在第四毫秒就绪，R2 在第十毫秒就绪；案例 B 中两者在第四毫秒均已就绪。两例都在第十二毫秒结束。</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#485c68"/></marker></defs>
+<rect width="640" height="254" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="156" y="24" fill="#485c68" font-size="15" font-weight="450" text-anchor="middle">0 ms</text>
+<path d="M156 32 L156 219" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="296" y="24" fill="#485c68" font-size="15" font-weight="450" text-anchor="middle">4 ms</text>
+<path d="M296 32 L296 219" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="506" y="24" fill="#485c68" font-size="15" font-weight="450" text-anchor="middle">10 ms</text>
+<path d="M506 32 L506 219" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="576" y="24" fill="#485c68" font-size="15" font-weight="450" text-anchor="middle">12 ms</text>
+<path d="M576 32 L576 219" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="18" y="66" fill="#243746" font-size="17" font-weight="650" text-anchor="start">A · R0</text>
+<text x="18" y="102" fill="#243746" font-size="17" font-weight="650" text-anchor="start">A · R2</text>
+<text x="18" y="162" fill="#243746" font-size="17" font-weight="650" text-anchor="start">B · R0</text>
+<text x="18" y="198" fill="#243746" font-size="17" font-weight="650" text-anchor="start">B · R2</text>
+<rect x="156" y="46" width="138" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="225.0" y="65.1" fill="#485c68" font-size="15" font-weight="650" text-anchor="middle">前序计算</text>
+<rect x="156" y="82" width="138" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="225.0" y="101.1" fill="#485c68" font-size="15" font-weight="650" text-anchor="middle">前序计算</text>
+<rect x="156" y="142" width="138" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="225.0" y="161.1" fill="#485c68" font-size="15" font-weight="650" text-anchor="middle">前序计算</text>
+<rect x="156" y="178" width="138" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="225.0" y="197.1" fill="#485c68" font-size="15" font-weight="650" text-anchor="middle">前序计算</text>
+<rect x="296" y="46" width="208" height="28" rx="6" fill="#f9eacb" stroke="none"/>
+<text x="400.0" y="65.1" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">等另一个 rank</text>
+<rect x="506" y="46" width="68" height="28" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="540.0" y="65.1" fill="#285888" font-size="15" font-weight="650" text-anchor="middle">归约</text>
+<rect x="296" y="82" width="208" height="28" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="400.0" y="101.1" fill="#15695e" font-size="15" font-weight="650" text-anchor="middle">输入尚未就绪</text>
+<rect x="506" y="82" width="68" height="28" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="540.0" y="101.1" fill="#285888" font-size="15" font-weight="650" text-anchor="middle">归约</text>
+<rect x="296" y="142" width="278" height="28" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="435.0" y="161.1" fill="#285888" font-size="15" font-weight="650" text-anchor="middle">双方均已就绪的归约区间</text>
+<rect x="296" y="178" width="278" height="28" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="435.0" y="197.1" fill="#285888" font-size="15" font-weight="650" text-anchor="middle">双方均已就绪的归约区间</text>
+<path d="M16 124 L622 124" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="320" y="238" fill="#243746" font-size="16" font-weight="650" text-anchor="middle">12 ms　下游算子才可使用结果</text></g>
+</svg>

@@ -31,7 +31,7 @@
 - [第 7 章 · 数据并行与状态切分](chapters/data-parallel.md)
 - [第 8 章 · 模型切分：张量、序列、上下文与流水线并行](chapters/model-parallel.md)
 - [第 9 章 · 专家并行与 MoE 路由调度](chapters/expert-parallel.md)
-- [第 10 章 · 多维并行布局与权重生命周期](chapters/parallel-layout.md)
+- [第 10 章 · 多维并行布局、权重生命周期与系统验收](chapters/parallel-layout.md)
 
 ## Part 4 · 算子与微观执行篇（Operators & CUDA）
 

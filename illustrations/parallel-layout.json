@@ -1,0 +1,140 @@
+[
+  {
+    "section": "10.1",
+    "heading": "权重的三层视图",
+    "file": "ch10-weight-views.svg",
+    "caption": "追踪第一列：R0 保存 1、5，R2 保存 9、13。拼好后才有算出 14 的四个输入系数。",
+    "alt": "四行四列的整数矩阵分成四色，R0 与 R2 恢复左半列，R1 与 R3 恢复右半列。图中两个输出均取同一输入。",
+    "method": "svg",
+    "reference": "https://jax-ml.github.io/scaling-book/training/#combining-fsdp-and-tensor-parallelism",
+    "anchor_text": "每张卡平时只存两行两列",
+    "anchor_id": "fig-10-1-1",
+    "anchor_aliases": [
+      "fig-1-6-1",
+      "fig-1-6-2"
+    ]
+  },
+  {
+    "section": "10.1",
+    "heading": "从通信提交到缓冲复用",
+    "file": "ch10-buffer-time.svg",
+    "caption": "蓝条结束后本层才能读。即使主机早已安排后续工作，橙色区间中的同一块存储仍要留给这一版权重。",
+    "alt": "两条流共用一条时间轴。通信完成后计算读取，最后一次读取结束后，下一种用途才能覆写原存储。",
+    "method": "svg",
+    "reference": "https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html",
+    "anchor_text": "常驻分片一直保留",
+    "anchor_id": "fig-10-1-2",
+    "anchor_aliases": [
+      "fig-1-6-3",
+      "fig-1-6-4",
+      "fig-1-6-6",
+      "fig-1-6-7"
+    ]
+  },
+  {
+    "section": "10.2",
+    "heading": "按模态投影，按原位置做注意力",
+    "file": "ch10-modality-order.svg",
+    "caption": "中间一行按权重分组，底行按序列位置组织注意力。图₁ 与文₂ 使用不同投影，仍可通过注意力交换信息。",
+    "alt": "文本位置 0、2 和图像位置 1、3 各自做投影，再交错恢复到原顺序。文₂ 的查询可以看见图₁ 的键和值。",
+    "method": "svg",
+    "reference": "https://arxiv.org/html/2411.04996v1#S2.SS2",
+    "anchor_text": "再把查询、键和值放回原序列的位置",
+    "anchor_id": "fig-10-2-1"
+  },
+  {
+    "section": "10.2",
+    "heading": "局部空分支与全组空分支",
+    "file": "ch10-empty-owner.svg",
+    "caption": "只画左块组中与此次图像计算有关的数据流。右块组 R1、R3 有相同的对应关系。",
+    "alt": "R0 提供上两行权重给 R2 的图像乘法，随后接回这些行的梯度。R2 自己更新下两行。",
+    "method": "svg",
+    "reference": "https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html",
+    "anchor_text": "仍要履行这两次通信",
+    "anchor_id": "fig-10-2-2"
+  },
+  {
+    "section": "10.3",
+    "heading": "从进程号还原模型坐标",
+    "file": "ch10-mesh-partners.svg",
+    "caption": "每台机器四行、每行两卡。同行的两卡处理同一样本的同一段上下文，分别计算左右两块输出。",
+    "alt": "两台节点各放一个阶段。每一行固定上下文和数据副本，同行两格对应张量片 0、1。R0 的伙伴分别是 R1、R2、R4、R8。",
+    "method": "svg",
+    "reference": "https://docs.pytorch.org/tutorials/intermediate/TP_tutorial.html",
+    "anchor_text": "每次只动一个坐标",
+    "anchor_id": "fig-10-3-1",
+    "anchor_aliases": [
+      "fig-0-1-10",
+      "fig-1-7-2",
+      "fig-1-7-3",
+      "fig-1-7-4"
+    ]
+  },
+  {
+    "section": "10.3",
+    "heading": "稠密层与专家层的不同分组",
+    "file": "ch10-expert-fold.svg",
+    "caption": "同一列的两张卡存相同专家。专家 4 的 token 沿副本内横向交换，梯度沿 R4、R6 这一列归并。",
+    "alt": "第一份副本的四个专家位置在 R0、R1、R4、R5，第二份在 R2、R3、R6、R7。R0 的 token 由 R4 上的专家 4 处理。",
+    "method": "svg",
+    "reference": "https://arxiv.org/html/2504.14960v1",
+    "anchor_text": "R4 算完将结果送回",
+    "anchor_id": "fig-10-3-2",
+    "anchor_aliases": [
+      "fig-1-7-1"
+    ]
+  },
+  {
+    "section": "10.3",
+    "heading": "把逻辑组放到物理设备上",
+    "file": "ch10-node-placement.svg",
+    "caption": "这是 TP4、PP2、DP2 的机内流水放置。跨机箭头表示通信方向，实际端口及并发带宽需在机器上核对。",
+    "alt": "两台八卡机各有两个四卡岛，R0 至 R7 在 A，R8 至 R15 在 B。各副本的两个流水阶段留在同一主机，对应的 DP rank 跨机同步。",
+    "method": "svg",
+    "reference": "https://nanotron-ultrascale-playbook.static.hf.space/index.html",
+    "anchor_text": "跨机的工作便转到对应参数片的 DP 同步",
+    "anchor_id": "fig-10-3-3",
+    "anchor_aliases": [
+      "fig-5-3-1",
+      "fig-5-3-2",
+      "fig-5-3-3",
+      "fig-5-3-4"
+    ]
+  },
+  {
+    "section": "10.4",
+    "heading": "从最慢 rank 读时间线",
+    "file": "ch10-late-or-link.svg",
+    "caption": "示意时间均为教学值。A 的六毫秒就绪时差指向上游；B 需要进一步核对实际传输、并发和设备争用。",
+    "alt": "案例 A 中 R0 在第四毫秒就绪，R2 在第十毫秒就绪；案例 B 中两者在第四毫秒均已就绪。两例都在第十二毫秒结束。",
+    "method": "svg",
+    "reference": "https://facebookresearch.github.io/spdl/latest/optimization_guide/straggler.html",
+    "anchor_text": "两次现象几乎一样",
+    "anchor_id": "fig-10-4-1",
+    "anchor_aliases": [
+      "fig-1-7-5"
+    ]
+  },
+  {
+    "section": "10.5",
+    "heading": "检查点的两个完成时刻",
+    "file": "ch10-checkpoint-time.svg",
+    "caption": "橙色区间限制对本版源状态的改写；独立计算可依其依赖提前进行。暂存完成到持久提交之间，训练进度可以领先于可恢复进度。",
+    "alt": "第 3 步状态先复制到稳定暂存区，再在后台写入持久存储并提交元数据。暂存完成解除源状态的覆写限制，持久提交完成才可恢复。",
+    "method": "svg",
+    "reference": "https://docs.pytorch.org/tutorials/recipes/distributed_async_checkpoint_recipe.html",
+    "anchor_text": "才把这一版标记为完整",
+    "anchor_id": "fig-10-5-1"
+  },
+  {
+    "section": "10.5",
+    "heading": "同布局恢复与重新分片",
+    "file": "ch10-reshard-resume.svg",
+    "caption": "权重和两个矩按全局坐标重建。旧布局并行处理两批，新布局顺序处理两批；两条路径都在四条样本处理完后更新一次。",
+    "alt": "原四个物理参数片在两张新卡上重组成两个完整 TP 块。下一次更新的样本仍为 13 到 16，从两副本并行变成一副本分两次计算。",
+    "method": "svg",
+    "reference": "https://docs.pytorch.org/docs/stable/distributed.checkpoint.html",
+    "anchor_text": "两个微批，按同一全局分母积累后只更新一次",
+    "anchor_id": "fig-10-5-2"
+  }
+]

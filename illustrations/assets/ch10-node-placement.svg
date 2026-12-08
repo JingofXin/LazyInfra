@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="209" viewBox="0 0 640 209" role="img" aria-labelledby="title desc">
+<title id="title">每台主机保留一个数据副本的放置</title>
+<desc id="desc">两台八卡机各有两个四卡岛，R0 至 R7 在 A，R8 至 R15 在 B。各副本的两个流水阶段留在同一主机，对应的 DP rank 跨机同步。</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#485c68"/></marker></defs>
+<rect width="640" height="209" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="18" y="30" fill="#243746" font-size="19" font-weight="650" text-anchor="start">节点 A</text>
+<rect x="18" y="45" width="265" height="111" rx="9" fill="#edf1f2" stroke="#a5b4bc"/>
+<rect x="30" y="57" width="240" height="38" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="150.0" y="81.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">高速岛 0　R0–R3</text>
+<rect x="30" y="106" width="240" height="38" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="150.0" y="130.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">高速岛 1　R4–R7</text>
+<text x="356" y="30" fill="#243746" font-size="19" font-weight="650" text-anchor="start">节点 B</text>
+<rect x="356" y="45" width="265" height="111" rx="9" fill="#edf1f2" stroke="#a5b4bc"/>
+<rect x="368" y="57" width="240" height="38" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="488.0" y="81.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">高速岛 0　R8–R11</text>
+<rect x="368" y="106" width="240" height="38" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="488.0" y="130.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">高速岛 1　R12–R15</text>
+<path d="M286 77 L353 77" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M353 125 L286 125" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="320" y="187" fill="#243746" font-size="17" font-weight="450" text-anchor="middle">TP4 在岛内，PP 留在本机；对应的 DP 分片跨机同步。</text></g>
+</svg>

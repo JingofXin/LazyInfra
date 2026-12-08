@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240" role="img" aria-labelledby="title desc">
+<title id="title">一张权重的三种大小</title>
+<desc id="desc">四行四列的整数矩阵分成四色，R0 与 R2 恢复左半列，R1 与 R3 恢复右半列。图中两个输出均取同一输入。</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#485c68"/></marker></defs>
+<rect width="640" height="240" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="112" y="29" fill="#243746" font-size="19" font-weight="650" text-anchor="middle">全局权重 W</text>
+<text x="339" y="29" fill="#243746" font-size="19" font-weight="650" text-anchor="middle">每卡常驻 2 × 2</text>
+<text x="539" y="29" fill="#243746" font-size="19" font-weight="650" text-anchor="middle">算子取得 4 × 2</text>
+<rect x="24" y="47" width="41" height="35" rx="2" fill="#dcefe8" stroke="none"/>
+<text x="45" y="71" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">1</text>
+<rect x="67" y="47" width="41" height="35" rx="2" fill="#dcefe8" stroke="none"/>
+<text x="88" y="71" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">2</text>
+<rect x="110" y="47" width="41" height="35" rx="2" fill="#e2edf9" stroke="none"/>
+<text x="131" y="71" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">3</text>
+<rect x="153" y="47" width="41" height="35" rx="2" fill="#e2edf9" stroke="none"/>
+<text x="174" y="71" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">4</text>
+<rect x="24" y="84" width="41" height="35" rx="2" fill="#dcefe8" stroke="none"/>
+<text x="45" y="108" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">5</text>
+<rect x="67" y="84" width="41" height="35" rx="2" fill="#dcefe8" stroke="none"/>
+<text x="88" y="108" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">6</text>
+<rect x="110" y="84" width="41" height="35" rx="2" fill="#e2edf9" stroke="none"/>
+<text x="131" y="108" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">7</text>
+<rect x="153" y="84" width="41" height="35" rx="2" fill="#e2edf9" stroke="none"/>
+<text x="174" y="108" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">8</text>
+<rect x="24" y="121" width="41" height="35" rx="2" fill="#f9eacb" stroke="none"/>
+<text x="45" y="145" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">9</text>
+<rect x="67" y="121" width="41" height="35" rx="2" fill="#f9eacb" stroke="none"/>
+<text x="88" y="145" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">10</text>
+<rect x="110" y="121" width="41" height="35" rx="2" fill="#f0e8f2" stroke="none"/>
+<text x="131" y="145" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">11</text>
+<rect x="153" y="121" width="41" height="35" rx="2" fill="#f0e8f2" stroke="none"/>
+<text x="174" y="145" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">12</text>
+<rect x="24" y="158" width="41" height="35" rx="2" fill="#f9eacb" stroke="none"/>
+<text x="45" y="182" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">13</text>
+<rect x="67" y="158" width="41" height="35" rx="2" fill="#f9eacb" stroke="none"/>
+<text x="88" y="182" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">14</text>
+<rect x="110" y="158" width="41" height="35" rx="2" fill="#f0e8f2" stroke="none"/>
+<text x="131" y="182" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">15</text>
+<rect x="153" y="158" width="41" height="35" rx="2" fill="#f0e8f2" stroke="none"/>
+<text x="174" y="182" fill="#243746" font-size="18" font-weight="650" text-anchor="middle">16</text>
+<path d="M212 116 L238 116" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="250" y="68" width="80" height="42" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="290.0" y="94.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">R0 左上</text>
+<rect x="335" y="68" width="80" height="42" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="375.0" y="94.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">R1 右上</text>
+<rect x="250" y="124" width="80" height="42" rx="6" fill="#f9eacb" stroke="none"/>
+<text x="290.0" y="150.44" fill="#81520d" font-size="16" font-weight="650" text-anchor="middle">R2 左下</text>
+<rect x="335" y="124" width="80" height="42" rx="6" fill="#f0e8f2" stroke="none"/>
+<text x="375.0" y="150.44" fill="#6e5078" font-size="16" font-weight="650" text-anchor="middle">R3 右下</text>
+<path d="M423 116 L448 116" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="458" y="58" width="164" height="43" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="540.0" y="84.94" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">R0、R2 拼左块</text>
+<rect x="458" y="130" width="164" height="43" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="540.0" y="156.94" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">R1、R3 拼右块</text>
+<text x="540" y="119" fill="#15695e" font-size="15" font-weight="450" text-anchor="middle">输出 [14, 16]</text>
+<text x="540" y="193" fill="#285888" font-size="15" font-weight="450" text-anchor="middle">输出 [18, 20]</text>
+<text x="110" y="220" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">输入 [1, 0, 0, 1]</text>
+<text x="400" y="220" fill="#485c68" font-size="17" font-weight="450" text-anchor="middle">同一输入的四个输出按列归位</text></g>
+</svg>
