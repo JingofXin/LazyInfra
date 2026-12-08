@@ -17,7 +17,7 @@
   </style>
   <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#668174"/></marker></defs>
   <rect x="12" y="8" width="504" height="40" rx="7" class="neutral"/>
-  <text x="264" y="35" class="label" text-anchor="middle">下投影刚算完　每卡有 8 行部分和</text>
+  <text x="264" y="35" class="label" text-anchor="middle">列切上投影 → 本地门控 → 行切下投影</text>
   <path d="M264 49v10" class="wire"/>
   <text x="264" y="80" class="body" text-anchor="middle">ReduceScatter · 同坐标求和，再按行交付</text>
   <path d="M264 87v8H135v10" class="wire" marker-end="url(#arrow)"/>
