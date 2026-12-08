@@ -108,7 +108,7 @@
     "anchor_text": "例如两个块各有一个 key，分数为 0、$\\ln 3$，value 为 2、6。各块的 $Z_j$ 都是",
     "anchor_id": "fig-1-3-5",
     "adaptation": "",
-    "replaced_by": "topic-8-2-四条路径如何得到同一个输出"
+    "replaced_by": "topic-8-2-跨卡注意力的三种基本通信路径"
   },
   {
     "section": "8.2",
@@ -123,7 +123,7 @@
     "anchor_text": "“由层选择”指**该层的实现与后端配置决定可用的搬运方式**，不是模型权重学习出的选择，也不是 Dynamic CP 默认逐层自动寻优。标准注意力可以有 AG、Ring 或 A2A 后端；对于沿序列递推的层，一个可行实现是先用 A2A 让每卡取得部分头的完整序列，再在本地递推，最后逆换输出。这里搬运的目的变成满足递推依赖，不能把标准注意力的在线 softmax 直接套上去。",
     "anchor_id": "fig-1-3-8",
     "adaptation": "确定性 SVG：按正文数据重绘",
-    "replaced_by": "topic-8-2-四条路径如何得到同一个输出"
+    "replaced_by": "topic-8-2-跨卡注意力的三种基本通信路径"
   },
   {
     "section": "9.1",
@@ -1941,7 +1941,7 @@
     "method": "source",
     "anchor_text": "下图来自另一种示意排程",
     "anchor_id": "fig-1-3-3",
-    "replaced_by": "topic-8-2-四条路径如何得到同一个输出"
+    "replaced_by": "topic-8-2-跨卡注意力的三种基本通信路径"
   },
   {
     "section": "8.2",
@@ -1955,7 +1955,7 @@
     "method": "source",
     "anchor_text": "KV Ring 逐轮交换一个 KV 块，首个可见块就绪便可计算。转发完成前须保持缓冲有效。算例中两条 KV 路径都传三轮，发送量相同，峰值与首块开算时刻却不同。实际重叠要扣除资源争用，并检查最后一个有效块的到达时间。",
     "anchor_id": "fig-1-3-4",
-    "replaced_by": "topic-8-2-四条路径如何得到同一个输出"
+    "replaced_by": "topic-8-2-跨卡注意力的三种基本通信路径"
   },
   {
     "section": "8.2",

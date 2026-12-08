@@ -76,7 +76,7 @@ Megatron 序列并行借用 TP 组，在逐 token 算子之间按序列保存激
 
 > 上下文并行 | context parallel | 长上下文
 
-[阅读正文](../chapters/model-parallel.md#四条路径如何得到同一个输出)
+[阅读正文](../chapters/model-parallel.md#跨卡注意力的三种基本通信路径)
 
 上下文并行把一条序列的激活分给多个 rank。注意力须交换或汇总远端历史，并在反向把梯度归还原位置。
 

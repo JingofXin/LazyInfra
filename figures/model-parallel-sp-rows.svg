@@ -1,111 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 489" role="img" aria-labelledby="title desc">
-  <title id="title">序列并行保留完整的 token 行</title>
-  <desc id="desc">每一条水平色带是一个位置的全部四千零九十六个特征。卡一负责窗台这一行，归一化以后把它与同段的另外三行发给卡零。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="363" viewBox="0 0 548 363" role="img" aria-labelledby="title desc">
+  <title id="title">序列并行的两个通信边界，左列前向，右列反向</title>
+  <desc id="desc">只追踪位置 6「窗台」的通信箭头。下投影的两份部分和经归约散发后在卡一相加，逐行运算后全收集。反向先归约散发输入梯度，逐行反传，再全收集供下投影反向使用。</desc>
   <style>
-    text { font-family: system-ui, "PingFang SC", sans-serif; fill: #233c34 }
-    .label { font-size: 18px; font-weight: 650 }
-    .body { font-size: 17px }
-    .note { font-size: 15px; fill: #496157 }
-    .num { font-size: 21px; font-weight: 680; font-variant-numeric: tabular-nums }
-    .lane0 { fill: #edf6f1; stroke: #a5c9b7 }
-    .lane1 { fill: #fcf2df; stroke: #d8bd88 }
-    .tag0 { fill: #d6ecdf }
-    .tag1 { fill: #f6e1b7 }
-    .neutral { fill: #f1f3ef; stroke: #c6cfc6 }
-    .merge { fill: #e2ede7; stroke: #7fa38f }
-    .wire { fill: none; stroke: #668174; stroke-width: 1.7; stroke-linejoin: round }
+    text { font: 16px system-ui, "PingFang SC", sans-serif; fill: #243c33; text-anchor: middle }
+    .title { font-size: 18px; font-weight: 660 } .op { font-weight: 640 } .note { font-size: 14px; fill: #46594f }
+    .card0 { fill: #d2e9dc } .card1 { fill: #f5dfb6 } .shared { fill: #e8ede8 }
+    .guide { stroke: #c6d0c8; fill: none } .fwd, .back { fill: none; stroke: #476b5a; stroke-width: 1.9; stroke-linejoin: round; marker-end: url(#arrow) }
+    .back { stroke: #745b33; marker-end: url(#reverse) }
   </style>
-  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#668174"/></marker></defs>
-  <rect x="12" y="8" width="504" height="40" rx="7" class="neutral"/>
-  <text x="264" y="35" class="label" text-anchor="middle">列切上投影 → 本地门控 → 行切下投影</text>
-  <path d="M264 49v10" class="wire"/>
-  <text x="264" y="80" class="body" text-anchor="middle">ReduceScatter · 同坐标求和，再按行交付</text>
-  <path d="M264 87v8H135v10" class="wire" marker-end="url(#arrow)"/>
-  <path d="M264 95H393v10" class="wire" marker-end="url(#arrow)"/>
-  <rect x="12" y="109" width="246" height="171" rx="7" class="lane0"/>
-  <text x="135" y="135" class="label" text-anchor="middle">卡 0　保留位置 0–3</text>
-  <rect x="24" y="145" width="222" height="21" rx="3" class="tag0"/>
-  <text x="32" y="161" class="note" text-anchor="start">0　清晨</text>
-  <rect x="122" y="150" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="139" y="150" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="156" y="150" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="173" y="150" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="190" y="150" width="12" height="11" rx="1" fill="#74a58e"/>
-  <text x="217" y="160" class="note" text-anchor="middle">…</text>
-  <rect x="24" y="170" width="222" height="21" rx="3" class="tag0"/>
-  <text x="32" y="186" class="note" text-anchor="start">1　的</text>
-  <rect x="122" y="175" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="139" y="175" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="156" y="175" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="173" y="175" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="190" y="175" width="12" height="11" rx="1" fill="#74a58e"/>
-  <text x="217" y="185" class="note" text-anchor="middle">…</text>
-  <rect x="24" y="195" width="222" height="21" rx="3" class="tag0"/>
-  <text x="32" y="211" class="note" text-anchor="start">2　阳光</text>
-  <rect x="122" y="200" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="139" y="200" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="156" y="200" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="173" y="200" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="190" y="200" width="12" height="11" rx="1" fill="#74a58e"/>
-  <text x="217" y="210" class="note" text-anchor="middle">…</text>
-  <rect x="24" y="220" width="222" height="21" rx="3" class="tag0"/>
-  <text x="32" y="236" class="note" text-anchor="start">3　穿过</text>
-  <rect x="122" y="225" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="139" y="225" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="156" y="225" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="173" y="225" width="12" height="11" rx="1" fill="#74a58e"/>
-  <rect x="190" y="225" width="12" height="11" rx="1" fill="#74a58e"/>
-  <text x="217" y="235" class="note" text-anchor="middle">…</text>
-  <text x="135" y="264" class="body" text-anchor="middle">本卡逐行加残差、做归一化</text>
-  <path d="M135 281v12" class="wire"/>
-  <rect x="270" y="109" width="246" height="171" rx="7" class="lane1"/>
-  <text x="393" y="135" class="label" text-anchor="middle">卡 1　保留位置 4–7</text>
-  <rect x="282" y="145" width="222" height="21" rx="3" class="tag1"/>
-  <text x="290" y="161" class="note" text-anchor="start">4　树梢</text>
-  <rect x="380" y="150" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="397" y="150" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="414" y="150" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="431" y="150" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="448" y="150" width="12" height="11" rx="1" fill="#c4a365"/>
-  <text x="475" y="160" class="note" text-anchor="middle">…</text>
-  <rect x="282" y="170" width="222" height="21" rx="3" class="tag1"/>
-  <text x="290" y="186" class="note" text-anchor="start">5　落在</text>
-  <rect x="380" y="175" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="397" y="175" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="414" y="175" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="431" y="175" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="448" y="175" width="12" height="11" rx="1" fill="#c4a365"/>
-  <text x="475" y="185" class="note" text-anchor="middle">…</text>
-  <rect x="282" y="195" width="222" height="21" rx="3" class="tag1"/>
-  <text x="290" y="211" class="note" text-anchor="start">6　窗台</text>
-  <rect x="380" y="200" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="397" y="200" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="414" y="200" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="431" y="200" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="448" y="200" width="12" height="11" rx="1" fill="#c4a365"/>
-  <text x="475" y="210" class="note" text-anchor="middle">…</text>
-  <rect x="282" y="220" width="222" height="21" rx="3" class="tag1"/>
-  <text x="290" y="236" class="note" text-anchor="start">7　上</text>
-  <rect x="380" y="225" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="397" y="225" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="414" y="225" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="431" y="225" width="12" height="11" rx="1" fill="#c4a365"/>
-  <rect x="448" y="225" width="12" height="11" rx="1" fill="#c4a365"/>
-  <text x="475" y="235" class="note" text-anchor="middle">…</text>
-  <text x="393" y="264" class="body" text-anchor="middle">本卡逐行加残差、做归一化</text>
-  <path d="M393 281v12" class="wire"/>
-  <path d="M135 293H393" class="wire"/>
-  <path d="M264 293v12" class="wire" marker-end="url(#arrow)"/>
-  <text x="264" y="330" class="body" text-anchor="middle">AllGather · 两卡互发各自处理完的四行</text>
-  <rect x="12" y="343" width="504" height="41" rx="7" class="merge"/>
-  <text x="264" y="370" class="label" text-anchor="middle">下一次列投影　两卡又都读到完整的 8 行</text>
-  <text x="12" y="414" class="label">放大到 1,024 行 · 同一份 BF16 激活的每卡占用</text>
-  <rect x="12" y="427" width="138" height="45" rx="4" class="neutral"/>
-  <rect x="195" y="427" width="138" height="45" rx="4" class="merge"/>
-  <rect x="378" y="427" width="138" height="45" rx="4" class="neutral"/>
-  <text x="81" y="455" class="body" text-anchor="middle">部分和 8 MiB</text>
-  <text x="264" y="455" class="body" text-anchor="middle">分行 4 MiB</text>
-  <text x="447" y="455" class="body" text-anchor="middle">收齐 8 MiB</text>
-  <path d="M156 449h30" class="wire" marker-end="url(#arrow)"/>
-  <path d="M339 449h30" class="wire" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#476b5a"/></marker>
+    <marker id="reverse" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#745b33"/></marker>
+  </defs>
+  <text x="136" y="23" class="title">前向 ↓ 传激活</text>
+  <text x="410" y="23" class="title">反向 ↑ 传梯度</text>
+  <path d="M273 5v330" class="guide"/>
+  <text x="136" y="52">下投影 ·「窗台」的两份部分和</text>
+  <text x="410" y="52">下投影反向 · 两卡各读 8 行梯度</text>
+  <rect x="6" y="62" width="125" height="28" rx="4" class="card0"/>
+  <text x="68.5" y="81.5">卡 0　p₀</text>
+  <rect x="142" y="62" width="125" height="28" rx="4" class="card1"/>
+  <text x="204.5" y="81.5">卡 1　p₁</text>
+  <rect x="280" y="62" width="125" height="28" rx="4" class="card0"/>
+  <text x="342.5" y="81.5">卡 0　0–7</text>
+  <rect x="417" y="62" width="125" height="28" rx="4" class="card1"/>
+  <text x="479.5" y="81.5">卡 1　0–7</text>
+  <path d="M68 92v9l137 23v13" class="fwd"/>
+  <path d="M215 92v44" class="fwd"/>
+  <text x="86" y="134" class="op">ReduceScatter</text>
+  <path d="M470 140V113L343 99V94" class="back"/>
+  <path d="M481 140V95" class="back"/>
+  <text x="350" y="134" class="op">AllGather</text>
+  <rect x="6" y="148" width="125" height="46" rx="4" class="card0"/>
+  <text x="68.5" y="176.5">卡 0　0–3</text>
+  <rect x="142" y="148" width="125" height="46" rx="4" class="card1"/>
+  <text x="204.5" y="176.5">卡 1　4–7</text>
+  <rect x="280" y="148" width="125" height="46" rx="4" class="card0"/>
+  <text x="342.5" y="176.5">卡 0　0–3</text>
+  <rect x="417" y="148" width="125" height="46" rx="4" class="card1"/>
+  <text x="479.5" y="176.5">卡 1　4–7</text>
+  <text x="136" y="215" class="note">「窗台」在卡 1　p₀ + p₁</text>
+  <text x="410" y="215" class="op">逐行反传归一化、残差</text>
+  <text x="136" y="241" class="op">逐行加残差、归一化</text>
+  <text x="410" y="241" class="note">卡 1 收到「窗台」的 g₀ + g₁</text>
+  <path d="M202 249v15L70 280v10" class="fwd"/>
+  <path d="M214 249v41" class="fwd"/>
+  <text x="68" y="272" class="op">AllGather</text>
+  <path d="M342 291v-10l127-22v-10" class="back"/>
+  <path d="M481 291v-42" class="back"/>
+  <text x="350" y="261" class="op">ReduceScatter</text>
+  <rect x="6" y="296" width="125" height="28" rx="4" class="card0"/>
+  <text x="68.5" y="315.5">卡 0　0–7</text>
+  <rect x="142" y="296" width="125" height="28" rx="4" class="card1"/>
+  <text x="204.5" y="315.5">卡 1　0–7</text>
+  <rect x="280" y="296" width="125" height="28" rx="4" class="card0"/>
+  <text x="342.5" y="315.5">卡 0　g₀</text>
+  <rect x="417" y="296" width="125" height="28" rx="4" class="card1"/>
+  <text x="479.5" y="315.5">卡 1　g₁</text>
+  <text x="136" y="349">下一次列投影读全部 8 行</text>
+  <text x="410" y="349">下一次列投影的输入梯度</text>
 </svg>
