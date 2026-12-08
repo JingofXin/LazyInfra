@@ -1,78 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="498" viewBox="0 0 600 498" role="img" aria-labelledby="title desc">
-  <title id="title">四卡 Tree AllReduce 的逐层归约与广播</title>
-  <desc id="desc">第一轮 rank 1 向 0 发送 X₁，rank 3 向 2 发送 X₃。第二轮 rank 2 将后两个张量的部分和传给 0 并完成全局归约。第三轮 rank 0 将结果广播到 2，第四轮 0 和 2 分别将结果发给 1 和 3。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="365" viewBox="0 0 720 365" role="img" aria-labelledby="title desc">
+  <title id="title">四个输入两两配对，组成深度为二的归约树</title>
+  <desc id="desc">从图底向上读，四个叶子是四个 rank 的输入。rank 1 发送给 0，rank 3 发送给 2，二者分别生成 X₀+X₁ 和 X₂+X₃。rank 2 再发送给根 rank 0，形成完整总和 S。只有实线跨卡传输。广播反向使用相同的边。</desc>
   <style>
-    text { font-family: "PingFang SC","Noto Sans CJK SC",system-ui,sans-serif; fill: #212735; }
-    .title { font-size: 27px; font-weight: 700; }
-    .term { font: 16px ui-monospace,Menlo,monospace; fill: #53606d; }
-    .subtitle { font-size: 17px; fill: #43515f; }
-    .rank { font-size: 20px; font-weight: 650; }
-    .values { font-size: 18px; font-variant-numeric: tabular-nums; }
-    .round { font-size: 17px; font-weight: 650; }
-    .action { font-size: 16px; fill: #52616b; }
-    .purple { fill: #6049a5; }
-    .teal { fill: #08756a; }
-    .note { font-size: 16px; fill: #43515f; }
-    .keep { fill: none; stroke: #9ea9ab; stroke-width: 1.5; stroke-dasharray: 3 4; }
-    .add { fill: none; stroke: #6049a5; stroke-width: 2.6; marker-end: url(#partial); }
-    .copy { fill: none; stroke: #08756a; stroke-width: 2.6; marker-end: url(#complete); }
+    text { font: 17px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #243e40; }
+    .head { font-size: 19px; font-weight: 550; }
+    .note { font-size: 16px; fill: #526d70; }
+    .c { text-anchor: middle; }
+    .wire { fill: none; stroke: #467b73; stroke-width: 1.9; marker-end: url(#send); }
+    .local { fill: none; stroke: #91a6a1; stroke-width: 1.6; stroke-dasharray: 4 4; }
   </style>
-  <defs>
-    <marker id="partial" viewBox="0 0 8 8" markerWidth="4" markerHeight="4" refX="7" refY="4" orient="auto">
-      <path d="M0 0 8 4 0 8z" fill="#6049a5"/>
-    </marker>
-    <marker id="complete" viewBox="0 0 8 8" markerWidth="4" markerHeight="4" refX="7" refY="4" orient="auto">
-      <path d="M0 0 8 4 0 8z" fill="#08756a"/>
-    </marker>
-  </defs>
-  <rect width="600" height="498" fill="#fbfaf7"/>
-  <text class="title" x="22" y="36">逐层归约，再反向广播</text>
-  <text class="term" x="578" y="35" text-anchor="end">Tree AllReduce</text>
-  <text class="subtitle" x="22" y="64">每列是一个 rank。Xᵣ 是 rank r 的完整输入张量，箭头表示整张量传输。</text>
-  <path d="M22 82h556" stroke="#d2d6d6"/>
-  <g text-anchor="middle">
-    <g class="rank">
-      <text x="157" y="111">rank 0</text><text x="280" y="111">rank 1</text>
-      <text x="405" y="111">rank 2</text><text x="530" y="111">rank 3</text>
-    </g>
-    <g class="values">
-      <text x="157" y="137">X₀</text><text x="280" y="137">X₁</text>
-      <text x="405" y="137">X₂</text><text x="530" y="137">X₃</text>
-    </g>
+  <defs><marker id="send" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0 8 4 0 8z" fill="#467b73"/></marker></defs>
+  <rect width="720" height="365" fill="#fcfdfb"/>
+  <text class="head" x="20" y="31">从四个输入逐层归约到根</text>
+  <path class="wire" d="M421 26h28"/><text class="note" x="459" y="31">跨卡发送</text>
+  <path class="local" d="M566 26h30"/><text class="note" x="603" y="31">本地保留</text>
+  <path d="M20 48h680" stroke="#cbdad4"/>
+  <rect x="269" y="63" width="182" height="46" rx="9" fill="#deeee7"/>
+  <text class="head c" x="360" y="92">根 rank 0 · S</text>
+  <path class="local" d="M194 153 311 109"/>
+  <path class="wire" d="M526 153 409 109"/>
+  <g fill="#eef3f5" stroke="#d2dfe2"><rect x="88" y="154" width="201" height="42" rx="7"/><rect x="431" y="154" width="201" height="42" rx="7"/></g>
+  <text class="c" x="188" y="181">rank 0 · X₀ + X₁</text><text class="c" x="532" y="181">rank 2 · X₂ + X₃</text>
+  <path class="local" d="M95 239 162 196"/><path class="wire" d="M281 239 215 196"/>
+  <path class="local" d="M439 239 506 196"/><path class="wire" d="M625 239 558 196"/>
+  <g class="c">
+    <text x="95" y="260">rank 0 · X₀</text><text x="281" y="260">rank 1 · X₁</text>
+    <text x="439" y="260">rank 2 · X₂</text><text x="625" y="260">rank 3 · X₃</text>
   </g>
-  <text class="action" x="22" y="136">本地输入</text>
-  <!-- Time runs down the page; each diagonal represents one actual peer transfer. -->
-  <g fill="#6049a5">
-    <circle cx="157" cy="149" r="3.5"/><circle cx="280" cy="149" r="3.5"/>
-    <circle cx="405" cy="149" r="3.5"/><circle cx="530" cy="149" r="3.5"/>
-  </g>
-  <text class="round purple" x="22" y="181">第 1 轮</text><text class="action" x="22" y="202">组内归约</text>
-  <path class="keep" d="M157 155v41 M405 155v41"/>
-  <path class="add" d="M274 153 164 198"/><path class="add" d="M524 153 412 198"/>
-  <g class="values purple" text-anchor="middle">
-    <text x="157" y="222">X₀ + X₁</text><text x="405" y="222">X₂ + X₃</text>
-  </g>
-  <circle cx="157" cy="232" r="3.5" fill="#6049a5"/><circle cx="405" cy="232" r="3.5" fill="#6049a5"/>
-  <text class="round purple" x="22" y="253">第 2 轮</text><text class="action" x="22" y="274">根上归约</text>
-  <path class="keep" d="M157 238v31"/>
-  <path class="add" d="M398 234 168 273"/>
-  <rect x="92" y="279" width="130" height="30" rx="4" fill="#d8eee8"/>
-  <text class="values teal" x="157" y="301" text-anchor="middle" font-weight="700">S</text>
-  <text class="note" x="240" y="300">S = X₀ + X₁ + X₂ + X₃</text>
-  <text class="round teal" x="22" y="333">第 3 轮</text><text class="action" x="22" y="354">根发给 2</text>
-  <path class="keep" d="M157 310v41"/>
-  <path class="copy" d="M163 311 398 353"/>
-  <g class="values teal" text-anchor="middle">
-    <text x="157" y="374">S</text><text x="405" y="374">S</text>
-  </g>
-  <text class="round teal" x="22" y="406">第 4 轮</text><text class="action" x="22" y="427">并行广播</text>
-  <path class="keep" d="M157 380v41 M405 380v41"/>
-  <path class="copy" d="M163 380 274 422"/><path class="copy" d="M411 380 524 422"/>
-  <g class="values teal" text-anchor="middle" font-weight="650">
-    <text x="157" y="446">S</text><text x="280" y="446">S</text>
-    <text x="405" y="446">S</text><text x="530" y="446">S</text>
-  </g>
-  <path d="M22 460h556" stroke="#d2d6d6"/>
-  <path d="M24 479h30m-7-4 7 4-7 4" fill="none" stroke="#52616b" stroke-width="2"/><text class="note" x="65" y="485">发送至另一 rank</text>
-  <path class="keep" d="M226 479h30"/><text class="note" x="267" y="485">保留在本地</text>
+  <path d="M20 285h680" stroke="#cbdad4"/>
+  <text x="20" y="315">沿树广播 S</text>
+  <text class="note" x="181" y="314">第 3 轮</text><text x="248" y="314">0 → 2</text>
+  <text class="note" x="361" y="314">第 4 轮</text><text x="430" y="314">0 → 1、2 → 3 同时发送</text>
+  <text class="note" x="20" y="345">S = (X₀ + X₁) + (X₂ + X₃)，四个 rank 最终各持一份。</text>
 </svg>

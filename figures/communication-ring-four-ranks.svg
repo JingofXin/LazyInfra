@@ -1,77 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="410" viewBox="0 0 600 410" role="img" aria-labelledby="title desc">
-  <title id="title">四卡 Ring AllReduce 的分块归约与收集</title>
-  <desc id="desc">rank 依次为 0、1、2、3。块 A 从 rank 1 出发，依次合入 A₂、A₃、A₀，三轮后 rank 0 拥有完整 A。后三轮由 rank 0 将 A 沿环发送到 rank 1、2、3。其他块同时流动。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="259" viewBox="0 0 720 259" role="img" aria-labelledby="title desc">
+  <title id="title">四卡 Ring 如何归约并分发 A 块</title>
+  <desc id="desc">四张卡依次连为 0、1、2、3、0 的单向环。前 3 轮 A₁ 从 rank 1 经过 2、3、0，累加 A₂、A₃、A₀。后 3 轮完整 A 从 rank 0 沿 1、2、3 原值传递。其他块同时在其他边传输。</desc>
   <style>
-    text { font-family: "PingFang SC","Noto Sans CJK SC",system-ui,sans-serif; fill: #212735; }
-    .title { font-size: 27px; font-weight: 700; }
-    .term { font: 16px ui-monospace,Menlo,monospace; fill: #53606d; }
-    .subtitle,.foot { font-size: 17px; fill: #43515f; }
-    .phase { font-size: 20px; font-weight: 650; }
-    .purple { fill: #6049a5; }
-    .teal { fill: #08756a; }
-    .node { fill: #fff; stroke-width: 1.8; }
-    .rank { font-size: 14px; }
-    .count { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .add { font-size: 18px; font-weight: 650; fill: #6049a5; }
-    .track { fill: none; stroke-width: 2.8; }
-    .return { fill: none; stroke: #c3c9cd; stroke-width: 1.5; stroke-dasharray: 3 4; }
-    .ownership { font-size: 18px; font-weight: 650; }
+    text { font: 17px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #233e40; }
+    .label { font-size: 16px; fill: #536f71; }
+    .phase { font-size: 18px; font-weight: 550; }
+    .c { text-anchor: middle; }
+    .wire { fill: none; stroke: #628b88; stroke-width: 1.8; marker-end: url(#arrow); }
   </style>
-  <defs>
-    <marker id="partial" viewBox="0 0 8 8" markerWidth="3.9" markerHeight="3.9" refX="7" refY="4" orient="auto">
-      <path d="M0 0 8 4 0 8z" fill="#6049a5"/>
-    </marker>
-    <marker id="complete" viewBox="0 0 8 8" markerWidth="3.9" markerHeight="3.9" refX="7" refY="4" orient="auto">
-      <path d="M0 0 8 4 0 8z" fill="#08756a"/>
-    </marker>
-  </defs>
-  <rect width="600" height="410" fill="#fbfaf7"/>
-  <text class="title" x="22" y="36">一个分块在四卡环中的路径</text>
-  <text class="term" x="578" y="35" text-anchor="end">Ring AllReduce</text>
-  <text class="subtitle" x="22" y="64">只跟踪 A 块。左图圆内为已合入的贡献数，右图 A 表示完整归约块。</text>
-  <path d="M22 82h556M300 99v220" stroke="#d2d6d6"/>
-  <text class="phase purple" x="25" y="111">第 1–3 轮 · ReduceScatter</text>
-  <text class="phase teal" x="325" y="111">第 4–6 轮 · AllGather</text>
-  <g transform="translate(150 226)" text-anchor="middle">
-    <path class="return" d="M28 -72 A77 77 0 0 1 72 -28"/>
-    <g class="track" stroke="#6049a5" marker-end="url(#partial)">
-      <path d="M72 28 A77 77 0 0 1 28 72"/>
-      <path d="M-28 72 A77 77 0 0 1 -72 28"/>
-      <path d="M-72 -28 A77 77 0 0 1 -28 -72"/>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.7" markerHeight="4.7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#628b88"/></marker></defs>
+  <rect width="720" height="259" fill="#fcfdfb"/>
+  <text class="label c" x="112" y="33">组内 rank 的连接顺序</text>
+  <g transform="translate(112 134)">
+    <g class="wire">
+      <path d="M21 -65 A68 68 0 0 1 65 -21"/><path d="M65 21 A68 68 0 0 1 21 65"/>
+      <path d="M-21 65 A68 68 0 0 1 -65 21"/><path d="M-65 -21 A68 68 0 0 1 -21 -65"/>
     </g>
-    <g class="add">
-      <text x="80" y="74">+A₂</text><text x="-80" y="74">+A₃</text><text x="-80" y="-61">+A₀</text>
-    </g>
-    <g class="node" stroke="#a795d0">
-      <circle cx="77" cy="0" r="26"/><circle cx="0" cy="77" r="26"/><circle cx="-77" cy="0" r="26"/>
-    </g>
-    <circle cx="0" cy="-77" r="26" fill="#d8eee8" stroke="#08756a" stroke-width="2"/>
-    <text class="rank" x="77" y="-5">rank 1</text><text class="count purple" x="77" y="18">1/4</text>
-    <text class="rank" x="0" y="72">rank 2</text><text class="count purple" x="0" y="95">2/4</text>
-    <text class="rank" x="-77" y="-5">rank 3</text><text class="count purple" x="-77" y="18">3/4</text>
-    <text class="rank" x="0" y="-82">rank 0</text><text class="count teal" x="0" y="-59">4/4</text>
-    <text class="subtitle" x="0" y="5">起点 rank 1</text>
+    <g fill="#e5efed" stroke="#b6cdc6"><circle cy="-68" r="18"/><circle cx="68" r="18"/><circle cy="68" r="18"/><circle cx="-68" r="18"/></g>
+    <g class="c"><text y="-62">0</text><text x="68" y="6">1</text><text y="74">2</text><text x="-68" y="6">3</text></g>
   </g>
-  <g transform="translate(450 226)" text-anchor="middle">
-    <path class="return" d="M-72 -28 A77 77 0 0 1 -28 -72"/>
-    <g class="track" stroke="#08756a" marker-end="url(#complete)">
-      <path d="M28 -72 A77 77 0 0 1 72 -28"/>
-      <path d="M72 28 A77 77 0 0 1 28 72"/>
-      <path d="M-28 72 A77 77 0 0 1 -72 28"/>
-    </g>
-    <g fill="#e2f1eb" stroke="#529787" stroke-width="1.8">
-      <circle cx="0" cy="-77" r="26"/><circle cx="77" cy="0" r="26"/><circle cx="0" cy="77" r="26"/><circle cx="-77" cy="0" r="26"/>
-    </g>
-    <text class="rank" x="0" y="-82">rank 0</text><text class="count teal" x="0" y="-59">A</text>
-    <text class="rank" x="77" y="-5">rank 1</text><text class="count teal" x="77" y="18">A</text>
-    <text class="rank" x="0" y="72">rank 2</text><text class="count teal" x="0" y="95">A</text>
-    <text class="rank" x="-77" y="-5">rank 3</text><text class="count teal" x="-77" y="18">A</text>
-    <text class="subtitle" x="0" y="5">起点 rank 0</text>
+  <path d="M220 24v211" stroke="#cfdbd5"/>
+  <text class="phase" x="248" y="36">ReduceScatter</text><text class="label" x="400" y="36">第 1–3 轮</text>
+  <g class="c">
+    <text x="276" y="95">rank 1</text><text x="408" y="95">rank 2</text><text x="540" y="95">rank 3</text><text x="672" y="95">rank 0</text>
+    <text class="label" x="342" y="77">+ A₂</text><text class="label" x="474" y="77">+ A₃</text><text class="label" x="606" y="77">+ A₀</text>
   </g>
-  <path d="M22 344h556" stroke="#d2d6d6"/>
-  <text class="foot" x="22" y="369">ReduceScatter 完成后的分片归属</text>
-  <g class="ownership">
-    <text x="22" y="395">rank 0 · A</text><text x="166" y="395">rank 1 · B</text>
-    <text x="313" y="395">rank 2 · C</text><text x="454" y="395">rank 3 · D</text>
+  <g class="wire"><path d="M309 90h66"/><path d="M441 90h66"/><path d="M573 90h66"/></g>
+  <text class="label" x="248" y="126">从 A₁ 开始，rank 0 得到 A = A₁ + A₂ + A₃ + A₀。</text>
+  <path d="M248 148h450" stroke="#d9e2dc"/>
+  <text class="phase" x="248" y="178">AllGather</text><text class="label" x="400" y="178">第 4–6 轮</text>
+  <g class="c">
+    <text x="276" y="233">rank 0</text><text x="408" y="233">rank 1</text><text x="540" y="233">rank 2</text><text x="672" y="233">rank 3</text>
+    <text class="label" x="342" y="216">A</text><text class="label" x="474" y="216">A</text><text class="label" x="606" y="216">A</text>
   </g>
+  <g class="wire"><path d="M309 228h66"/><path d="M441 228h66"/><path d="M573 228h66"/></g>
 </svg>
