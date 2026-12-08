@@ -1,0 +1,29 @@
+/* KaTeX encodes a numbered display as a full-width MathML table with two spacer cells. */
+.math-display math:has(> semantics > mtable[width="100%"]) {
+  display: block;
+}
+
+.math-display semantics > mtable[width="100%"] {
+  width: 100%;
+}
+
+.math-display semantics > mtable[width="100%"] > mtr > mtd[width="50%"] {
+  width: 50%;
+  padding: 0;
+}
+
+.math-display semantics > mtable[width="100%"] > mtr > mtd:last-child {
+  white-space: nowrap;
+}
+
+/* Native MathML can center every cell despite the alignment requested by aligned. */
+.math-display mtable[width="100%"] mtable[columnalign^="right left"] > mtr > mtd:nth-child(odd) {
+  text-align: right;
+  justify-items: end;
+  padding-inline-end: 0;
+}
+
+.math-display mtable[width="100%"] mtable[columnalign^="right left"] > mtr > mtd:nth-child(even) {
+  text-align: left;
+  padding-inline-start: 0;
+}

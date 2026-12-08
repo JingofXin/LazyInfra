@@ -86,9 +86,10 @@ $$
 
 $$
 \begin{aligned}
-S[j]&=\sum_{r=0}^{P-1}X_r[j], \qquad O_{\mathrm{AR}}=M,\\
-V_{\mathrm{AR,base}}&=\underbrace{(P-1)M}_{\text{收集原始输入时发送}}+\underbrace{0}_{\text{本地求和时发送}}
-=(P-1)M.
+S[j] &= \sum_{r=0}^{P-1}X_r[j],\\
+O_{\mathrm{AR}} &= M,\\
+V_{\mathrm{AR,base}} &= \underbrace{(P-1)M}_{\text{收集时发送}}+\underbrace{0}_{\text{本地求和}}\\
+&= (P-1)M.
 \end{aligned}\tag{6-2}
 $$
 
@@ -98,13 +99,13 @@ $$
 
 **ReduceScatter** 计算相同的逐元素和 $S$，但 rank $r$ 只接收结果的第 $r$ 块。分片优化器可以用这一块梯度直接更新对应的参数分片。
 
-直接交换时，把每份 $M$ 字节的输入等分成 $P$ 块。留下一块，另外 $P-1$ 块各发给一个对端。本卡把同一位置的 $P$ 份贡献相加，只输出一个分片。
+直接交换时，把每份 $M$ 字节的输入等分成 $P$ 块，记每块的字节数为 $q$。留下一块，另外 $P-1$ 块各发给一个对端。本卡把同一位置的 $P$ 份贡献相加，只输出一个分片。
 
 $$
 \begin{aligned}
-q&=M/P &&\text{（每块字节数）},\\
-V_{\mathrm{RS}}&=(P-1)q=(P-1)M/P,\\
-O_{\mathrm{RS}}&=q=M/P.
+q &= M/P,\\
+V_{\mathrm{RS}} &= (P-1)q=(P-1)M/P,\\
+O_{\mathrm{RS}} &= q=M/P.
 \end{aligned}\tag{6-3}
 $$
 
@@ -143,8 +144,10 @@ AllGather 前向把分片复制给各个消费者。若两个 rank 的下游分�
 估算时间时，用 $R$ 表示必须串行推进的轮数，$\alpha$ 表示一轮的固定开销（秒），$q$ 表示该轮一条活跃边发送的字节数，$B$ 表示该边的单向有效带宽（字节/秒）。当各轮等长、收发可并行，忽略本地加法和额外争用时，有
 
 $$
-t(q)=\underbrace{\alpha}_{\text{启动}}+\underbrace{q/B}_{\text{传输}},\qquad
-T\simeq R\,t(q).\tag{6-4}
+\begin{aligned}
+t(q) &= \underbrace{\alpha}_{\text{启动}}+\underbrace{q/B}_{\text{传输}},\\
+T &\simeq R\,t(q).
+\end{aligned}\tag{6-4}
 $$
 
 #### Ring：沿环归约，再沿环收集
@@ -158,7 +161,7 @@ $$
 $$
 \begin{aligned}
 R_{\mathrm{ring}} &= \underbrace{(P-1)}_{\text{归约}}+\underbrace{(P-1)}_{\text{收集}}=2(P-1),\\
-V_{\mathrm{ring}} &= R_{\mathrm{ring}}\,(M/P)=2(P-1)M/P,\\
+V_{\mathrm{ring}} &= R_{\mathrm{ring}}\,\frac{M}{P}=\frac{2(P-1)M}{P},\\
 T_{\mathrm{ring}} &\simeq R_{\mathrm{ring}}\,t(M/P).
 \end{aligned}\tag{6-5}
 $$
@@ -183,8 +186,10 @@ $$
 从 $P$ 个输入合到一个结果，共发生 $P-1$ 次跨卡合并。广播沿同样的边再发一次。组内总发送量及其每卡均值分别为
 
 $$
-V_{\mathrm{group}}=2(P-1)M,\qquad
-\overline V_{\mathrm{tree}}=\frac{V_{\mathrm{group}}}{P}=\frac{2(P-1)M}{P}.\tag{6-7}
+\begin{aligned}
+V_{\mathrm{group}} &= 2(P-1)M,\\
+\overline V_{\mathrm{tree}} &= \frac{V_{\mathrm{group}}}{P}=\frac{2(P-1)M}{P}.
+\end{aligned}\tag{6-7}
 $$
 
 均值与 Ring 的每卡发送量相同，但树中各卡负载不同。在图示配对方式中，根在归约时收 $d$ 份，在广播时发 $d$ 份。两种算法都让每个位置的输入贡献一次，数学结果相同，浮点加法的次序可能影响末位。
@@ -197,8 +202,10 @@ $$
 
 $$
 \begin{aligned}
-R_i&=(G-1)+(G-1), & q_i&=M/G,\\
-R_o&=2(H-1), & q_o&=(M/G)/H=M/(GH).
+R_i &= (G-1)+(G-1),\\
+q_i &= M/G,\\
+R_o &= 2(H-1),\\
+q_o &= (M/G)/H=M/(GH).
 \end{aligned}\tag{6-8}
 $$
 
@@ -208,7 +215,8 @@ $$
 \begin{aligned}
 V_i&=R_iq_i=2(G-1)M/G,\\
 V_o&=R_oq_o=2(H-1)M/(GH),\\
-T_{\mathrm{hier}}&\simeq R_i(\alpha_i+q_i/B_i)+R_o(\alpha_o+q_o/B_o).
+T_{\mathrm{hier}}&\simeq R_i(\alpha_i+q_i/B_i)\\
+&\quad {}+R_o(\alpha_o+q_o/B_o).
 \end{aligned}\tag{6-9}
 $$
 
@@ -243,15 +251,17 @@ $B_o$ 要取各分片组并发时每条路径可用的带宽。若 $G$ 个分片
 记 $m_{ij}$ 为源 rank $i$ 发给目标 rank $j$ 的字节数。同卡块 $m_{ii}$ 留在本地，其余块分别按行计入发送、按列计入接收。
 
 $$
-V_{\mathrm{send}}(i)=\sum_{j\ne i}m_{ij},\qquad
-V_{\mathrm{recv}}(i)=\sum_{j\ne i}m_{ji}.\tag{6-10}
+\begin{aligned}
+V_{\mathrm{send}}(i) &= \sum_{j\ne i}m_{ij},\\
+V_{\mathrm{recv}}(i) &= \sum_{j\ne i}m_{ji}.
+\end{aligned}\tag{6-10}
 $$
 
 均匀切分时，每块为 $M/P$ 字节，式（6-10）中的 $P-1$ 个远端块合计 $(P-1)M/P$ 字节。它与直接 ReduceScatter 的发送量相同，但 AllToAll 在接收端保留各块的值和来源。
 
 MoE 中每条路线的 token 数往往不同，因此要先交换计数，确保每条边的发送数与接收数匹配，包括零长度分片。专家算完后沿原路返回结果，源端撤销本地重排并合并同一 token 的多条路由贡献。固定路由下，反向也沿相应的逆向交换归还梯度。若 token 集中到少数专家，最忙的接收端会拖慢整组，这就把路由负载与前面讲的共享带宽联系起来。[第 9 章的 token 派发与回传](expert-parallel.md#92-token-派发回传梯度归位与负载不均)
 
-### 本章小结与下一章
+### 本章小节
 
 一次通信由张量布局和后续计算共同决定。分片需要拼回时用 AllGather，各卡对相同坐标的贡献需要合并时用 AllReduce，只由本卡更新一段结果时可用 ReduceScatter。数据指定了不同的接收方时，用 AllToAll。估计耗时时，还要把各轮的字节数映射到实际链路，找出下一步计算仍需等待的那一段。
 
