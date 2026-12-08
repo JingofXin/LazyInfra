@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 345" role="img" aria-labelledby="title desc">
+  <title id="title">E3 的跨卡槽从一个变成两个，去重后的整层输入仍是四行</title>
+  <desc id="desc">上半部只数 E3 任务。下半部两种布局共用一张输入流量图：卡零发 a、b，卡一发 c、d，每个方向十六 KiB，整层前向输入三十二 KiB。</desc>
+  <defs><marker id="a4b605b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4b605b"/></marker><marker id="a224f85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224f85"/></marker><marker id="a17685c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#17685c"/></marker><marker id="a92512d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92512d"/></marker><marker id="a20332f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20332f"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#dfefe9"/><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#97bbaf" stroke-width="1"/></pattern></defs>
+  <style>text {font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+  <rect width="520" height="345" fill="#fcfbf7"/>
+  <text x="15" y="28" text-anchor="start" font-size="17" font-weight="710" fill="#20332f">只数 E3 的跨卡任务</text>
+  <rect x="14" y="41" width="228" height="74" rx="6" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="26" y="66" text-anchor="start" font-size="17" font-weight="640" fill="#17685c">E3 在卡 1</text>
+  <circle cx="39" cy="91" r="11" fill="#e3effa" stroke="#224f85" stroke-width="1.35"/>
+  <text x="39" y="96.17" text-anchor="middle" font-size="14.74" font-weight="680" fill="#224f85">b</text>
+  <text x="222" y="98" text-anchor="end" font-size="19" font-weight="680" fill="#20332f">1 条</text>
+  <rect x="278" y="41" width="228" height="74" rx="6" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="290" y="66" text-anchor="start" font-size="17" font-weight="640" fill="#17685c">E3 在卡 0</text>
+  <circle cx="303" cy="91" r="11" fill="#e3effa" stroke="#224f85" stroke-width="1.35"/>
+  <text x="303" y="96.17" text-anchor="middle" font-size="14.74" font-weight="680" fill="#224f85">c</text>
+  <circle cx="341" cy="91" r="11" fill="#e3effa" stroke="#224f85" stroke-width="1.35"/>
+  <text x="341" y="96.17" text-anchor="middle" font-size="14.74" font-weight="680" fill="#224f85">d</text>
+  <text x="486" y="98" text-anchor="end" font-size="19" font-weight="680" fill="#20332f">2 条</text>
+  <path d="M246 78h25" fill="none" stroke="#4b605b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4b605b)"/>
+  <path d="M12 133H508" fill="none" stroke="#c7d1cb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="15" y="158" text-anchor="start" font-size="17" font-weight="710" fill="#20332f">按目的卡去重 · 两种布局发送相同的输入</text>
+  <text x="62" y="191" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 0</text>
+  <text x="457" y="191" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 1</text>
+  <path d="M62 219H457" fill="none" stroke="#224f85" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a224f85)"/>
+  <circle cx="155" cy="219" r="13" fill="#e3effa" stroke="#224f85" stroke-width="1.35"/>
+  <text x="155" y="225.11" text-anchor="middle" font-size="17.42" font-weight="680" fill="#224f85">a</text>
+  <circle cx="200" cy="219" r="13" fill="#e3effa" stroke="#224f85" stroke-width="1.35"/>
+  <text x="200" y="225.11" text-anchor="middle" font-size="17.42" font-weight="680" fill="#224f85">b</text>
+  <rect x="265" y="206" width="83" height="26" rx="4" fill="#fcfbf7" stroke="#fcfbf7" stroke-width="1"/>
+  <text x="306.5" y="224.44" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">16 KiB</text>
+  <path d="M457 269H62" fill="none" stroke="#224f85" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a224f85)"/>
+  <circle cx="155" cy="269" r="13" fill="#e3effa" stroke="#224f85" stroke-width="1.35"/>
+  <text x="155" y="275.11" text-anchor="middle" font-size="17.42" font-weight="680" fill="#224f85">c</text>
+  <circle cx="200" cy="269" r="13" fill="#e3effa" stroke="#224f85" stroke-width="1.35"/>
+  <text x="200" y="275.11" text-anchor="middle" font-size="17.42" font-weight="680" fill="#224f85">d</text>
+  <rect x="265" y="256" width="83" height="26" rx="4" fill="#fcfbf7" stroke="#fcfbf7" stroke-width="1"/>
+  <text x="306.5" y="274.44" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">16 KiB</text>
+  <path d="M12 298H508" fill="none" stroke="#c7d1cb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="260" y="329" text-anchor="middle" font-size="20" font-weight="690" fill="#20332f">两方向共 4 行  ×  8 KiB  =  32 KiB</text>
+</svg>

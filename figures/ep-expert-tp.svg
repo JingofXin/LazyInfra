@@ -1,48 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 367" role="img" aria-labelledby="title desc">
-  <title id="title">两卡合算 E3，归约结果返回两卡</title>
-  <desc id="desc">两卡按中间通道切开上投影和门控投影，门值与对应特征相乘。下投影产生同一输出坐标的部分和，经 AllReduce 两卡各得到完整值。</desc>
-  <style>text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }</style>
-  <defs><marker id="arr" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#688477"/></marker></defs>
-  <rect x="100" y="7" width="300" height="37" rx="5" fill="#f1f3ef" stroke="#aabbb1" />
-  <text x="250.0" y="31.62" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">命中 E3 的同一批输入行</text>
-  <path d="M250 45V58H126V70" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
-  <path d="M250 58H374V70" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
-  <rect x="9" y="74" width="236" height="169" rx="5" fill="#edf6f0" stroke="#aabbb1" />
-  <text x="127" y="99" font-size="18" font-weight="660" text-anchor="middle" fill="#243e35">卡甲 · 上投影与门控投影</text>
-  <rect x="23" y="112" width="48" height="31" rx="5" fill="#cee7d9" stroke="#aabbb1" />
-  <text x="47.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">0</text>
-  <rect x="76" y="112" width="48" height="31" rx="5" fill="#cee7d9" stroke="#aabbb1" />
-  <text x="100.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">1</text>
-  <rect x="129" y="112" width="48" height="31" rx="5" fill="#cee7d9" stroke="#aabbb1" />
-  <text x="153.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">2</text>
-  <rect x="182" y="112" width="48" height="31" rx="5" fill="#cee7d9" stroke="#aabbb1" />
-  <text x="206.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">3</text>
-  <text x="127" y="165" font-size="16" font-weight="550" text-anchor="middle" fill="#243e35">同通道门值 × 上投影特征</text>
-  <path d="M127 173v12" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
-  <text x="127" y="208" font-size="17" font-weight="580" text-anchor="middle" fill="#243e35">本地下投影</text>
-  <text x="127" y="231" font-size="17" font-weight="640" text-anchor="middle" fill="#243e35">坐标 j 的部分和 p₀</text>
-  <rect x="255" y="74" width="236" height="169" rx="5" fill="#fcf5e8" stroke="#aabbb1" />
-  <text x="373" y="99" font-size="18" font-weight="660" text-anchor="middle" fill="#243e35">卡乙 · 上投影与门控投影</text>
-  <rect x="269" y="112" width="48" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
-  <text x="293.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">4</text>
-  <rect x="322" y="112" width="48" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
-  <text x="346.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">5</text>
-  <rect x="375" y="112" width="48" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
-  <text x="399.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">6</text>
-  <rect x="428" y="112" width="48" height="31" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
-  <text x="452.0" y="133.28" font-size="17" font-weight="620" text-anchor="middle" fill="#243e35">7</text>
-  <text x="373" y="165" font-size="16" font-weight="550" text-anchor="middle" fill="#243e35">同通道门值 × 上投影特征</text>
-  <path d="M373 173v12" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
-  <text x="373" y="208" font-size="17" font-weight="580" text-anchor="middle" fill="#243e35">本地下投影</text>
-  <text x="373" y="231" font-size="17" font-weight="640" text-anchor="middle" fill="#243e35">坐标 j 的部分和 p₁</text>
-  <path d="M127 243v13H250" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M373 243v13H250" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="111" y="258" width="278" height="36" rx="5" fill="#f1f3ef" stroke="#aabbb1" />
-  <text x="250.0" y="282.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">AllReduce · 逐坐标求和</text>
-  <path d="M250 295v10H128v10" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
-  <path d="M250 305H374v10" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
-  <rect x="12" y="319" width="230" height="36" rx="5" fill="#edf6f0" stroke="#aabbb1" />
-  <text x="127.0" y="343.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">卡甲    yⱼ = p₀ + p₁</text>
-  <rect x="258" y="319" width="230" height="36" rx="5" fill="#fcf5e8" stroke="#aabbb1" />
-  <text x="373.0" y="343.12" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">卡乙    yⱼ = p₀ + p₁</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 344" role="img" aria-labelledby="title desc">
+  <title id="title">同一专家的权重怎样分列与分行</title>
+  <desc id="desc">实色为甲的中间通道，斜线为乙的中间通道。上投影与门控投影各按列分，下投影按对应行分，部分和在组内求和后两卡各得完整输出。</desc>
+  <defs><marker id="a4b605b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4b605b"/></marker><marker id="a224f85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224f85"/></marker><marker id="a17685c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#17685c"/></marker><marker id="a92512d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92512d"/></marker><marker id="a20332f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20332f"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#dfefe9"/><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#97bbaf" stroke-width="1"/></pattern></defs>
+  <style>text {font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+  <rect width="520" height="344" fill="#fcfbf7"/>
+  <text x="140" y="26" text-anchor="middle" font-size="19" font-weight="680" fill="#20332f">上投影、门控投影</text>
+  <text x="377" y="26" text-anchor="middle" font-size="19" font-weight="680" fill="#20332f">下投影</text>
+  <text x="140" y="50" text-anchor="middle" font-size="16" font-weight="540" fill="#4b605b">权重按中间通道分列</text>
+  <text x="377" y="50" text-anchor="middle" font-size="16" font-weight="540" fill="#4b605b">权重按同一组通道分行</text>
+  <rect x="54" y="63" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="76" y="63" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="98" y="63" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="120" y="63" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="142" y="63" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="164" y="63" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="186" y="63" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="208" y="63" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="54" y="79" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="76" y="79" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="98" y="79" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="120" y="79" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="142" y="79" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="164" y="79" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="186" y="79" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="208" y="79" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="54" y="95" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="76" y="95" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="98" y="95" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="120" y="95" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="142" y="95" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="164" y="95" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="186" y="95" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="208" y="95" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="54" y="111" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="76" y="111" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="98" y="111" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="120" y="111" width="22" height="16" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="142" y="111" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="164" y="111" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="186" y="111" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="208" y="111" width="22" height="16" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <path d="M142 61v68" fill="none" stroke="#17685c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="352" y="63" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="374" y="63" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="396" y="63" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="418" y="63" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="352" y="74" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="374" y="74" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="396" y="74" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="418" y="74" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="352" y="85" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="374" y="85" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="396" y="85" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="418" y="85" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="352" y="96" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="374" y="96" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="396" y="96" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="418" y="96" width="22" height="11" rx="0" fill="#dfefe9" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="352" y="107" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="374" y="107" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="396" y="107" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="418" y="107" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="352" y="118" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="374" y="118" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="396" y="118" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="418" y="118" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="352" y="129" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="374" y="129" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="396" y="129" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="418" y="129" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="352" y="140" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="374" y="140" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="396" y="140" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <rect x="418" y="140" width="22" height="11" rx="0" fill="url(#hatch)" stroke="#8bada0" stroke-width="0.8"/>
+  <path d="M350 107h92" fill="none" stroke="#17685c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="99" y="150" text-anchor="middle" font-size="16" font-weight="650" fill="#17685c">甲：0–3</text>
+  <text x="186" y="150" text-anchor="middle" font-size="16" font-weight="650" fill="#17685c">乙：4–7</text>
+  <text x="345" y="89" text-anchor="end" font-size="16" font-weight="650" fill="#17685c">甲</text>
+  <text x="345" y="136" text-anchor="end" font-size="16" font-weight="650" fill="#17685c">乙</text>
+  <path d="M237 96H304" fill="none" stroke="#4b605b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4b605b)"/>
+  <text x="270" y="121" text-anchor="middle" font-size="14" font-weight="540" fill="#4b605b">逐通道</text>
+  <text x="270" y="140" text-anchor="middle" font-size="14" font-weight="540" fill="#4b605b">门控相乘</text>
+  <path d="M12 166H508" fill="none" stroke="#c7d1cb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="260" y="192" text-anchor="middle" font-size="18" font-weight="650" fill="#20332f">同一批输入行，两卡分别算输出坐标 j</text>
+  <rect x="24" y="204" width="191" height="33" rx="4" fill="#dfefe9" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="119.5" y="226.28" text-anchor="middle" font-size="17" font-weight="630" fill="#17685c">甲：部分和 p₀</text>
+  <rect x="305" y="204" width="191" height="33" rx="4" fill="url(#hatch)" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="400.5" y="226.28" text-anchor="middle" font-size="17" font-weight="630" fill="#17685c">乙：部分和 p₁</text>
+  <path d="M120 238v13h140m140 -13v13H260" fill="none" stroke="#4b605b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="142" y="252" width="236" height="34" rx="4" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="260.0" y="275.12" text-anchor="middle" font-size="18" font-weight="630" fill="#20332f">AllReduce · p₀ + p₁</text>
+  <path d="M260 287v9H118v12" fill="none" stroke="#4b605b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4b605b)"/>
+  <path d="M260 296H401v12" fill="none" stroke="#4b605b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4b605b)"/>
+  <text x="118" y="329" text-anchor="middle" font-size="17" font-weight="650" fill="#20332f">甲得到完整 yⱼ</text>
+  <text x="401" y="329" text-anchor="middle" font-size="17" font-weight="650" fill="#20332f">乙得到完整 yⱼ</text>
 </svg>

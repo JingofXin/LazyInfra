@@ -1,23 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 240" role="img" aria-labelledby="title desc">
-  <title id="title">两份专家副本与一个集中的专家</title>
-  <desc id="desc">每卡各算六十四行，改为集中后，卡零把六十四行交给卡一的 E2，卡一合计计算一百二十八行。</desc>
-  <style>text { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }</style>
-  <defs><marker id="arr" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="6" markerHeight="5" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#688477"/></marker></defs>
-  <text x="143" y="26" font-size="20" font-weight="680" text-anchor="middle" fill="#243e35">各卡持有 E2</text>
-  <text x="373" y="26" font-size="20" font-weight="680" text-anchor="middle" fill="#243e35">E2 放在卡 1</text>
-  <rect x="8" y="47" width="484" height="83" rx="5" fill="#edf6f0" stroke="#aabbb1" />
-  <text x="37" y="96" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">卡 0</text>
-  <rect x="8" y="146" width="484" height="83" rx="5" fill="#fcf5e8" stroke="#aabbb1" />
-  <text x="37" y="195" font-size="18" font-weight="650" text-anchor="middle" fill="#243e35">卡 1</text>
-  <rect x="73" y="66" width="146" height="46" rx="5" fill="#cee7d9" stroke="#aabbb1" />
-  <text x="146.0" y="95.46000000000001" font-size="19" font-weight="620" text-anchor="middle" fill="#243e35">E2   ·   64 行</text>
-  <rect x="73" y="165" width="146" height="46" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
-  <text x="146.0" y="187" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">E2   ·   64 行</text>
-  <rect x="295" y="66" width="166" height="46" rx="5" fill="#cee7d9" stroke="#aabbb1" />
-  <text x="378.0" y="95.46000000000001" font-size="19" font-weight="620" text-anchor="middle" fill="#243e35">64 行输入</text>
-  <rect x="295" y="165" width="166" height="46" rx="5" fill="#f7e2ba" stroke="#aabbb1" />
-  <text x="378.0" y="187" font-size="18" font-weight="620" text-anchor="middle" fill="#243e35">E2 · 128 行</text>
-  <text x="378" y="205" font-size="15" text-anchor="middle" fill="#51695e">本地 64 ＋ 远端 64</text>
-  <path d="M378 113V160" fill="none" stroke="#688477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
-  <path d="M253 54V222" fill="none" stroke="#a9b6ae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 252" role="img" aria-labelledby="title desc">
+  <title id="title">E2 的权重位置与输入批量</title>
+  <desc id="desc">绿色 E2 表示专家权重，蓝色条带表示输入行。两份 E2 各处理 64 行；集中后远端的 64 行送到卡 1，与本地 64 行合批。</desc>
+  <defs><marker id="a4b605b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4b605b"/></marker><marker id="a224f85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224f85"/></marker><marker id="a17685c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#17685c"/></marker><marker id="a92512d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92512d"/></marker><marker id="a20332f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20332f"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#dfefe9"/><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#97bbaf" stroke-width="1"/></pattern></defs>
+  <style>text {font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+  <rect width="520" height="252" fill="#fcfbf7"/>
+  <text x="147" y="28" text-anchor="middle" font-size="19" font-weight="680" fill="#20332f">各卡保存一份 E2</text>
+  <text x="385" y="28" text-anchor="middle" font-size="19" font-weight="680" fill="#20332f">E2 集中到卡 1</text>
+  <path d="M12 39H508" fill="none" stroke="#c7d1cb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M260 48V225" fill="none" stroke="#c7d1cb" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="14" y="81" text-anchor="start" font-size="17" font-weight="700" fill="#4b605b">卡 0</text>
+  <rect x="70" y="59" width="53" height="30" rx="4" fill="#dfefe9" stroke="#17685c" stroke-width="1"/>
+  <text x="96.5" y="79.44" text-anchor="middle" font-size="16" font-weight="630" fill="#17685c">E2</text>
+  <rect x="136" y="63" width="65" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="136" y="71" width="65" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="136" y="79" width="65" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="136" y="87" width="65" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <text x="166" y="115" text-anchor="middle" font-size="17" font-weight="660" fill="#224f85">64 行</text>
+  <text x="14" y="169" text-anchor="start" font-size="17" font-weight="700" fill="#4b605b">卡 1</text>
+  <rect x="70" y="147" width="53" height="30" rx="4" fill="#dfefe9" stroke="#17685c" stroke-width="1"/>
+  <text x="96.5" y="167.44" text-anchor="middle" font-size="16" font-weight="630" fill="#17685c">E2</text>
+  <rect x="136" y="151" width="65" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="136" y="159" width="65" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="136" y="167" width="65" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="136" y="175" width="65" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <text x="166" y="203" text-anchor="middle" font-size="17" font-weight="660" fill="#224f85">64 行</text>
+  <path d="M10 131H248" fill="none" stroke="#c7d1cb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="281" y="61" width="48" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="281" y="68" width="48" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="281" y="75" width="48" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="281" y="82" width="48" height="4" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <text x="341" y="81" text-anchor="start" font-size="17" font-weight="640" fill="#224f85">64 行输入</text>
+  <path d="M305 92V146" fill="none" stroke="#224f85" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a224f85)"/>
+  <rect x="280" y="154" width="52" height="32" rx="4" fill="#dfefe9" stroke="#17685c" stroke-width="1"/>
+  <text x="306.0" y="175.44" text-anchor="middle" font-size="16" font-weight="630" fill="#17685c">E2</text>
+  <rect x="344" y="154" width="63" height="5" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="344" y="162" width="63" height="5" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="344" y="170" width="63" height="5" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="344" y="178" width="63" height="5" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <text x="376" y="211" text-anchor="middle" font-size="15" font-weight="590" fill="#224f85">本地 64</text>
+  <rect x="416" y="154" width="63" height="5" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="416" y="162" width="63" height="5" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="416" y="170" width="63" height="5" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <rect x="416" y="178" width="63" height="5" rx="1" fill="#e3effa" stroke="#88aac4" stroke-width="0.8"/>
+  <text x="448" y="211" text-anchor="middle" font-size="15" font-weight="590" fill="#224f85">远端 64</text>
+  <path d="M344 188v5h135v-5" fill="none" stroke="#4b605b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="410" y="238" text-anchor="middle" font-size="20" font-weight="710" fill="#20332f">共 128 行</text>
 </svg>
