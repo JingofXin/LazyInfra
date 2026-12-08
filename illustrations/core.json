@@ -107,7 +107,8 @@
     "method": "svg",
     "anchor_text": "例如两个块各有一个 key，分数为 0、$\\ln 3$，value 为 2、6。各块的 $Z_j$ 都是",
     "anchor_id": "fig-1-3-5",
-    "adaptation": ""
+    "adaptation": "",
+    "replaced_by": "topic-8-2-四条路径如何得到同一个输出"
   },
   {
     "section": "8.2",
@@ -121,7 +122,8 @@
     "method": "svg",
     "anchor_text": "“由层选择”指**该层的实现与后端配置决定可用的搬运方式**，不是模型权重学习出的选择，也不是 Dynamic CP 默认逐层自动寻优。标准注意力可以有 AG、Ring 或 A2A 后端；对于沿序列递推的层，一个可行实现是先用 A2A 让每卡取得部分头的完整序列，再在本地递推，最后逆换输出。这里搬运的目的变成满足递推依赖，不能把标准注意力的在线 softmax 直接套上去。",
     "anchor_id": "fig-1-3-8",
-    "adaptation": "确定性 SVG：按正文数据重绘"
+    "adaptation": "确定性 SVG：按正文数据重绘",
+    "replaced_by": "topic-8-2-四条路径如何得到同一个输出"
   },
   {
     "section": "9.1",
@@ -397,7 +399,8 @@
     "method": "svg",
     "anchor_text": "现在沿词表切给两卡",
     "anchor_id": "fig-2-1-13",
-    "alt": "两卡分别持有两个类别和一个类别。先统一最大值，再归约平移指数和与目标分数，最后各自形成本地梯度；三类概率为 1/6、1/3、1/2。"
+    "alt": "两卡分别持有两个类别和一个类别。先统一最大值，再归约平移指数和与目标分数，最后各自形成本地梯度；三类概率为 1/6、1/3、1/2。",
+    "replaced_by": "topic-8-1-分片词表交叉熵的归约"
   },
   {
     "section": "13.1",
@@ -1298,7 +1301,8 @@
     "license_url": "",
     "method": "imagegen",
     "anchor_text": "对同一逻辑坐标，独立的 dropout 掩码会改变部分和。设两卡的局部输出都是 [[1,2,3,4],[5,6,7,8]]。求和得 [[2,4,6,8],[10,12,14,16]]，RS 后屏蔽两行首列得到 [[0,4,6,8],[0,12,14,16]]，暂略保留缩放。若归约前 R0 只屏蔽首行首列、R1 只屏蔽次行首列，两项归约结果却是 1、5。通常应先归约，再在完整值上做 dropout。只有相同坐标共用同一掩码和缩放时，数学上才可交换，还要检查浮点舍入与随机数生成器（RNG）的状态。非线性的 RMSNorm/LayerNorm 要读完整值。训练期 dropout 的保留元素乘 $1/(1-p)$，永久屏蔽维度会改变容量和路径。",
-    "anchor_id": "fig-1-2-10"
+    "anchor_id": "fig-1-2-10",
+    "replaced_by": "topic-8-1-sp-的前后向和字节数"
   },
   {
     "section": "8.2",
@@ -1312,7 +1316,8 @@
     "method": "svg",
     "anchor_text": "沿用单向环中 R$r$ 接收 R$(r-1)\\bmod4$ 的方向，Q 留在原卡，KV 每轮向下一 rank 转发。R0 持查询 0、7：本地块 0、7 让查询 0 做一对、7 做两对，共三对；随后到达的 3、4，2、5，1、6 各只让查询 7 做两对。这个对称小例中，四卡的轮次计数全是 $[3,2,2,2]$，同一轮各卡相等，跨轮却不相等。",
     "anchor_id": "fig-1-3-9",
-    "adaptation": ""
+    "adaptation": "",
+    "replaced_by": "topic-8-2-因果三角为什么让最后一个-rank-变慢"
   },
   {
     "section": "8.3",
@@ -1325,7 +1330,8 @@
     "license_url": "",
     "method": "imagegen",
     "anchor_text": "若先做 D、延后 W",
-    "anchor_id": "fig-1-4-7"
+    "anchor_id": "fig-1-4-7",
+    "replaced_by": "topic-8-3-把可执行的工作移进空档"
   },
   {
     "section": "9.2",
@@ -1392,7 +1398,8 @@
     "license_url": "",
     "method": "imagegen",
     "anchor_text": "目标落在第二张卡首行时，先判定本卡是否持有该类，再用全局 ID 减去本卡起始索引。若前向对齐但整行梯度和明显偏离零，检查是否有非目标卡也扣了一次一。把局部梯度沿词表轴拼回，逐类别对比，并覆盖跨分片目标、标签平滑和 ignore index。若参考语义排除词表补齐类，最大值、指数和与平滑类别计数都要采用同一词表范围。按有效监督 token 做全局平均时，分母按 DP 更新窗口统计。整个窗口无有效标签时，按训练契约处理。",
-    "anchor_id": "fig-2-1-14"
+    "anchor_id": "fig-2-1-14",
+    "replaced_by": "topic-8-1-分片词表交叉熵的归约"
   },
   {
     "section": "13.1",
@@ -1778,7 +1785,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "的 DP 让两卡同时处理不同数据，却让每卡仍执行一整层。若单层权重放不下，或希望分摊这一层的矩阵乘，就让几张卡合作处理**同一份输入**：这叫**张量并行（TP）**。TP 沿特征维切一层的权重和计算，代价是某些输出必须跨卡合并。与之相对，DP 的伙伴读的是不同训练数据。",
-    "anchor_id": "fig-1-2-1"
+    "anchor_id": "fig-1-2-1",
+    "replaced_by": "topic-8-1"
   },
   {
     "section": "8.1",
@@ -1791,7 +1799,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "一个输出坐标等于输入行与一列权重的内积。列并行把权重按输出列分给各卡，每卡读完整输入，只求本地输出列。若下游需要完整特征，再横向拼接。",
-    "anchor_id": "fig-1-2-2"
+    "anchor_id": "fig-1-2-2",
+    "replaced_by": "topic-8-1-两张卡怎样合算一个前馈层"
   },
   {
     "section": "8.1",
@@ -1804,7 +1813,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "行并行把权重沿输入行分开。各卡读与自己权重行匹配的输入特征，对同一输出坐标各贡献一段内积，再逐坐标求和。",
-    "anchor_id": "fig-1-2-3"
+    "anchor_id": "fig-1-2-3",
+    "replaced_by": "topic-8-1-两张卡怎样合算一个前馈层"
   },
   {
     "section": "8.1",
@@ -1817,7 +1827,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "先看未切分的一个注意力头：同一批隐藏向量分别投影成 Q、K、V；Q 与 K 点积得到“该读哪个位置”的分数，s",
-    "anchor_id": "fig-1-2-4"
+    "anchor_id": "fig-1-2-4",
+    "replaced_by": "topic-8-1-注意力头怎样分给两张卡"
   },
   {
     "section": "8.1",
@@ -1830,7 +1841,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "在 Megatron，SP 借 TP 组沿 token 分配残差、归一化和 dropout，每卡处理本地行的完整特征。进入列投影先 AG 拼齐本组的行，行投影后用 SUM RS 合并部分和并按 token 交还完整行。沿用 TP2 与 T=1024、H=4096、F=11008，gate/up 各在本地生成 5,504 列。",
-    "anchor_id": "fig-1-2-5"
+    "anchor_id": "fig-1-2-5",
+    "replaced_by": "topic-8-1-sp-的前后向和字节数"
   },
   {
     "section": "8.1",
@@ -1843,7 +1855,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "在 Megatron，SP 借 TP 组沿 token 分配残差、归一化和 dropout，每卡处理本地行的完整特征。进入列投影先 AG 拼齐本组的行，行投影后用 SUM RS 合并部分和并按 token 交还完整行。沿用 TP2 与 T=1024、H=4096、F=11008，gate/up 各在本地生成 5,504 列。",
-    "anchor_id": "fig-1-2-6"
+    "anchor_id": "fig-1-2-6",
+    "replaced_by": "topic-8-1-sp-的前后向和字节数"
   },
   {
     "section": "8.1",
@@ -1856,7 +1869,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "这对投影在纯 TP 中有两个必须合并的位置：**行并行前向**把两卡的 $Z_i$ 按坐标求和，得到完整",
-    "anchor_id": "fig-1-2-7"
+    "anchor_id": "fig-1-2-7",
+    "replaced_by": "topic-8-1-两张卡怎样合算一个前馈层"
   },
   {
     "section": "8.1",
@@ -1869,7 +1883,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "行投影可反向组织这条流水，先算出某批 token 的局部输出便对它启动 RS，同时算下一批。各方必须按同一逻辑坐标标记块，并让消费者只读已报告完成的块。",
-    "anchor_id": "fig-1-2-8"
+    "anchor_id": "fig-1-2-8",
+    "replaced_by": "topic-8-1-sp-的前后向和字节数"
   },
   {
     "section": "8.1",
@@ -1883,7 +1898,8 @@
     "method": "source",
     "adaptation": "原图裁切，仅保留完整可读的量化数据面板",
     "anchor_text": "SP 减少复制激活，但并行度固定时更长序列仍要更多激活空间。布局切换也可能让逐 token 内核的本地形状变小。",
-    "anchor_id": "fig-1-2-9"
+    "anchor_id": "fig-1-2-9",
+    "replaced_by": "topic-8-1-sp-的前后向和字节数"
   },
   {
     "section": "8.2",
@@ -1896,7 +1912,8 @@
     "license_url": "",
     "method": "svg",
     "anchor_text": "先只用两卡：一条八 token 的样本由 R0 处理位置 0–3，R1 处理位置 4–7。层内投影、归一化和 MLP 都可各算本卡位置；注意力有跨位置依赖，所以 R1 的查询 6 还要读 R0 的键和值（K/V）0–3，以及本卡的 4–6。因果掩码阻止它读未来位置 7。**位置 0–7 仍只是一条样本，监督位置各计一次**；两卡共同完成它，不等于增加了一条样本。下图先固定这个归属，后面再讨论怎么搬运 K/V。",
-    "anchor_id": "fig-1-3-1"
+    "anchor_id": "fig-1-3-1",
+    "replaced_by": "topic-8-2"
   },
   {
     "section": "8.2",
@@ -1909,7 +1926,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "从刚才的两卡扩到四卡，八行依次分给 R0（0、1）、R1（2、3）、R2（4、5）、R3（6、7）。只看",
-    "anchor_id": "fig-1-3-2"
+    "anchor_id": "fig-1-3-2",
+    "replaced_by": "topic-8-2-从位置-6-找到跨卡依赖"
   },
   {
     "section": "8.2",
@@ -1922,7 +1940,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "下图来自另一种示意排程",
-    "anchor_id": "fig-1-3-3"
+    "anchor_id": "fig-1-3-3",
+    "replaced_by": "topic-8-2-四条路径如何得到同一个输出"
   },
   {
     "section": "8.2",
@@ -1935,7 +1954,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "KV Ring 逐轮交换一个 KV 块，首个可见块就绪便可计算。转发完成前须保持缓冲有效。算例中两条 KV 路径都传三轮，发送量相同，峰值与首块开算时刻却不同。实际重叠要扣除资源争用，并检查最后一个有效块的到达时间。",
-    "anchor_id": "fig-1-3-4"
+    "anchor_id": "fig-1-3-4",
+    "replaced_by": "topic-8-2-四条路径如何得到同一个输出"
   },
   {
     "section": "8.2",
@@ -1948,7 +1968,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "因果三角的第 $q$ 行有 $q+1$ 个可见键。八行分两卡，Q、KV 起初用同一布局。位置 6 在连续布局属于 R1，远端历史是 0–3；在镜像布局属于 R0，远端历史是 2–5。可见集合始终是 0–6。",
-    "anchor_id": "fig-1-3-6"
+    "anchor_id": "fig-1-3-6",
+    "replaced_by": "topic-8-2-因果三角为什么让最后一个-rank-变慢"
   },
   {
     "section": "8.2",
@@ -1961,7 +1982,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "镜像切分将早晚查询配在一起。八行的四组 (0,7)、(1,6)、(2,5)、(3,4) 各算 9 对，这是所有轮次的总数。",
-    "anchor_id": "fig-1-3-10"
+    "anchor_id": "fig-1-3-10",
+    "replaced_by": "topic-8-2-因果三角为什么让最后一个-rank-变慢"
   },
   {
     "section": "8.2",
@@ -1974,7 +1996,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "实际选组可分三步。第一步，用本模型的参数、激活和临时缓冲预算排除放不下的配置；本地 token 上限不是硬件的固定常数。下图展示固定模型改变 CP 后的显存预算，不能用来直接预测动态调度的加速比。",
-    "anchor_id": "fig-1-3-7"
+    "anchor_id": "fig-1-3-7",
+    "replaced_by": "topic-8-2-长短样本如何选择-cp-组"
   },
   {
     "section": "8.2",
@@ -1987,7 +2010,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "第三步，加入实际通信、重排和填充耗时，比较整步最慢路径，而非只比较每卡 token 数。长序列拆得更细，单卡计算和激活通常减少，但通信启动开销、同步以及小块内核效率可能抵消收益。",
-    "anchor_id": "fig-1-3-11"
+    "anchor_id": "fig-1-3-11",
+    "replaced_by": "topic-8-2-长短样本如何选择-cp-组"
   },
   {
     "section": "8.3",
@@ -2000,7 +2024,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "下图把同样的层间接力扩展到**四级**",
-    "anchor_id": "fig-1-4-1"
+    "anchor_id": "fig-1-4-1",
+    "replaced_by": "topic-8-3"
   },
   {
     "section": "8.3",
@@ -2013,7 +2038,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "例如四级、四微批的空槽率",
-    "anchor_id": "fig-1-4-2"
+    "anchor_id": "fig-1-4-2",
+    "replaced_by": "topic-8-3-从时间线读出气泡和激活峰值"
   },
   {
     "section": "8.3",
@@ -2026,7 +2052,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "排程还决定激活要保留多久。在上面两级例子的 Stage 0，fill/drain 做完 $F4$ 后留着",
-    "anchor_id": "fig-1-4-3"
+    "anchor_id": "fig-1-4-3",
+    "replaced_by": "topic-8-3-从时间线读出气泡和激活峰值"
   },
   {
     "section": "8.3",
@@ -2039,7 +2066,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "下面的原书图是**四张物理卡、每卡两个虚拟块**",
-    "anchor_id": "fig-1-4-4"
+    "anchor_id": "fig-1-4-4",
+    "replaced_by": "topic-8-3-把可执行的工作移进空档"
   },
   {
     "section": "8.3",
@@ -2052,7 +2080,8 @@
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
     "anchor_text": "PP 分走的是层",
-    "anchor_id": "fig-1-4-10"
+    "anchor_id": "fig-1-4-10",
+    "replaced_by": "topic-8-3-把可执行的工作移进空档"
   },
   {
     "section": "9.1",
@@ -2383,7 +2412,8 @@
     "license_url": "https://github.com/NVIDIA/Megatron-LM/blob/7a4abaf64b27f595611dbae190c8f8cdfee36b0d/LICENSE",
     "method": "source",
     "anchor_text": "现在可以区分同样“沿 token 行切分”的两个办法。**SP 借用已有 TP 组**：在残差、归一化等逐 token 操作期间分行，进入列投影前又在 TP 组内收齐本段输入。**CP 另有自己的组**：它让每个 rank 在整个层堆栈中持续负责不同位置，注意力需要跨段交换 K/V。TP、CP 结合时，SP 只在当前 CP 段内让 TP 伙伴分行，不会额外增加 rank。若 TP2×CP4 且无其他维度，共需 8 个 rank。",
-    "anchor_id": "fig-1-3-12"
+    "anchor_id": "fig-1-3-12",
+    "replaced_by": "topic-8-2-从位置-6-找到跨卡依赖"
   },
   {
     "section": "8.2",
@@ -2396,7 +2426,8 @@
     "license_url": "",
     "method": "svg",
     "anchor_text": "下图在八个位置上标出了每行允许读取的键，并把连续分段与首尾配对放在同一张表中。先数合法配对，再对照谁负责这些查询。",
-    "anchor_id": "fig-1-3-13"
+    "anchor_id": "fig-1-3-13",
+    "replaced_by": "topic-8-2-因果三角为什么让最后一个-rank-变慢"
   },
   {
     "section": "15.1",

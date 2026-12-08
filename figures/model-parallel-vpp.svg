@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 268" role="img" aria-labelledby="title desc">
+  <title id="title">同一个微批在普通和虚拟流水线中的路径</title>
+  <desc id="desc">模型分成四个八层的块，图上方的两卡各负责相邻两块，图下方交错分配四块，增加了可调度的任务，也增加了跨卡边界。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", sans-serif; fill: #233c34 }
+    .label { font-size: 18px; font-weight: 650 }
+    .body { font-size: 17px }
+    .note { font-size: 15px; fill: #496157 }
+    .num { font-size: 21px; font-weight: 680; font-variant-numeric: tabular-nums }
+    .lane0 { fill: #edf6f1; stroke: #a5c9b7 }
+    .lane1 { fill: #fcf2df; stroke: #d8bd88 }
+    .tag0 { fill: #d6ecdf }
+    .tag1 { fill: #f6e1b7 }
+    .neutral { fill: #f1f3ef; stroke: #c6cfc6 }
+    .merge { fill: #e2ede7; stroke: #7fa38f }
+    .wire { fill: none; stroke: #668174; stroke-width: 1.7; stroke-linejoin: round }
+  </style>
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#668174"/></marker></defs>
+  <text x="13" y="27" class="label" text-anchor="start">普通流水线　每卡负责一个连续层段</text>
+  <rect x="12" y="40" width="105" height="55" rx="7" class="lane0"/>
+  <text x="64.5" y="63" class="label" text-anchor="middle">卡 0</text>
+  <text x="64.5" y="85" class="note" text-anchor="middle">第 1–8 层</text>
+  <path d="M119 67h18" class="wire" marker-end="url(#arrow)"/>
+  <rect x="145" y="40" width="105" height="55" rx="7" class="lane0"/>
+  <text x="197.5" y="63" class="label" text-anchor="middle">卡 0</text>
+  <text x="197.5" y="85" class="note" text-anchor="middle">第 9–16 层</text>
+  <path d="M252 67h18" class="wire" marker-end="url(#arrow)"/>
+  <rect x="278" y="40" width="105" height="55" rx="7" class="lane1"/>
+  <text x="330.5" y="63" class="label" text-anchor="middle">卡 1</text>
+  <text x="330.5" y="85" class="note" text-anchor="middle">第 17–24 层</text>
+  <path d="M385 67h18" class="wire" marker-end="url(#arrow)"/>
+  <rect x="411" y="40" width="105" height="55" rx="7" class="lane1"/>
+  <text x="463.5" y="63" class="label" text-anchor="middle">卡 1</text>
+  <text x="463.5" y="85" class="note" text-anchor="middle">第 25–32 层</text>
+  <text x="264" y="119" class="body" text-anchor="middle">同一微批经过 4 个层段，前向跨卡 1 次。</text>
+  <text x="13" y="161" class="label" text-anchor="start">虚拟流水线　每卡负责两个不相邻的层段</text>
+  <rect x="12" y="174" width="105" height="55" rx="7" class="lane0"/>
+  <text x="64.5" y="197" class="label" text-anchor="middle">卡 0</text>
+  <text x="64.5" y="219" class="note" text-anchor="middle">第 1–8 层</text>
+  <path d="M119 201h18" class="wire" marker-end="url(#arrow)"/>
+  <rect x="145" y="174" width="105" height="55" rx="7" class="lane1"/>
+  <text x="197.5" y="197" class="label" text-anchor="middle">卡 1</text>
+  <text x="197.5" y="219" class="note" text-anchor="middle">第 9–16 层</text>
+  <path d="M252 201h18" class="wire" marker-end="url(#arrow)"/>
+  <rect x="278" y="174" width="105" height="55" rx="7" class="lane0"/>
+  <text x="330.5" y="197" class="label" text-anchor="middle">卡 0</text>
+  <text x="330.5" y="219" class="note" text-anchor="middle">第 17–24 层</text>
+  <path d="M385 201h18" class="wire" marker-end="url(#arrow)"/>
+  <rect x="411" y="174" width="105" height="55" rx="7" class="lane1"/>
+  <text x="463.5" y="197" class="label" text-anchor="middle">卡 1</text>
+  <text x="463.5" y="219" class="note" text-anchor="middle">第 25–32 层</text>
+  <text x="264" y="254" class="body" text-anchor="middle">层的先后顺序相同，前向跨卡 3 次。</text>
+</svg>

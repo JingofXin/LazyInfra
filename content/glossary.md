@@ -60,7 +60,7 @@ FLOPs 计浮点运算量，一次乘加计两次。MFU 计模型有效计算相�
 
 > 张量并行 | tensor parallel
 
-[阅读正文](../chapters/model-parallel.md#两张卡手算-columnrow)
+[阅读正文](../chapters/model-parallel.md#两张卡怎样合算一个前馈层)
 
 张量并行拆分层内矩阵：按输出特征分工后拼接，按输入特征分工后归约同一输出坐标的部分和。
 

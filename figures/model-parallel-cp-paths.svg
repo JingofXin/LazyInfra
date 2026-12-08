@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 468" role="img" aria-labelledby="title desc">
+  <title id="title">同一行注意力的三种数据交换方式</title>
+  <desc id="desc">前两种方法在查询原来的设备上读远端历史。按头交换时先改变布局，算完每个头后再逆交换输出。</desc>
+  <style>
+    text { font-family: system-ui, "PingFang SC", sans-serif; fill: #233c34 }
+    .label { font-size: 18px; font-weight: 650 }
+    .body { font-size: 17px }
+    .note { font-size: 15px; fill: #496157 }
+    .num { font-size: 21px; font-weight: 680; font-variant-numeric: tabular-nums }
+    .lane0 { fill: #edf6f1; stroke: #a5c9b7 }
+    .lane1 { fill: #fcf2df; stroke: #d8bd88 }
+    .tag0 { fill: #d6ecdf }
+    .tag1 { fill: #f6e1b7 }
+    .neutral { fill: #f1f3ef; stroke: #c6cfc6 }
+    .merge { fill: #e2ede7; stroke: #7fa38f }
+    .wire { fill: none; stroke: #668174; stroke-width: 1.7; stroke-linejoin: round }
+  </style>
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#668174"/></marker></defs>
+  <text x="14" y="27" class="label" text-anchor="start">初始布局　各卡持有自己位置的所有头</text>
+  <rect x="12" y="42" width="245" height="42" rx="7" class="lane0"/>
+  <rect x="271" y="42" width="245" height="42" rx="7" class="lane1"/>
+  <text x="134" y="69" class="label" text-anchor="middle">卡 0　位置 0–3</text>
+  <text x="393" y="69" class="label" text-anchor="middle">卡 1　位置 4–7</text>
+  <text x="14" y="110" class="label" text-anchor="start">收齐 K、V</text>
+  <rect x="13" y="121" width="196" height="32" rx="7" class="tag0"/>
+  <rect x="318" y="121" width="196" height="32" rx="7" class="tag1"/>
+  <text x="111" y="143" class="body" text-anchor="middle">卡 0 的键和值</text>
+  <text x="416" y="143" class="body" text-anchor="middle">卡 1 收齐位置 0–7</text>
+  <path d="M221 137h84" class="wire" marker-end="url(#arrow)"/>
+  <text x="14" y="177" class="note" text-anchor="start">卡 1 用查询 6 计算，掩去位置 7。</text>
+  <text x="14" y="213" class="label" text-anchor="start">沿环传 K、V</text>
+  <rect x="13" y="224" width="196" height="32" rx="7" class="tag0"/>
+  <rect x="318" y="224" width="196" height="32" rx="7" class="tag1"/>
+  <text x="111" y="246" class="body" text-anchor="middle">传出本地 K、V 块</text>
+  <text x="416" y="246" class="body" text-anchor="middle">计算已到达的块</text>
+  <path d="M221 240h84" class="wire" marker-end="url(#arrow)"/>
+  <path d="M305 248h-84" class="wire" marker-end="url(#arrow)"/>
+  <text x="14" y="280" class="note" text-anchor="start">查询留在原卡，所有可见块共用一个归一化分母。</text>
+  <text x="14" y="316" class="label">按头交换 Q、K、V</text>
+  <rect x="13" y="328" width="206" height="31" rx="5" class="tag0"/>
+  <rect x="309" y="328" width="206" height="31" rx="5" class="tag1"/>
+  <text x="116" y="349" class="body" text-anchor="middle">0–3　头 A、B</text>
+  <text x="412" y="349" class="body" text-anchor="middle">4–7　头 A、B</text>
+  <path d="M75 361v33" class="wire" marker-end="url(#arrow)"/>
+  <path d="M449 361v33" class="wire" marker-end="url(#arrow)"/>
+  <path d="M170 360l172 35" class="wire" marker-end="url(#arrow)"/>
+  <path d="M359 360l-177 35" class="wire" marker-end="url(#arrow)"/>
+  <rect x="13" y="400" width="206" height="31" rx="5" class="lane0"/>
+  <rect x="309" y="400" width="206" height="31" rx="5" class="lane1"/>
+  <text x="116" y="422" class="body" text-anchor="middle">0–7　头 A</text>
+  <text x="412" y="422" class="body" text-anchor="middle">0–7　头 B</text>
+  <text x="14" y="456" class="note">各卡计算完整历史，再按位置把各头输出送回。</text>
+</svg>

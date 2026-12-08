@@ -162,7 +162,8 @@
     "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
     "method": "source",
     "anchor_text": "目标落在第二张卡首行时，先判定本卡是否持有该类，再用全局 ID 减去本卡起始索引。若前向对齐但整行梯度和明显偏离零，检查是否有非目标卡也扣了一次一。把局部梯度沿词表轴拼回，逐类别对比，并覆盖跨分片目标、标签平滑和 ignore index。若参考语义排除词表补齐类，最大值、指数和与平滑类别计数都要采用同一词表范围。按有效监督 token 做全局平均时，分母按 DP 更新窗口统计。整个窗口无有效标签时，按训练契约处理。",
-    "anchor_id": "fig-2-1-15"
+    "anchor_id": "fig-2-1-15",
+    "replaced_by": "topic-8-1-分片词表交叉熵的归约"
   },
   {
     "section": "22.4",
@@ -363,7 +364,8 @@
     "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
     "method": "source",
     "anchor_text": "两表总长都是 10 格。每一级有四次前向、四次反向，忙 8 格、空 2 格；所以这个例子的空槽率是 $2",
-    "anchor_id": "fig-1-4-5"
+    "anchor_id": "fig-1-4-5",
+    "replaced_by": "topic-8-3-从时间线读出气泡和激活峰值"
   },
   {
     "section": "8.3",
@@ -376,6 +378,7 @@
     "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
     "method": "source",
     "anchor_text": "扫描微批大小时，同时记录空槽、单批计算耗时和消息启动。若图像路径的等待在纯文本对照中消失，先比较视觉级何",
-    "anchor_id": "fig-1-4-9"
+    "anchor_id": "fig-1-4-9",
+    "replaced_by": "topic-8-3-从时间线读出气泡和激活峰值"
   }
 ]

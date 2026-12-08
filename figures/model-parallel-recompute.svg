@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 204" role="img" aria-labelledby="title desc">
+  <title id="title">中间激活 H 的存活区间</title>
+  <desc id="desc">前向产生 H 并计算 Y 后，直接保存会让 H 一直留到反向。重计算只保留入口 X，在反向用 X 和 U 重建 H，随即求 V 的梯度。</desc>
+  <style>
+    text { font: 15px system-ui,sans-serif; fill: #253e35 }
+    .axis { text-anchor: middle } .label { font-weight: 650 }
+    .held { fill: #d7ece2; stroke: #689780 }
+    .redo { fill: #f7e2bf; stroke: #ab803d }
+    .guide { stroke: #c4cec8; stroke-dasharray: 3 4 }
+  </style>
+  <g class="axis">
+    <text x="113" y="22">前向算 H</text><text x="193" y="22">前向算 Y</text>
+    <text x="291" y="22">等待反向</text><text x="421" y="22">反向求梯度</text>
+  </g>
+  <path d="M112 31V163 M193 31V163 M292 31V163 M421 31V163" class="guide"/>
+  <text x="9" y="74" class="label">直接保存</text>
+  <rect x="111" y="52" width="333" height="32" rx="4" class="held"/>
+  <text x="278" y="73" class="axis">H = 6，一直保留</text>
+  <text x="9" y="135" class="label">重计算</text>
+  <rect x="111" y="113" width="87" height="32" rx="4" class="held"/>
+  <text x="155" y="135" class="axis">使用 H</text>
+  <path d="M200 129H342" stroke="#86978f" stroke-dasharray="4 4"/>
+  <rect x="226" y="117" width="95" height="24" fill="white"/>
+  <text x="273" y="135" class="axis">已释放 H</text>
+  <rect x="344" y="113" width="100" height="32" rx="4" class="redo"/>
+  <text x="394" y="135" class="axis">重建 H = 6</text>
+  <text x="9" y="187">两种方案都保留 X。色带标出 H 占用显存的时段。</text>
+</svg>

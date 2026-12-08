@@ -269,7 +269,7 @@ Send/Recv是两个进程配对的点对点通信，不要求整个组像collecti
 
 回到两段缓冲区的例子。两卡各取 `[4]`、`[6]` 时，按 rank 可直接拼回原序。若两块的坐标是 `[0,2]` 和 `[1,3]`，按 rank 拼出的坐标却是 `[0,2,1,3]`。NCCL 的 AllGather 要求各 rank 提供等量元素，ReduceScatter 按通信器编号分配连续等长块。因此交错分块要先按目标块顺序打包，恢复原序时还要计入重排搬运。不等长块在数学上同样成立，执行取决于接口和后端。浮点归约顺序可能不同，验收容限应匹配精度与数值量级。 [NCCL Collective Operations](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html)
 
-组内编号、全局编号与设备号也要分别核对。例如组内 0、1 对应全局 2、5，从第二个成员广播时，支持两种参数的 PyTorch 接口可用 `src=5` 或 `group_src=1`，一次选一种。若 R0 跳过第 8 次集体调用，即使下一次调用的张量形状相同也可能错配。按进程组和序号对齐操作、dtype、形状、根与切分，定位第一次偏离契约的位置。Dynamic CP 按当前微批记录实际上下文并行组和组大小，再按该层 Attention（注意力）配置核对通信。 [PyTorch 分布式通信 API](https://docs.pytorch.org/docs/2.15/distributed.html) · [CP 与变长调度](model-parallel.md#82-cp跨卡历史因果负载与变长调度) · [Megatron Bridge Dynamic CP](https://docs.nvidia.com/nemo/megatron-bridge/latest/training/dynamic-context-parallel.html)
+组内编号、全局编号与设备号也要分别核对。例如组内 0、1 对应全局 2、5，从第二个成员广播时，支持两种参数的 PyTorch 接口可用 `src=5` 或 `group_src=1`，一次选一种。若 R0 跳过第 8 次集体调用，即使下一次调用的张量形状相同也可能错配。按进程组和序号对齐操作、dtype、形状、根与切分，定位第一次偏离契约的位置。Dynamic CP 按当前微批记录实际上下文并行组和组大小，再按该层 Attention（注意力）配置核对通信。 [PyTorch 分布式通信 API](https://docs.pytorch.org/docs/2.15/distributed.html) · [CP 与变长调度](model-parallel.md#82-上下文并行与长序列注意力) · [Megatron Bridge Dynamic CP](https://docs.nvidia.com/nemo/megatron-bridge/latest/training/dynamic-context-parallel.html)
 
 :::flow 找到第一处集体调用错配
 标组与编号｜组内 1 对应全局 5 > 对齐调用｜两卡分别列出第 7、8、9 次操作 > 比对第 8 次｜R1 已提交，R0 被本地分支跳过 > 追分支条件｜确认该组为何走了不同的通信路径

@@ -199,7 +199,7 @@ V3 对部分矩阵乘输入采用 FP8。量化时先按局部尺度缩放，再�
 
 读[官方完整排程图](https://github.com/deepseek-ai/DualPipe/blob/main/images/dualpipe.png)时，从一个方向的首个前向块开始，跨 rank 追到最后阶段，再沿其反向块返回；其余微批从另一端同样进入。图中的黑框表示一对已经满足依赖的前向、反向块可重叠，不代表两块没有数据依赖。完整时长必须包括 warmup、稳态和 drain。官方另给的 [DualPipeV 图](https://github.com/deepseek-ai/DualPipe/blob/main/images/dualpipev.png)使用 V 形折叠：八个逻辑阶段可放在四卡上，单个微批前向依次走 R0→R1→R2→R3→R3→R2→R1→R0。这与原始 DualPipe 的两条反向放置链要分开。
 
-可以用官方的空泡模型核对收益量级。令阶段数为 P，单 chunk 前向、完整反向、仅权重反向时间为 F、B、W，一个前向块与一个反向块相互重叠后的联合执行时长为 C（官方记作 F&B）。普通 1F1B 的空泡为 (P−1)(F+B)，DualPipe 为 (P/2−1)(C+B−3W)。取 P=4、F=2、B=4、W=2、C=4 个时间单位，分别得到 18 与 2。这里只计算该模型下的空泡，不是完整步时或实测加速比；还需加上实际有效计算、通信和不能重叠的部分。官方对照中每卡参数为基线的两倍，峰值激活从 P 份变为 P+1 份，且要求微批数和实现排程匹配。[DualPipe 调度与成本定义](https://github.com/deepseek-ai/DualPipe) · [PP 与 VPP 的基础完整排程](model-parallel.md#83-ppvppmicrobatch1f1b交错流水与-zero-bubble)
+可以用官方的空泡模型核对收益量级。令阶段数为 P，单 chunk 前向、完整反向、仅权重反向时间为 F、B、W，一个前向块与一个反向块相互重叠后的联合执行时长为 C（官方记作 F&B）。普通 1F1B 的空泡为 (P−1)(F+B)，DualPipe 为 (P/2−1)(C+B−3W)。取 P=4、F=2、B=4、W=2、C=4 个时间单位，分别得到 18 与 2。这里只计算该模型下的空泡，不是完整步时或实测加速比；还需加上实际有效计算、通信和不能重叠的部分。官方对照中每卡参数为基线的两倍，峰值激活从 P 份变为 P+1 份，且要求微批数和实现排程匹配。[DualPipe 调度与成本定义](https://github.com/deepseek-ai/DualPipe) · [PP 与 VPP 的基础完整排程](model-parallel.md#83-流水线并行与微批调度)
 
 反向可分别调度输入梯度 $dX$ 与权重梯度 $dW$。上游反向要等 $dX$，$dW$ 在本次参数更新前完成，期间须保留所需输入和传入梯度。
 

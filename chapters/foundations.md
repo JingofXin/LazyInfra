@@ -216,7 +216,7 @@ print(f"更新后: w={weight:.4f}, P(很)={probability:.4f}, loss={loss:.4f}")
 
 world size 是参与运行的进程总数，rank 是其中一个进程的编号。以一进程一卡、两卡数据并行为例，world size=2：R0 读样本甲，R1 读样本乙。两卡各保存完整模型，前向与反向分别处理自己的样本，最后合并梯度，再各自执行相同更新。一次更新处理的是甲、乙两份数据。
 
-如果四张卡协作处理同一条样本，四份日志出现同一个样本编号也只算一份数据。判断副本数要看谁合作处理同一输入，不能直接数进程。[八进程 TP×CP×DP 实例与输入还原](parallel-layout.md#从进程号还原模型坐标)给出完整分组；[CP 的序列片段](model-parallel.md#82-cp跨卡历史因果负载与变长调度)说明一条序列如何分配。
+如果四张卡协作处理同一条样本，四份日志出现同一个样本编号也只算一份数据。判断副本数要看谁合作处理同一输入，不能直接数进程。[八进程 TP×CP×DP 实例与输入还原](parallel-layout.md#从进程号还原模型坐标)给出完整分组；[CP 的序列片段](model-parallel.md#82-上下文并行与长序列注意力)说明一条序列如何分配。
 
 ### 问：world size 就是卡数吗？各卡输入是先读出来再通信切吗？
 
@@ -268,7 +268,7 @@ $$
 
 ### 用批量单位核对一次更新
 
-前面 GBS 公式里的 $b$ 也叫 MBS，$m$ 对应这里的 $N_{\mathrm{mb}}$。MBS 是每个数据副本在一次 microbatch 里处理的序列槽数。number_mbs 是每个数据副本在一个迭代窗口内向流水线送入的 microbatch 数，公式中记作 $N_{\mathrm{mb}}$。每副本的槽数和 microbatch 数都固定，且 GBS 按相同的槽单位统计时，$\mathrm{GBS}=\mathrm{MBS}\times\mathrm{DP}\times N_{\mathrm{mb}}$。比如 GBS=32、DP=4 时，MBS=1 向每副本喂 8 个 microbatch，MBS=2 则是 4 个。增大 MBS 可能让单次矩阵乘（GEMM）更有效率，也能增加激活显存；在 GBS/DP 固定时，较少 microbatch 还可能增大流水线并行（PP）的气泡占比，也就是设备因等待上下游而空闲的时间占比。[流水线的气泡与 VPP](model-parallel.md#83-ppvppmicrobatch1f1b交错流水与-zero-bubble)可用时间线核对。交错流水线（VPP）把设备所负责的层分成多个虚拟阶段并交错执行，可能缩短空闲时间，也可能增加跨设备传输。
+前面 GBS 公式里的 $b$ 也叫 MBS，$m$ 对应这里的 $N_{\mathrm{mb}}$。MBS 是每个数据副本在一次 microbatch 里处理的序列槽数。number_mbs 是每个数据副本在一个迭代窗口内向流水线送入的 microbatch 数，公式中记作 $N_{\mathrm{mb}}$。每副本的槽数和 microbatch 数都固定，且 GBS 按相同的槽单位统计时，$\mathrm{GBS}=\mathrm{MBS}\times\mathrm{DP}\times N_{\mathrm{mb}}$。比如 GBS=32、DP=4 时，MBS=1 向每副本喂 8 个 microbatch，MBS=2 则是 4 个。增大 MBS 可能让单次矩阵乘（GEMM）更有效率，也能增加激活显存；在 GBS/DP 固定时，较少 microbatch 还可能增大流水线并行（PP）的气泡占比，也就是设备因等待上下游而空闲的时间占比。[流水线的气泡与 VPP](model-parallel.md#83-流水线并行与微批调度)可用时间线核对。交错流水线（VPP）把设备所负责的层分成多个虚拟阶段并交错执行，可能缩短空闲时间，也可能增加跨设备传输。
 
 :::flow 用八条样本核对一个更新步
 两个副本各取四条｜甲取甲一至甲四，乙取乙一至乙四 > 每个小批两条｜两个副本同时跑第一个小批，再跑第二个 > 更新边界｜八条样本贡献一次更新 > 重跑对照｜固定相同样本与顺序，把小批改成一条
