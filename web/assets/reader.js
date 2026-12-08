@@ -46,7 +46,6 @@ const searchAliases = new Map(aliasGroups.flatMap(group =>
 
 // Keep a full term attached to the numbered section where the mechanism is taught.
 const sectionTerms = {
-  "6-2": ["网线", "铜缆", "光纤", "网络线缆"],
   "7-1": ["dp", "ddp", "数据并行", "分布式数据并行", "data parallel", "data parallelism", "distributed data parallel"],
   "7-2": ["zero", "fsdp", "fully sharded data parallel"],
   "8-1": ["tp", "sp", "张量并行", "序列并行", "tensor parallel", "tensor parallelism", "sequence parallel", "sequence parallelism"],

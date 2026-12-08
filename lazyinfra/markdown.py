@@ -13,13 +13,17 @@ DIAGRAMS = re.compile(r"^:::(flow|bars|schedule|pipeline|ring|scale|curve) ([^\n
 INTERACTIVE_DIAGRAMS = {"pipeline", "ring", "scale", "curve"}
 
 INLINE_DIAGRAM = re.compile(
-    r'<p>(<a href="([\w-]+)\.svg"><img src="\2\.svg" alt="([^"]*)"\s*/?></a>)</p>'
+    r'<p><a href="([\w-]+)\.svg">(<img src="\1\.svg" alt="([^"]*)"\s*/?>)( 查看大图)?</a></p>'
 )
 
 
 def inline_diagram(match):
-    image, name, caption = match.groups()
-    return (f'<figure class="inline-diagram" id="diagram-{name}">{image}'
+    name, image, caption, zoom = match.groups()
+    link = f'href="{name}.svg"'
+    if zoom:
+        link += ' target="_blank" rel="noopener"'
+        caption += f' · <a class="plate-zoom" {link} aria-label="查看大图，在新标签页打开">查看大图</a>'
+    return (f'<figure class="inline-diagram" id="diagram-{name}"><a {link}>{image}</a>'
             f'<figcaption>{caption}</figcaption></figure>')
 
 
