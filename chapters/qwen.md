@@ -322,7 +322,7 @@ $16\times16$ 和 $4\times64$ 都有 256 个元素。沿短轴构造 Gram 矩阵�
 
 下面的固定版本实现用于核对这些约束怎样落到代码。掌握模型机制后，可按正在适配的层型查对应路径。
 
-上下文并行（CP）让多个进程共同处理长序列。取贯穿例的前八个 token，rank 0 持位置 0 至 3，rank 1 持位置 4 至 7。先在[两卡因果矩阵的连续布局](model-parallel.md#因果三角为什么让最后一个-rank-变慢)圈出两张卡各自负责的查询行及其可见列，再用同图的镜像布局核对同一行及其可见列的物理所有权。随后看各层选择哪些列、传递哪些状态。取四个本地头、头宽 8 作示意，实际 Q/K/V 头数各按配置读取。连续分段是逻辑例子，Transformer Engine（TE）的运行位置应从实际分片打印，尤其要核对平衡切分。
+上下文并行（CP）让多个进程共同处理长序列。取贯穿例的前八个 token，rank 0 持位置 0 至 3，rank 1 持位置 4 至 7。先在[两卡因果矩阵的连续布局](model-parallel.md#连续分配查询时为什么末段的有效配对更多)圈出两张卡各自负责的查询行及其可见列，再用同图的镜像布局核对同一行及其可见列的物理所有权。随后看各层选择哪些列、传递哪些状态。取四个本地头、头宽 8 作示意，实际 Q/K/V 头数各按配置读取。连续分段是逻辑例子，Transformer Engine（TE）的运行位置应从实际分片打印，尤其要核对平衡切分。
 
 下面三个路径分别来自固定检查点与实现。Flash-Next 的 Bridge 快照为 `64814a361`，27B 的启动脚本来自 Swift `fd008278e`。从 Bridge 仓库根查起，层入口为 `src/mcore_bridge/model/gpts/qwen4_exp.py`，通信包装和索引器分别为 `src/mcore_bridge/model/modules/qwen38_context.py`、`src/mcore_bridge/model/modules/qsa_indexer.py`。所读兼容入口在 CP 大于 1 时要求显式 CP group 与配置大小一致，且要求 TP=1。27B 的 Megatron 示例脚本为 `examples/megatron/moe/qwen3.8_27B_256k_full.sh`。[8.2 Qwen Flash-Next 的并行约束](training-onboarding.md#qwen-flash-next-的并行约束)
 
