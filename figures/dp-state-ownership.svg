@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="510" height="182" viewBox="0 0 510 182" role="img" aria-labelledby="title desc">
   <title id="title">DDP 与 ZeRO 的每卡显存及通信量</title>
-  <desc id="desc">按 70 亿参数、八卡均分计，四行显存依次是 112、38.5、26.25、14 GB。每步每卡发送 24.5、24.5 或 36.75、24.5、36.75 GB。</desc>
+  <desc id="desc">在梯度缓冲和优化器状态均已按相应布局分配齐全的条件下，按 70 亿参数、八卡均分计，四行显存依次是 112、38.5、26.25、14 GB。每步每卡发送 24.5、24.5 或 36.75、24.5、36.75 GB。</desc>
   <style>
     text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
     .label { font-size: 14px; fill: #506c65; }
