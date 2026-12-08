@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="510" height="196" viewBox="0 0 510 196" role="img" aria-labelledby="title desc">
   <title id="title">桶就绪、归约与更新等待</title>
-  <desc id="desc">坐标 3、2 的本地梯度在 1、3 ms 写完，组成桶 1。坐标 1、0 的本地梯度在 5、6 ms 写完，组成桶 2。反向在 6 ms 结束。一个大桶从 6 ms 传到 10 ms。分为两个小桶时，桶 1 从 3 ms 传到 5 ms，桶 2 从 6 ms 传到 8 ms。</desc>
+  <desc id="desc">四个独立参数张量大小相同。W₃ 和 W₂ 的完整梯度分别在 1、3 ms 就绪，组成桶 1。W₁ 和 W₀ 的完整梯度分别在 5、6 ms 就绪，组成桶 2。反向在 6 ms 结束。一个大桶从 6 ms 传到 10 ms。分为两个小桶时，桶 1 从 3 ms 传到 5 ms，桶 2 从 6 ms 传到 8 ms。</desc>
   <style>
     text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
     .label { font-size: 14px; fill: #506c65; }
@@ -22,15 +22,15 @@
   <path d="M412 28 L412 152" stroke="#dce5df" fill="none" stroke-dasharray="2 4"/>
   <text x="490" y="20" text-anchor="middle" class="label">10</text>
   <path d="M490 28 L490 152" stroke="#dce5df" fill="none" stroke-dasharray="2 4"/>
-  <text x="10" y="55" text-anchor="start" class="">梯度坐标</text>
+  <text x="10" y="55" text-anchor="start" class="">张量梯度</text>
   <rect x="101" y="36" width="37" height="26" rx="3" fill="#deede4"/>
-  <text x="119.5" y="54" text-anchor="middle">3</text>
+  <text x="119.5" y="54" text-anchor="middle">dW₃</text>
   <rect x="140" y="36" width="76" height="26" rx="3" fill="#deede4"/>
-  <text x="178.0" y="54" text-anchor="middle">2</text>
+  <text x="178.0" y="54" text-anchor="middle">dW₂</text>
   <rect x="218" y="36" width="76" height="26" rx="3" fill="#deede4"/>
-  <text x="256.0" y="54" text-anchor="middle">1</text>
+  <text x="256.0" y="54" text-anchor="middle">dW₁</text>
   <rect x="296" y="36" width="37" height="26" rx="3" fill="#deede4"/>
-  <text x="314.5" y="54" text-anchor="middle">0</text>
+  <text x="314.5" y="54" text-anchor="middle">dW₀</text>
   <path d="M101 63v4h115v-4 M218 63v4h115v-4" fill="none" stroke="#91ab9c"/>
   <text x="158" y="83" text-anchor="middle" class="label">桶 1 就绪</text>
   <text x="275" y="83" text-anchor="middle" class="label">桶 2 就绪</text>

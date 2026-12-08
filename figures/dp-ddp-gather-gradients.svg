@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="506" height="185" viewBox="0 0 506 185" role="img" aria-labelledby="title desc">
   <title id="title">DDP：先收齐梯度，再更新全部坐标</title>
-  <desc id="desc">从归约后的平均梯度片开始，rank 0 将 A 梯度 [3,4] 发给 rank 1，rank 1 将 B 梯度 [5,6] 发给 rank 0。两卡均拿到完整梯度 [3,4,5,6]。各自以学习率 0.1 更新同一组旧权重 [1,2,3,4]，得到 [0.7,1.6,2.5,3.4]。</desc>
+  <desc id="desc">从归约后的平均梯度片开始，rank 0 将 A 梯度 [3,4] 发给 rank 1，rank 1 将 B 梯度 [5,6] 发给 rank 0。两卡均拿到完整梯度 [3,4,5,6]。各自以学习率 0.1 更新同一组旧权重 [1,2,3,4]，得到 [0.7,1.6,2.5,3.4]。 图中 SGD 数值忽略写回 BF16 时的舍入。</desc>
   <style>
     text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
     .head { font-weight: 600; text-anchor: middle; }
@@ -41,7 +41,7 @@
   <text x="358" y="136" class="cell">A [1, 2]</text>
   <rect x="408" y="119" width="88" height="24" rx="4" fill="#e0ede5"/>
   <text x="452" y="136" class="cell">B [3, 4]</text>
-  <text x="10" y="168" class="label">SGD 新权重</text>
+  <text x="10" y="168" class="label">SGD 手算值</text>
   <rect x="98" y="151" width="88" height="24" rx="4" fill="#e4edf3"/>
   <text x="142" y="168" class="cell">A [0.7, 1.6]</text>
   <rect x="192" y="151" width="88" height="24" rx="4" fill="#e0ede5"/>

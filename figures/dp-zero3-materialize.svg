@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="510" height="224" viewBox="0 0 510 224" role="img" aria-labelledby="title desc">
   <title id="title">一个全分片单元的权重与梯度</title>
-  <desc id="desc">前向和反向的每次 AG 都有两笔传输。蓝色实线向右传 A，绿色虚线向左传 B。前向后释放完整缓冲，反向后梯度按坐标归位。沿用图 7-7d 的 SGD 更新后，下一轮开始前两卡只保留各自的新版权重片。</desc>
+  <desc id="desc">前向和反向的每次 AG 都有两笔传输。蓝色实线向右传 A，绿色虚线向左传 B。前向后释放完整缓冲，反向后梯度按坐标归位。沿用图 7-7d 的 SGD 更新后，下一轮开始前两卡只保留各自的新版权重片。 图中 SGD 数值忽略写回 BF16 时的舍入。</desc>
   <style>
     text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
     .label { font-size: 14px; fill: #506c65; }
@@ -15,7 +15,7 @@
     </marker>
   </defs>
   <rect width="510" height="224" fill="#fcfdfb"/>
-  <text x="12" y="20" text-anchor="start" class="bold">当前层</text>
+  <text x="12" y="20" text-anchor="start" class="bold">本层 · 手算</text>
   <text x="206" y="20" text-anchor="middle" class="bold">rank 0</text>
   <text x="407" y="20" text-anchor="middle" class="bold">rank 1</text>
   <path d="M8 28 L503 28" stroke="#c4d4ca" fill="none"/>

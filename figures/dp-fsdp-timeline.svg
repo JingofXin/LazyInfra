@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="530" height="194" viewBox="0 0 530 194" role="img" aria-labelledby="title desc">
   <title id="title">分片计算顺序与权重驻留</title>
-  <desc id="desc">计算轨先 F0、F1，再 B1、B0，最后更新。F0 与 AG1，B1 与 AG0，B0 与 RS1 分别并行。算上常驻的 1 GiB 分片和正在接收或使用的完整缓冲，八个时段的权重占用依次为 2、3、2、2、3、2、1、1 GiB。</desc>
+  <desc id="desc">计算轨先 F0、F1，再 B1、B0，最后更新。F0 与 AG1，B1 与 AG0，B0 与 RS1 分别并行。两个虚线框标出前向 F0 与 AG1、反向 B1 与 AG0 的两次权重峰值。算上常驻的 1 GiB 分片和正在接收或使用的完整缓冲，八个时段的权重占用依次为 2、3、2、2、3、2、1、1 GiB。</desc>
   <style>
     text { font: 16px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
     .label { font-size: 14px; fill: #526e69; }
@@ -30,6 +30,9 @@
     <rect x="249" y="108" width="104" height="23" rx="4" fill="#dfede5"/><text x="301" y="125" class="mid">单元 1</text>
     <rect x="87" y="136" width="428" height="23" rx="4" fill="#edf0eb"/><text x="301" y="153" class="mid">两单元各 0.5 GiB</text>
   </g>
-  <rect x="140" y="6" width="52" height="157" fill="none" stroke="#4d8374" stroke-dasharray="3 4" rx="4"/>
+  <g fill="none" stroke="#4d8374" stroke-dasharray="3 4">
+    <rect x="140" y="6" width="52" height="185" rx="4"/>
+    <rect x="302" y="6" width="52" height="185" rx="4"/>
+  </g>
   <g class="mid strong"><text x="112" y="184">2</text><text x="166" y="184">3</text><text x="220" y="184">2</text><text x="274" y="184">2</text><text x="328" y="184">3</text><text x="382" y="184">2</text><text x="436" y="184">1</text><text x="490" y="184">1</text></g>
 </svg>
