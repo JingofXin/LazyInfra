@@ -53,7 +53,7 @@
     "alt": "R0 提供上两行权重给 R2 的图像乘法，随后接回这些行的梯度。R2 自己更新下两行。",
     "method": "svg",
     "reference": "https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html",
-    "anchor_text": "它仍须发送权重",
+    "anchor_text": "仍须发送权重、接回梯度",
     "anchor_id": "fig-10-2-2",
     "caption_only": true
   },
@@ -203,7 +203,7 @@
     "alt": "每行由四 MiB 小格组成，常驻一格。三个八卡配置分别用一格、四格、八格完成本地矩阵乘，对应远端补入 0、12 和 28 MiB。",
     "method": "svg",
     "reference": "https://research.nvidia.com/labs/nemotron/gtp/",
-    "anchor_text": "图中每卡常驻都是",
+    "anchor_text": "图中三种安排每卡都常驻",
     "anchor_id": "fig-10-1-7",
     "caption_only": true
   },
@@ -283,7 +283,7 @@
     "section": "10.2",
     "heading": "加数据副本，还是分担同一条长序列",
     "file": "ch10-growing-mesh.svg",
-    "caption": "沿列往下读，每行保留上一行已有的并行轴。只有增加数据副本的那一步，让另一批样本同时进入训练。",
+    "caption": "每行保留已有的分工。PP 让不同微批共用一条流水线；增加 DP 副本，才多出一条独立处理数据的流水线。",
     "alt": "依次用 2、4、8、16 张卡。TP 分一层的特征，PP 分前后层，DP 开辟另一份数据，CP 在同一份输入内分序列位置。",
     "method": "svg",
     "reference": "https://arxiv.org/html/2407.21783v3",
