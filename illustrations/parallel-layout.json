@@ -50,7 +50,7 @@
     "alt": "R0 提供上两行权重给 R2 的图像乘法，随后接回这些行的梯度。R2 自己更新下两行。",
     "method": "svg",
     "reference": "https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html",
-    "anchor_text": "仍要履行这两次通信",
+    "anchor_text": "参加前向的权重拼回和反向的梯度归约",
     "anchor_id": "fig-10-2-2"
   },
   {
@@ -130,11 +130,11 @@
     "section": "10.5",
     "heading": "同布局恢复与重新分片",
     "file": "ch10-reshard-resume.svg",
-    "caption": "权重和两个矩按全局坐标重建。旧布局并行处理两批，新布局顺序处理两批；两条路径都在四条样本处理完后更新一次。",
+    "caption": "样本 13、14 有 1 个监督位置，15、16 有 3 个。并行算和分两次算都要收齐这 4 个位置的贡献，再更新一次。",
     "alt": "原四个物理参数片在两张新卡上重组成两个完整 TP 块。下一次更新的样本仍为 13 到 16，从两副本并行变成一副本分两次计算。",
     "method": "svg",
     "reference": "https://docs.pytorch.org/docs/stable/distributed.checkpoint.html",
-    "anchor_text": "两个微批，按同一全局分母积累后只更新一次",
+    "anchor_text": "跨两批统一除以 4",
     "anchor_id": "fig-10-5-2"
   }
 ]
