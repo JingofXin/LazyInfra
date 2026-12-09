@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="235" viewBox="0 0 640 235" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="268" viewBox="0 0 640 268" role="img" aria-labelledby="title desc">
 <title id="title">四张卡上的 TP 计算组与 FSDP 分片组</title>
-<desc id="desc">矩阵的四个色块各由一张卡常驻。同行的 R0、R1 合算样本甲，R2、R3 合算样本乙。按列看，R0 与 R2 拼左块，R1 与 R3 拼右块。甲的输入为 [1,0,0,1]，乙的输入为 [1,1,0,0]。</desc>
-<rect width="640" height="235" fill="#fcfcf9"/>
+<desc id="desc">矩阵的四个色块各由一张卡常驻。同行的 R0、R1 合算样本甲，R2、R3 合算样本乙。按列看，R0 与 R2 拼左块，R1 与 R3 拼右块。甲的输入为 [1,0,0,1]，乙的输入为 [1,1,0,0]。三类状态按相同坐标分存。</desc>
+<rect width="640" height="268" fill="#fcfcf9"/>
 <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <text x="110" y="29" fill="#243746" font-size="19" font-weight="650" text-anchor="middle">全局权重 4 × 4</text>
 <rect x="24" y="47" width="41" height="35" rx="2" fill="#dcefe8" stroke="none"/>
@@ -57,5 +57,7 @@
 </g>
 <path d="M387 118v27 M546 118v27" stroke="#71828a" stroke-width="2" stroke-dasharray="4 3"/>
 <text x="440" y="217" font-size="17" font-weight="650">同列 FSDP · 拼回同一块权重（4 × 2）</text>
+<path d="M22 233H618" stroke="#a5b4bc"/>
+<text x="320" y="255" font-size="15">同色坐标一起分存：权重、梯度和优化器状态</text>
 </g></g>
 </svg>
