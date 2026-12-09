@@ -14,13 +14,14 @@ INTERACTIVE_DIAGRAMS = {"pipeline", "ring", "scale", "curve"}
 
 INLINE_DIAGRAM = re.compile(
     r'<p>(<a href="([\w-]+)\.svg"><img src="\2\.svg" alt="([^"]*)"\s*/?></a>)</p>'
+    r'(?:\s*<p><em>(图 \d+-\d+[a-z]?　[^<\n]+)</em></p>)?'
 )
 
 
 def inline_diagram(match):
-    image, name, caption = match.groups()
+    image, name, alt, caption = match.groups()
     return (f'<figure class="inline-diagram" id="diagram-{name}">{image}'
-            f'<figcaption>{caption}</figcaption></figure>')
+            f'<figcaption>{caption or alt}</figcaption></figure>')
 
 
 class PlainText(HTMLParser):

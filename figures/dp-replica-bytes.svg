@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="495" height="129" viewBox="0 0 495 129" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="159" viewBox="0 0 495 159" role="img" aria-labelledby="title desc">
   <title id="title">DDP 在两张卡上重复保存同一套模型状态</title>
-  <desc id="desc">每个 rank 都保存 BF16 计算权重 2 字节、BF16 梯度 2 字节、FP32 主权重、梯度均值矩阵和梯度平方均值矩阵各 4 字节，每参数共 16 字节。两行的条宽采用同一比例。</desc>
+  <desc id="desc">每个 rank 都保存 BF16 计算权重 2 字节、BF16 梯度 2 字节、FP32 主权重、梯度均值矩阵和梯度平方均值矩阵各 4 字节，每参数共 16 字节。按 70 亿参数换算，每卡 BF16 权重 14 GB、梯度 14 GB、FP32 主权重 28 GB、Adam 的两个统计矩阵各 28 GB，合计 112 GB。</desc>
   <style>
     text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
     .label { font-size: 14px; fill: #506c65; }
     .bold { font-weight: 600; }
   </style>
-  <rect width="495" height="129" fill="#fcfdfb"/>
+  <rect width="495" height="159" fill="#fcfdfb"/>
   <text x="11" y="21" text-anchor="start" class="bold">每个参数的存储 · 字节</text>
   <text x="118.0" y="45" text-anchor="middle" class="label">W</text>
   <rect x="97" y="55" width="40" height="27" rx="3" fill="#dfeaf2" stroke="none"/>
@@ -37,4 +37,12 @@
   <text x="441" y="74" text-anchor="start" class="bold">16 B</text>
   <text x="12" y="109" text-anchor="start" class="">rank 1</text>
   <text x="441" y="109" text-anchor="start" class="bold">16 B</text>
+  <path d="M10 125h475" stroke="#c8d7d2"/>
+  <text x="12" y="146" class="label">7B 每卡 / GB</text>
+  <text x="117" y="146" text-anchor="middle">14</text>
+  <text x="159" y="146" text-anchor="middle">14</text>
+  <text x="222" y="146" text-anchor="middle">28</text>
+  <text x="306" y="146" text-anchor="middle">28</text>
+  <text x="390" y="146" text-anchor="middle">28</text>
+  <text x="441" y="146" class="bold">112 GB</text>
 </svg>
