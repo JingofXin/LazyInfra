@@ -13,10 +13,11 @@
 这个“减半”够用吗？Llama 3 70B 的 80 层合计约 700 亿个参数。按 BF16 权重和梯度各 2 字节、主权重和 Adam 的两个矩各 4 字节估算，每个参数需常驻 16 字节。每 GiB 有 $2^{30}$ 字节。把全模型的常驻量换成 GiB，再由两张卡均分：
 
 $$
-\begin{array}{lcccrl}
-\text{全模型} & \approx & \dfrac{70\times10^9\times16}{2^{30}} & \approx & 1{,}043 & \text{GiB}\\
-\text{每卡} & \approx & \dfrac{1{,}043}{2} & \approx & 522 & \text{GiB}
-\end{array}
+\text{全模型}\approx\dfrac{70\times10^9\times16}{2^{30}}\approx1{,}043\,\text{GiB}
+$$
+
+$$
+\text{每卡}\approx\dfrac{1{,}043}{2}\approx522\,\text{GiB}
 $$
 
 仅常驻状态就超过每卡 192 GiB 的教学预算。A 仍负责全部 80 层；新增的两张卡在 B，能否让它们接走一些层，同时把每层的乘法留在机内？[Llama 3 的模型结构，表 3](https://arxiv.org/html/2407.21783v3)
@@ -90,10 +91,11 @@ R0 先找 R2 拼权重（AllGather），拿到完整左块后算出甲的 $[14,1
 流水边界按位置分行。每条样本有 4,096 个位置，先除以 CP 度，再除以 TP 度，两种配置每路发送的行数相同：
 
 $$
-\begin{array}{lccrl}
-\text{CP2、TP2} & \dfrac{4{,}096}{2\times2} & = & 1{,}024 & \text{行}\\
-\text{CP1、TP4} & \dfrac{4{,}096}{1\times4} & = & 1{,}024 & \text{行}
-\end{array}
+\text{CP2、TP2}\quad\dfrac{4{,}096}{2\times2}=1{,}024\,\text{行}
+$$
+
+$$
+\text{CP1、TP4}\quad\dfrac{4{,}096}{1\times4}=1{,}024\,\text{行}
 $$
 
 图中两笔流量都只计**一次更新、前向、A 到 B**。甲按阶段放置，每路仍发 32 MiB 激活，一步共 1 GiB。乙按副本放置，若每层每微批都重新拼权重，仅上投影就要发 70 GiB。实际拖慢了多少，还要看下游等了多久。[Megatron 的放置对照](https://developer.nvidia.com/blog/scaling-language-model-training-to-a-trillion-parameters-using-megatron/)
