@@ -1,6 +1,6 @@
 [
   {
-    "section": "10.1",
+    "section": "10.2",
     "heading": "权重的三层视图",
     "file": "ch10-weight-views.svg",
     "caption": "沿第一行找甲的计算伙伴，沿左列找 R0 拼权重的伙伴。",
@@ -12,10 +12,11 @@
     "anchor_aliases": [
       "fig-1-6-1",
       "fig-1-6-2"
-    ]
+    ],
+    "caption_only": true
   },
   {
-    "section": "10.1",
+    "section": "10.3",
     "heading": "从通信提交到缓冲复用",
     "file": "ch10-buffer-time.svg",
     "caption": "蓝条结束时左块可读，橙条结束时这块存储可复用。",
@@ -29,7 +30,8 @@
       "fig-1-6-4",
       "fig-1-6-6",
       "fig-1-6-7"
-    ]
+    ],
+    "caption_only": true
   },
   {
     "section": "10.2",
@@ -40,10 +42,11 @@
     "method": "svg",
     "reference": "https://arxiv.org/html/2411.04996v1#S2.SS2",
     "anchor_text": "再把结果放回原来的四个位置",
-    "anchor_id": "fig-10-2-1"
+    "anchor_id": "fig-10-2-1",
+    "caption_only": true
   },
   {
-    "section": "10.2",
+    "section": "10.5",
     "heading": "局部空分支与全组空分支",
     "file": "ch10-empty-owner.svg",
     "caption": "只画左块的恢复伙伴。右块由 R1 和 R3 走同样的路径。",
@@ -51,7 +54,8 @@
     "method": "svg",
     "reference": "https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html",
     "anchor_text": "它仍须发送权重",
-    "anchor_id": "fig-10-2-2"
+    "anchor_id": "fig-10-2-2",
+    "caption_only": true
   },
   {
     "section": "10.3",
@@ -68,7 +72,8 @@
       "fig-1-7-2",
       "fig-1-7-3",
       "fig-1-7-4"
-    ]
+    ],
+    "caption_only": true
   },
   {
     "section": "10.3",
@@ -82,7 +87,8 @@
     "anchor_id": "fig-10-3-2",
     "anchor_aliases": [
       "fig-1-7-1"
-    ]
+    ],
+    "caption_only": true
   },
   {
     "section": "10.3",
@@ -99,7 +105,8 @@
       "fig-5-3-2",
       "fig-5-3-3",
       "fig-5-3-4"
-    ]
+    ],
+    "caption_only": true
   },
   {
     "section": "10.4",
@@ -113,7 +120,8 @@
     "anchor_id": "fig-10-4-1",
     "anchor_aliases": [
       "fig-1-7-5"
-    ]
+    ],
+    "caption_only": true
   },
   {
     "section": "10.5",
@@ -124,7 +132,8 @@
     "method": "svg",
     "reference": "https://docs.pytorch.org/tutorials/recipes/distributed_async_checkpoint_recipe.html",
     "anchor_text": "全部分片和元数据提交",
-    "anchor_id": "fig-10-5-1"
+    "anchor_id": "fig-10-5-1",
+    "caption_only": true
   },
   {
     "section": "10.5",
@@ -135,10 +144,11 @@
     "method": "svg",
     "reference": "https://docs.pytorch.org/docs/stable/distributed.checkpoint.html",
     "anchor_text": "跨两批统一除以 4",
-    "anchor_id": "fig-10-5-2"
+    "anchor_id": "fig-10-5-2",
+    "caption_only": true
   },
   {
-    "section": "10.1",
+    "section": "10.2",
     "heading": "权重的三层视图",
     "file": "ch10-inputs-to-columns.svg",
     "caption": "同一输入送到两卡，因为一个输出列也要读四个输入特征。",
@@ -146,21 +156,23 @@
     "method": "svg",
     "reference": "https://jax-ml.github.io/scaling-book/training/#combining-fsdp-and-tensor-parallelism",
     "anchor_text": "拼起来就是甲的一行输出",
-    "anchor_id": "fig-10-1-3"
+    "anchor_id": "fig-10-1-3",
+    "caption_only": true
   },
   {
     "section": "10.1",
-    "heading": "权重的三层视图",
+    "heading": "两张卡合算一层",
     "file": "ch10-input-feature-partials.svg",
     "caption": "同一输出位置的上下两份贡献相加，首项便是 1＋13。",
     "alt": "甲分为 [1,0] 和 [0,1]，分别乘权重的上两行和下两行，对四个位置的部分和做加法，得到 14、16、18、20。",
     "method": "svg",
     "reference": "https://jax-ml.github.io/scaling-book/training/#combining-fsdp-and-tensor-parallelism",
     "anchor_text": "各只算了半份乘积",
-    "anchor_id": "fig-10-1-4"
+    "anchor_id": "fig-10-1-4",
+    "caption_only": true
   },
   {
-    "section": "10.1",
+    "section": "10.3",
     "heading": "XLM 的广义张量并行",
     "file": "ch10-gtp-materialize.svg",
     "caption": "恢复组拼好两列后，组内两卡各自代入自己的样本。",
@@ -168,10 +180,11 @@
     "method": "svg",
     "reference": "https://docs.nvidia.com/megatron/parallelism-guide/generalized-tensor-parallel",
     "anchor_text": "这就是 **TP2／恢复2**",
-    "anchor_id": "fig-10-1-5"
+    "anchor_id": "fig-10-1-5",
+    "caption_only": true
   },
   {
-    "section": "10.1",
+    "section": "10.3",
     "heading": "XLM 的广义张量并行",
     "file": "ch10-gtp-grad-owner.svg",
     "caption": "第 0 列由 R0 更新。R2 下次读到新列的前两项 0.2、4.4。",
@@ -179,10 +192,11 @@
     "method": "svg",
     "reference": "https://docs.nvidia.com/megatron/parallelism-guide/generalized-tensor-parallel",
     "anchor_text": "若它还算出 6",
-    "anchor_id": "fig-10-1-6"
+    "anchor_id": "fig-10-1-6",
+    "caption_only": true
   },
   {
-    "section": "10.1",
+    "section": "10.3",
     "heading": "XLM 的广义张量并行",
     "file": "ch10-gtp-eight-ranks.svg",
     "caption": "一格为 4 MiB。从上到下，每卡每次拼回要补入 0、12、28 MiB。",
@@ -190,7 +204,8 @@
     "method": "svg",
     "reference": "https://research.nvidia.com/labs/nemotron/gtp/",
     "anchor_text": "图中每卡常驻都是",
-    "anchor_id": "fig-10-1-7"
+    "anchor_id": "fig-10-1-7",
+    "caption_only": true
   },
   {
     "section": "10.2",
@@ -201,18 +216,20 @@
     "method": "svg",
     "reference": "",
     "anchor_text": "第一批唯一的位置",
-    "anchor_id": "fig-10-2-3"
+    "anchor_id": "fig-10-2-3",
+    "caption_only": true
   },
   {
-    "section": "10.3",
-    "heading": "从进程号还原模型坐标",
+    "section": "10.2",
+    "heading": "按模态投影，按原位置做注意力",
     "file": "ch10-cp-visible-kv.svg",
     "caption": "R4 从远端得到 0.5＋5 的贡献，本段再贡献 1.5。",
     "alt": "R0 的文₀、图₁提供键和值，R4 的文₂查询得到 0.5、5、1.5 三项贡献，总和为 7。",
     "method": "svg",
     "reference": "https://arxiv.org/html/2407.21783v3",
     "anchor_text": "文₂ 只剩自己的值 6",
-    "anchor_id": "fig-10-3-4"
+    "anchor_id": "fig-10-3-4",
+    "caption_only": true
   },
   {
     "section": "10.3",
@@ -223,7 +240,8 @@
     "method": "svg",
     "reference": "https://docs.pytorch.org/tutorials/intermediate/TP_tutorial.html",
     "anchor_text": "沿 R0 的四条边各走一次",
-    "anchor_id": "fig-10-3-5"
+    "anchor_id": "fig-10-3-5",
+    "caption_only": true
   },
   {
     "section": "10.4",
@@ -234,7 +252,8 @@
     "method": "svg",
     "reference": "https://arxiv.org/html/2407.21783v3",
     "anchor_text": "全局只剩 128 条序列",
-    "anchor_id": "fig-10-4-2"
+    "anchor_id": "fig-10-4-2",
+    "caption_only": true
   },
   {
     "section": "10.5",
@@ -245,6 +264,31 @@
     "method": "svg",
     "reference": "https://pytorch.org/blog/flight-recorder-a-new-lens-for-understanding-nccl-watchdog-timeouts/",
     "anchor_text": "第 42 次，R0 在等图像权重",
-    "anchor_id": "fig-10-5-3"
+    "anchor_id": "fig-10-5-3",
+    "caption_only": true
+  },
+  {
+    "section": "10.1",
+    "heading": "再加两张卡接后半个模型",
+    "file": "ch10-tp-to-pipeline.svg",
+    "caption": "上图沿样本读，下图沿时间读。传给 B 的仍是同一个微批；图中只画前向的先后关系，格宽不代表实测耗时。",
+    "alt": "R0、R1 处理前 40 层，R8、R9 处理后 40 层。前向跨阶段发送激活，反向送回输入梯度。第二个微批让两个阶段能够重叠执行。",
+    "method": "svg",
+    "reference": "https://developer.nvidia.com/blog/scaling-language-model-training-to-a-trillion-parameters-using-megatron/",
+    "anchor_text": "独立的数据副本仍只有一份",
+    "anchor_id": "fig-10-1-8",
+    "caption_only": true
+  },
+  {
+    "section": "10.2",
+    "heading": "加数据副本，还是分担同一条长序列",
+    "file": "ch10-growing-mesh.svg",
+    "caption": "沿列往下读，每行保留上一行已有的并行轴。只有增加数据副本的那一步，让另一批样本同时进入训练。",
+    "alt": "依次用 2、4、8、16 张卡。TP 分一层的特征，PP 分前后层，DP 开辟另一份数据，CP 在同一份输入内分序列位置。",
+    "method": "svg",
+    "reference": "https://arxiv.org/html/2407.21783v3",
+    "anchor_text": "从八卡扩到",
+    "anchor_id": "fig-10-2-4",
+    "caption_only": true
   }
 ]

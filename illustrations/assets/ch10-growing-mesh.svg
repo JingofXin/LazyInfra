@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="247" viewBox="0 0 640 247" role="img" aria-labelledby="title desc">
+<title id="title">TP、PP、DP、CP 的逐步叠加</title><desc id="desc">依次用 2、4、8、16 张卡。TP 分一层的特征，PP 分前后层，DP 开辟另一份数据，CP 在同一份输入内分序列位置。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#455c69"/></marker></defs>
+<rect width="640" height="247" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="27" font-size="19" font-weight="650" fill="#243746" text-anchor="start">同一项训练逐次加卡</text>
+<text x="141" y="59" font-size="15" font-weight="650" fill="#455c69" text-anchor="middle">在上一步叠加的分工</text>
+<text x="443" y="59" font-size="15" font-weight="650" fill="#455c69" text-anchor="middle">新增伙伴分担什么</text>
+<rect x="15" y="71" width="83" height="31" rx="5" fill="#edf1f2"/>
+<text x="56.5" y="92.0" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">2 卡</text>
+<rect x="112" y="71" width="116" height="31" rx="5" fill="#dcefe8"/>
+<text x="170.0" y="92.0" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">TP2</text>
+<path d="M237 87H265" stroke="#455c69" stroke-width="1.7" fill="none" marker-end="url(#tip)"/>
+<text x="282" y="93" font-size="16" font-weight="450" fill="#243746" text-anchor="start">同一样本，同一层的不同特征</text>
+<rect x="15" y="113" width="83" height="31" rx="5" fill="#edf1f2"/>
+<text x="56.5" y="134.0" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">4 卡</text>
+<rect x="112" y="113" width="116" height="31" rx="5" fill="#e2edf9"/>
+<text x="170.0" y="134.0" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">× PP2</text>
+<path d="M237 129H265" stroke="#455c69" stroke-width="1.7" fill="none" marker-end="url(#tip)"/>
+<text x="282" y="135" font-size="16" font-weight="450" fill="#243746" text-anchor="start">同一样本，前后两段模型</text>
+<rect x="15" y="155" width="83" height="31" rx="5" fill="#edf1f2"/>
+<text x="56.5" y="176.0" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">8 卡</text>
+<rect x="112" y="155" width="116" height="31" rx="5" fill="#f9eacb"/>
+<text x="170.0" y="176.0" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">× DP2</text>
+<path d="M237 171H265" stroke="#455c69" stroke-width="1.7" fill="none" marker-end="url(#tip)"/>
+<text x="282" y="177" font-size="16" font-weight="450" fill="#243746" text-anchor="start">另一批样本；可按副本分存权重</text>
+<rect x="15" y="197" width="83" height="31" rx="5" fill="#edf1f2"/>
+<text x="56.5" y="218.0" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">16 卡</text>
+<rect x="112" y="197" width="116" height="31" rx="5" fill="#f0e8f2"/>
+<text x="170.0" y="218.0" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">× CP2</text>
+<path d="M237 213H265" stroke="#455c69" stroke-width="1.7" fill="none" marker-end="url(#tip)"/>
+<text x="282" y="219" font-size="16" font-weight="450" fill="#243746" text-anchor="start">同一样本，序列的另一段位置</text>
+</g></svg>

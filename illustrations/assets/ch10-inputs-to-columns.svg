@@ -25,10 +25,10 @@
 <text x="74" y="212" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">[1, 1, 0, 0]</text>
 <path d="M136 194 H154 V170 H177" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
 <path d="M154 194 V219 H177" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
-<rect x="181" y="154" width="257" height="33" rx="5" fill="#dcefe8" stroke="none"/>
-<text x="309.5" y="175.94" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">R2　乙 × 左块　→　[6, 8]</text>
-<rect x="181" y="202" width="257" height="33" rx="5" fill="#e2edf9" stroke="none"/>
-<text x="309.5" y="223.94" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">R3　乙 × 右块　→　[10, 12]</text>
+<rect x="181" y="154" width="257" height="33" rx="5" fill="#f9eacb" stroke="none"/>
+<text x="309.5" y="175.94" fill="#81520d" font-size="16" font-weight="650" text-anchor="middle">R2　乙 × 左块　→　[6, 8]</text>
+<rect x="181" y="202" width="257" height="33" rx="5" fill="#f0e8f2" stroke="none"/>
+<text x="309.5" y="223.94" fill="#6e5078" font-size="16" font-weight="650" text-anchor="middle">R3　乙 × 右块　→　[10, 12]</text>
 <path d="M439 170 H454 V194 H475" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
 <path d="M439 219 H454 V194" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="480" y="173" width="151" height="43" rx="5" fill="#edf1f2" stroke="none"/>
