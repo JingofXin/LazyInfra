@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="247" viewBox="0 0 640 247" role="img" aria-labelledby="title desc">
+<title id="title">同一个超时的两种上游分歧</title>
+<desc id="desc">第 41 次双方均完成；下一次 R0 提交权重拼回，R2 或先退出、或提交梯度归约。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#455c69"/></marker></defs>
+<rect width="640" height="247" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="320" y="27" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">同一进程组：从最后共同完成的第 41 次向后查</text>
+<text x="18" y="80" fill="#455c69" font-size="15" font-weight="650" text-anchor="start">第 41 次</text>
+<rect x="89" y="57" width="96" height="32" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="137" y="78.1" fill="#15695e" font-size="15" font-weight="650" text-anchor="middle">双方完成</text>
+<path d="M188 73 H202 V62 H218" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M202 73 V100 H218" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="222" y="47" width="192" height="30" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="318" y="67.1" fill="#285888" font-size="15" font-weight="650" text-anchor="middle">R0　提交权重拼回</text>
+<rect x="222" y="86" width="192" height="30" rx="5" fill="#f9eacb" stroke="none"/>
+<text x="318" y="106.1" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">R2　显存不足退出</text>
+<text x="18" y="171" fill="#455c69" font-size="15" font-weight="650" text-anchor="start">第 41 次</text>
+<rect x="89" y="148" width="96" height="32" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="137" y="169.1" fill="#15695e" font-size="15" font-weight="650" text-anchor="middle">双方完成</text>
+<path d="M188 164 H202 V153 H218" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M202 164 V191 H218" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="222" y="138" width="192" height="30" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="318" y="158.1" fill="#285888" font-size="15" font-weight="650" text-anchor="middle">R0　提交权重拼回</text>
+<rect x="222" y="177" width="192" height="30" rx="5" fill="#f9eacb" stroke="none"/>
+<text x="318" y="197.1" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">R2　提交梯度归约</text>
+<text x="430" y="66" fill="#243746" font-size="16" font-weight="650" text-anchor="start">先查 R2 退出前</text>
+<text x="430" y="90" fill="#455c69" font-size="15" font-weight="450" text-anchor="start">哪次分配耗尽显存</text>
+<text x="430" y="157" fill="#243746" font-size="16" font-weight="650" text-anchor="start">先查第 42 次</text>
+<text x="430" y="181" fill="#455c69" font-size="15" font-weight="450" text-anchor="start">为何进入不同分支</text>
+<path d="M17 129 H622" stroke="#a5b4bc" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="320" y="230" fill="#243746" font-size="16" font-weight="650" text-anchor="middle">两种情况下，R0 都可能最后报告超时。</text>
+</g>
+</svg>

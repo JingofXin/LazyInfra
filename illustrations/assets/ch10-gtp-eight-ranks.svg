@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="247" viewBox="0 0 640 247" role="img" aria-labelledby="title desc">
+<title id="title">八卡常驻大小相同，计算块随 TP 度改变</title>
+<desc id="desc">每行由四 MiB 小格组成，常驻一格。三个八卡配置分别用一格、四格、八格完成本地矩阵乘，对应远端补入 0、12 和 28 MiB。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#455c69"/></marker></defs>
+<rect width="640" height="247" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="320" y="26" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">同一张 32 MiB 权重 · 同样八张卡</text>
+<rect x="124" y="41" width="17" height="13" rx="2" fill="#dcefe8" stroke="#15695e"/>
+<text x="147" y="53" fill="#455c69" font-size="14" font-weight="450" text-anchor="start">常驻在本卡</text>
+<rect x="284" y="41" width="17" height="13" rx="2" fill="#f9eacb" stroke="#81520d"/>
+<text x="307" y="53" fill="#455c69" font-size="14" font-weight="450" text-anchor="start">本次拼回时从其他卡取得</text>
+<text x="9" y="92" fill="#243746" font-size="16" font-weight="650" text-anchor="start">TP8／恢复1</text>
+<rect x="145" y="70" width="44" height="29" rx="3" fill="#dcefe8" stroke="none"/>
+<text x="167" y="90" fill="#15695e" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<text x="199" y="91" fill="#243746" font-size="16" font-weight="650" text-anchor="start">4 MiB</text>
+<text x="9" y="141" fill="#243746" font-size="16" font-weight="650" text-anchor="start">TP2／恢复4</text>
+<rect x="145" y="119" width="44" height="29" rx="3" fill="#dcefe8" stroke="none"/>
+<text x="167" y="139" fill="#15695e" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<rect x="192" y="119" width="44" height="29" rx="3" fill="#f9eacb" stroke="none"/>
+<text x="214" y="139" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<rect x="239" y="119" width="44" height="29" rx="3" fill="#f9eacb" stroke="none"/>
+<text x="261" y="139" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<rect x="286" y="119" width="44" height="29" rx="3" fill="#f9eacb" stroke="none"/>
+<text x="308" y="139" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<text x="340" y="140" fill="#243746" font-size="16" font-weight="650" text-anchor="start">16 MiB</text>
+<text x="9" y="190" fill="#243746" font-size="16" font-weight="650" text-anchor="start">TP1／恢复8</text>
+<rect x="145" y="168" width="44" height="29" rx="3" fill="#dcefe8" stroke="none"/>
+<text x="167" y="188" fill="#15695e" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<rect x="192" y="168" width="44" height="29" rx="3" fill="#f9eacb" stroke="none"/>
+<text x="214" y="188" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<rect x="239" y="168" width="44" height="29" rx="3" fill="#f9eacb" stroke="none"/>
+<text x="261" y="188" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<rect x="286" y="168" width="44" height="29" rx="3" fill="#f9eacb" stroke="none"/>
+<text x="308" y="188" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<rect x="333" y="168" width="44" height="29" rx="3" fill="#f9eacb" stroke="none"/>
+<text x="355" y="188" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<rect x="380" y="168" width="44" height="29" rx="3" fill="#f9eacb" stroke="none"/>
+<text x="402" y="188" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<rect x="427" y="168" width="44" height="29" rx="3" fill="#f9eacb" stroke="none"/>
+<text x="449" y="188" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<rect x="474" y="168" width="44" height="29" rx="3" fill="#f9eacb" stroke="none"/>
+<text x="496" y="188" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">4</text>
+<text x="528" y="189" fill="#243746" font-size="16" font-weight="650" text-anchor="start">32 MiB</text>
+<text x="320" y="229" fill="#455c69" font-size="16" font-weight="450" text-anchor="middle">每一小格是 4 MiB。横条总长表示乘法开始时需要的权重。</text>
+</g>
+</svg>

@@ -100,7 +100,7 @@ EP 将不同专家放到不同设备；ETP 再切分单个专家的矩阵。派�
 
 > XLM GTP | 分片权重聚合 | mixture of transformers
 
-[阅读正文](../chapters/parallel-layout.md#权重的三层视图)
+[阅读正文](../chapters/parallel-layout.md#xlm-的广义张量并行)
 
 XLM GTP 持有权重分片，执行时按需聚合，梯度再归约回分片。MoT 的理解与生成分支须核对空输入、多步更新和缓冲寿命。
 

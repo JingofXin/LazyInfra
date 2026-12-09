@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="281" viewBox="0 0 640 281" role="img" aria-labelledby="title desc">
+<title id="title">八个输入位置中哪些计入分母</title>
+<desc id="desc">样本 13、14、15、16 各有 2、1、3、2 个位置。计分格的梯度依次是 2、0、0、0，合起来除以 4。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#455c69"/></marker></defs>
+<rect width="640" height="281" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="154" y="27" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">微批一 · 样本 13、14</text>
+<text x="481" y="27" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">微批二 · 样本 15、16</text>
+<text x="40" y="87" fill="#455c69" font-size="17" font-weight="650" text-anchor="start">13</text>
+<rect x="83" y="64" width="41" height="34" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="103.5" y="86.78" fill="#15695e" font-size="17" font-weight="650" text-anchor="middle">2</text>
+<rect x="132" y="64" width="41" height="34" rx="5" fill="#edf1f2" stroke="none"/>
+<text x="152.5" y="86.78" fill="#455c69" font-size="17" font-weight="650" text-anchor="middle">—</text>
+<text x="40" y="133" fill="#455c69" font-size="17" font-weight="650" text-anchor="start">14</text>
+<rect x="83" y="110" width="41" height="34" rx="5" fill="#edf1f2" stroke="none"/>
+<text x="103.5" y="132.78" fill="#455c69" font-size="17" font-weight="650" text-anchor="middle">—</text>
+<text x="359" y="87" fill="#455c69" font-size="17" font-weight="650" text-anchor="start">15</text>
+<rect x="402" y="64" width="41" height="34" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="422.5" y="86.78" fill="#15695e" font-size="17" font-weight="650" text-anchor="middle">0</text>
+<rect x="451" y="64" width="41" height="34" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="471.5" y="86.78" fill="#15695e" font-size="17" font-weight="650" text-anchor="middle">0</text>
+<rect x="500" y="64" width="41" height="34" rx="5" fill="#edf1f2" stroke="none"/>
+<text x="520.5" y="86.78" fill="#455c69" font-size="17" font-weight="650" text-anchor="middle">—</text>
+<text x="359" y="133" fill="#455c69" font-size="17" font-weight="650" text-anchor="start">16</text>
+<rect x="402" y="110" width="41" height="34" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="422.5" y="132.78" fill="#15695e" font-size="17" font-weight="650" text-anchor="middle">0</text>
+<rect x="451" y="110" width="41" height="34" rx="5" fill="#edf1f2" stroke="none"/>
+<text x="471.5" y="132.78" fill="#455c69" font-size="17" font-weight="650" text-anchor="middle">—</text>
+<text x="155" y="174" fill="#243746" font-size="16" font-weight="650" text-anchor="middle">1 个计分位置 · 贡献和 2</text>
+<text x="482" y="174" fill="#243746" font-size="16" font-weight="650" text-anchor="middle">3 个计分位置 · 贡献和 0</text>
+<path d="M155 181 V189 H482 V181" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320 189L320 204" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="71" y="209" width="498" height="33" rx="5" fill="#f9eacb" stroke="none"/>
+<text x="320" y="231.28" fill="#81520d" font-size="17" font-weight="650" text-anchor="middle">一步的平均梯度　(2 + 0) ÷ (1 + 3) = 0.5</text>
+<text x="320" y="265" fill="#455c69" font-size="15" font-weight="450" text-anchor="middle">有数字的格都计分，0 也算一个位置；横线是没有下一词目标的末位。</text>
+</g>
+</svg>

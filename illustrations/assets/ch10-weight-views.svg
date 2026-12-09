@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="235" viewBox="0 0 640 235" role="img" aria-labelledby="title desc">
 <title id="title">四张卡上的 TP 计算组与 FSDP 分片组</title>
-<desc id="desc">矩阵的四个色块各由一张卡常驻。同行的 R0、R1 合算样本甲，R2、R3 合算样本乙。按列看，R0 与 R2 拼左块，R1 与 R3 拼右块。</desc>
+<desc id="desc">矩阵的四个色块各由一张卡常驻。同行的 R0、R1 合算样本甲，R2、R3 合算样本乙。按列看，R0 与 R2 拼左块，R1 与 R3 拼右块。甲的输入为 [1,0,0,1]，乙的输入为 [1,1,0,0]。</desc>
 <rect width="640" height="235" fill="#fcfcf9"/>
 <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <text x="110" y="29" fill="#243746" font-size="19" font-weight="650" text-anchor="middle">全局权重 4 × 4</text>
@@ -41,8 +41,10 @@
 <text x="440" y="29" font-size="19" font-weight="650">同行 TP · 合算同一个样本</text>
 <text x="387" y="63" font-size="16">左块 · 前两列</text>
 <text x="546" y="63" font-size="16">右块 · 后两列</text>
-<text x="260" y="103" font-size="17" font-weight="650">样本甲</text>
-<text x="260" y="173" font-size="17" font-weight="650">样本乙</text>
+<text x="260" y="94" font-size="16" font-weight="650">样本甲</text>
+<text x="260" y="113" font-size="15">[1, 0, 0, 1]</text>
+<text x="260" y="164" font-size="16" font-weight="650">样本乙</text>
+<text x="260" y="183" font-size="15">[1, 1, 0, 0]</text>
 <rect x="316" y="77" width="142" height="39" rx="5" fill="#dcefe8"/>
 <rect x="475" y="77" width="142" height="39" rx="5" fill="#e2edf9"/>
 <rect x="316" y="147" width="142" height="39" rx="5" fill="#f9eacb"/>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="230" viewBox="0 0 640 230" role="img" aria-labelledby="title desc">
+<title id="title">沿输入维切分时如何归并输出</title>
+<desc id="desc">甲分为 [1,0] 和 [0,1]，分别乘权重的上两行和下两行，对四个位置的部分和做加法，得到 14、16、18、20。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#455c69"/></marker></defs>
+<rect width="640" height="230" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="320" y="28" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">改切输入特征：同一条样本的四个特征分给两卡</text>
+<text x="90" y="65" fill="#455c69" font-size="15" font-weight="650" text-anchor="middle">输入甲的两段</text>
+<text x="282" y="65" fill="#455c69" font-size="15" font-weight="650" text-anchor="middle">乘对应权重行</text>
+<text x="507" y="65" fill="#455c69" font-size="15" font-weight="650" text-anchor="middle">四个输出位置的部分和</text>
+<rect x="20" y="80" width="138" height="34" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="89" y="103.12" fill="#15695e" font-size="18" font-weight="650" text-anchor="middle">[1, 0]</text>
+<text x="183" y="103" fill="#243746" font-size="20" font-weight="450" text-anchor="middle">×</text>
+<rect x="204" y="80" width="150" height="34" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="279" y="102.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">W 的上两行</text>
+<path d="M361 97L397 97" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="404" y="80" width="210" height="34" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="509" y="103.12" fill="#15695e" font-size="18" font-weight="650" text-anchor="middle">[1, 2, 3, 4]</text>
+<rect x="20" y="133" width="138" height="34" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="89" y="156.12" fill="#285888" font-size="18" font-weight="650" text-anchor="middle">[0, 1]</text>
+<text x="183" y="156" fill="#243746" font-size="20" font-weight="450" text-anchor="middle">×</text>
+<rect x="204" y="133" width="150" height="34" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="279" y="155.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">W 的下两行</text>
+<path d="M361 150L397 150" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="404" y="133" width="210" height="34" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="509" y="156.12" fill="#285888" font-size="18" font-weight="650" text-anchor="middle">[13, 14, 15, 16]</text>
+<path d="M615 97 H625 V195 H617" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M615 150 H625" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="311" y="202" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">逐项相加</text>
+<path d="M371 196L399 196" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="404" y="179" width="210" height="34" rx="5" fill="#f9eacb" stroke="none"/>
+<text x="509" y="202.12" fill="#81520d" font-size="18" font-weight="650" text-anchor="middle">[14, 16, 18, 20]</text>
+</g>
+</svg>

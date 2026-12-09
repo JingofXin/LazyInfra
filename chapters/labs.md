@@ -155,7 +155,7 @@ C 在与 A 相同的探针条件下跑完十步。对每组分别在八个 rank�
 
 | 案例 | 能复用的证据 | 页面 |
 |---|---|---|
-| MoT/GTP phase-plan | 区分 ticket 与 layer storage。该快照有 119 项主机侧测试，GPU 多步运行和稳态表现尚无结论 | [GTP](parallel-layout.md#权重的三层视图) |
+| MoT/GTP phase-plan | 区分 ticket 与 layer storage。该快照有 119 项主机侧测试，GPU 多步运行和稳态表现尚无结论 | [GTP](parallel-layout.md#xlm-的广义张量并行) |
 | MoT 生命周期 A/B | 分别核对原始前向峰值、整步峰值和分配器统计 | [少重算](optimization.md#222-激活保存重算与-cpu-offload) |
 | LazyAttention | GEN/UND 分段、range/index 寻址、真实输入与整网接入审计 | [算子](attention.md#131-从单行到分块在线-softmax-与反向复算) |
 | Qwen 混合层技术讨论 | QSA、GDN、full attention 的 CP 路径是不同实现 | [Qwen](qwen.md#522-从-qwen-到-qwen38) |

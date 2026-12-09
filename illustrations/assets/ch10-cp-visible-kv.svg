@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="235" viewBox="0 0 640 235" role="img" aria-labelledby="title desc">
+<title id="title">同一因果注意力跨两卡读取</title>
+<desc id="desc">R0 的文₀、图₁提供键和值，R4 的文₂查询得到 0.5、5、1.5 三项贡献，总和为 7。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#455c69"/></marker></defs>
+<rect width="640" height="235" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="142" y="27" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">R0 · 序列前半</text>
+<text x="483" y="27" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">R4 · 序列后半</text>
+<rect x="18" y="45" width="121" height="34" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="78.5" y="67.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">文₀　值 2</text>
+<rect x="146" y="45" width="121" height="34" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="206.5" y="67.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">图₁　值 10</text>
+<rect x="359" y="45" width="121" height="34" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="419.5" y="67.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">文₂　值 6</text>
+<rect x="487" y="45" width="134" height="34" rx="5" fill="#edf1f2" stroke="none"/>
+<text x="554" y="67.44" fill="#455c69" font-size="16" font-weight="650" text-anchor="middle">图₃　未来</text>
+<path d="M142 82 V104 H359" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="230" y="99" fill="#455c69" font-size="14" font-weight="650" text-anchor="middle">传前段的键和值</text>
+<text x="488" y="108" fill="#243746" font-size="15" font-weight="650" text-anchor="middle">文₂ 的查询在此计算</text>
+<path d="M421 116 V127 H320 V140" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="32" y="148" width="175" height="36" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="119.5" y="171.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">文₀：¼ × 2</text>
+<rect x="220" y="148" width="175" height="36" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="307.5" y="171.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">图₁：½ × 10</text>
+<rect x="408" y="148" width="175" height="36" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="495.5" y="171.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">文₂：¼ × 6</text>
+<text x="320" y="214" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">来自前半段 0.5 + 5　　来自本段 1.5　　合计 7</text>
+</g>
+</svg>

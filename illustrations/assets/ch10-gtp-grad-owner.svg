@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="263" viewBox="0 0 640 263" role="img" aria-labelledby="title desc">
+<title id="title">GTP 梯度归位与下一次读取</title>
+<desc id="desc">R0 贡献 2、0、0、2，R2 贡献 6、6、0、0。归约到 R0 并更新后，第 0 列从 1、5、9、13 变为 0.2、4.4、9、12.8。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#455c69"/></marker></defs>
+<rect width="640" height="263" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="320" y="27" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">第 0 列 · 两份样本的梯度回到 R0</text>
+<rect x="16" y="47" width="284" height="38" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="158" y="71.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">R0 · 甲　2 × [1, 0, 0, 1]</text>
+<rect x="340" y="47" width="284" height="38" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="482" y="71.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">R2 · 乙　6 × [1, 1, 0, 0]</text>
+<path d="M158 88 V102 H482 V88" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320 102L320 119" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="132" y="123" width="376" height="33" rx="5" fill="#f9eacb" stroke="none"/>
+<text x="320" y="145.28" fill="#81520d" font-size="17" font-weight="650" text-anchor="middle">求和后取第 0 列　[8, 6, 0, 2]</text>
+<path d="M320 159L320 178" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="320" y="201" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">R0 更新　[1, 5, 9, 13] − 0.1 × [8, 6, 0, 2]</text>
+<rect x="94" y="214" width="452" height="34" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="320" y="236.78" fill="#15695e" font-size="17" font-weight="650" text-anchor="middle">新列 [0.2, 4.4, 9, 12.8]　→　下次 R2 读到</text>
+</g>
+</svg>
