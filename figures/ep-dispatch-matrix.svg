@@ -1,9 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 301" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 367" role="img" aria-labelledby="title desc">
   <title id="title">按来源和目的地数八条专家任务</title>
-  <desc id="desc">四格分别为 1、3、2、2 个槽，非对角的蓝底格跨卡。每个芯片写出原 token 和目标专家，b 在卡一执行两次。</desc>
+  <desc id="desc">a、b、c、d 是四个 token 位置，各对应一行输入。E0–E3 是四位专家；b·E2 表示 b 的输入行交给 E2 计算。右上格的三个槽是 a·E2、b·E2、b·E3。四格分别有 1、3、2、2 个槽，非对角的两个格子跨卡。</desc>
   <defs><marker id="a4b605b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4b605b"/></marker><marker id="a224f85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224f85"/></marker><marker id="a17685c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#17685c"/></marker><marker id="a92512d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92512d"/></marker><marker id="a20332f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20332f"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#dfefe9"/><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#97bbaf" stroke-width="1"/></pattern></defs>
   <style>text {font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
-  <rect width="520" height="301" fill="#fcfbf7"/>
+  <rect width="520" height="367" fill="#fcfbf7"/>
+  <g font-size="17" fill="#20332f">
+    <text x="14" y="24"><tspan font-weight="680" fill="#224f85">a、b、c、d</tspan> 是四个 token 位置，各对应一行输入。</text>
+    <text x="14" y="49"><tspan font-weight="680" fill="#17685c">E0–E3</tspan> 是四位专家。b·E2 表示把 b 的输入行交给 E2 计算。</text>
+  </g>
+  <path d="M14 61H498" stroke="#c7d1cb"/>
+  <g transform="translate(0 66)">
   <text x="201" y="27" text-anchor="middle" font-size="20" font-weight="700" fill="#20332f">到卡 0</text>
   <text x="407" y="27" text-anchor="middle" font-size="20" font-weight="700" fill="#20332f">到卡 1</text>
   <text x="201" y="51" text-anchor="middle" font-size="16" font-weight="650" fill="#17685c">E0 · E1</text>
@@ -42,4 +48,5 @@
   <text x="395.5" y="225" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">d·E3</text>
   <text x="191" y="285" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 0 执行 3 行</text>
   <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 1 执行 5 行</text>
+  </g>
 </svg>
