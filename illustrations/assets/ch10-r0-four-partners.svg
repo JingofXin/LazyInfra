@@ -25,6 +25,6 @@
 <path d="M202 183 H231 L263 150" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
 <path d="M263 136 L226 169 H202" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
 <path d="M377 146 L408 180 H438" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
-<text x="320" y="236" fill="#455c69" font-size="15" font-weight="450" text-anchor="middle">流水边界每条样本：4,096 ÷ CP2 ÷ TP2 → 1,024 行</text>
+<text x="320" y="236" fill="#455c69" font-size="15" font-weight="450" text-anchor="middle">CP2、TP2 分行后，每条样本每路发送 1,024 行</text>
 </g>
 </svg>
