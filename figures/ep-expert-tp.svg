@@ -1,9 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 412" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 506" role="img" aria-labelledby="title desc">
   <title id="title">同一专家的权重怎样分列与分行</title>
-  <desc id="desc">甲和乙各取上投影、门控投影对应的四列。以通道零为例，输入与上投影的第零列做乘加得四，乘以通道门值零点二五得一。下投影沿行切。八个通道值都为一时，甲、乙对同一坐标贡献十和二十六，求和后两卡各得三十六。</desc>
+  <desc id="desc">甲和乙各取上投影、门控投影对应的四列。以通道零为例，输入与上投影的第零列做乘加得四，乘以通道门值零点二五得一。下投影沿行切。八个通道值都为一时，甲、乙对同一坐标贡献十和二十六，求和后两卡各得三十六。源卡的一次 E3 调用由甲接收，甲广播输入给乙；组内求和后仅甲向源卡回传一份完整输出。</desc>
   <defs><marker id="a4b605b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4b605b"/></marker><marker id="a224f85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224f85"/></marker><marker id="a17685c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#17685c"/></marker><marker id="a92512d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92512d"/></marker><marker id="a20332f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20332f"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#dfefe9"/><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#97bbaf" stroke-width="1"/></pattern></defs>
   <style>text {font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
-  <rect width="520" height="412" fill="#fcfbf7"/>
+  <rect width="520" height="506" fill="#fcfbf7"/>
+  <g font-size="18" font-weight="650" text-anchor="middle">
+    <text x="61" y="29" fill="#20332f">源卡</text>
+    <text x="260" y="29" fill="#20332f">甲</text>
+    <text x="455" y="29" fill="#20332f">乙</text>
+  </g>
+  <g fill="none" stroke="#224f85" stroke-width="2" marker-end="url(#a224f85)">
+    <path d="M92 23H235"/><path d="M280 23H429"/>
+  </g>
+  <g font-size="16" text-anchor="middle" fill="#224f85">
+    <text x="163" y="46">派发完整输入行</text><text x="354" y="46">组内广播同一行</text>
+  </g>
+  <path d="M12 55H508" stroke="#c7d1cb"/>
+  <g transform="translate(0 59)">
   <text x="140" y="26" text-anchor="middle" font-size="19" font-weight="680" fill="#20332f">上投影、门控投影</text>
   <text x="377" y="26" text-anchor="middle" font-size="19" font-weight="680" fill="#20332f">下投影</text>
   <text x="140" y="50" text-anchor="middle" font-size="16" font-weight="540" fill="#4b605b">权重按中间通道分列</text>
@@ -100,4 +113,7 @@
   <text x="118" y="329" text-anchor="middle" font-size="17" font-weight="650" fill="#20332f">甲得到 yⱼ = 36</text>
   <text x="401" y="329" text-anchor="middle" font-size="17" font-weight="650" fill="#20332f">乙得到 yⱼ = 36</text>
   </g>
+  </g>
+  <path d="M118 463v20h29" fill="none" stroke="#224f85" stroke-width="2" marker-end="url(#a224f85)"/>
+  <text x="157" y="490" font-size="17" font-weight="650" fill="#224f85">甲向源卡回传 1 份完整 E3 输出</text>
 </svg>

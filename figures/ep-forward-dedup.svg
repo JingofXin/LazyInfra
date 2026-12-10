@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 345" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 678" role="img" aria-labelledby="title desc">
   <title id="title">E3 的跨卡槽从一个变成两个，去重后的整层输入仍是四行</title>
-  <desc id="desc">上半部只数 E3 任务。下半部两种布局共用一张输入流量图：卡零发 a、b，卡一发 c、d，每个方向十六 KiB，整层前向输入三十二 KiB。</desc>
+  <desc id="desc">E3 移动前只有 b 跨卡找它，移动后有 c、d。两幅布局均逐行画出前向传输。卡零发送 a、b，卡一发送 c、d，每方向十六 KiB。移动后，卡零已收到的 c 同时交给 E1 和 E3，d 同时交给 E0 和 E3，两条新增路径都在卡零内部。</desc>
   <defs><marker id="a4b605b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4b605b"/></marker><marker id="a224f85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224f85"/></marker><marker id="a17685c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#17685c"/></marker><marker id="a92512d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92512d"/></marker><marker id="a20332f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20332f"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#dfefe9"/><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#97bbaf" stroke-width="1"/></pattern></defs>
   <style>text {font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
-  <rect width="520" height="345" fill="#fcfbf7"/>
+  <rect width="520" height="678" fill="#fcfbf7"/>
   <text x="15" y="28" text-anchor="start" font-size="17" font-weight="710" fill="#20332f">只数 E3 的跨卡任务</text>
   <rect x="14" y="41" width="228" height="74" rx="6" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
   <text x="26" y="66" text-anchor="start" font-size="17" font-weight="640" fill="#17685c">E3 在卡 1</text>
@@ -19,23 +19,92 @@
   <text x="486" y="98" text-anchor="end" font-size="19" font-weight="680" fill="#20332f">2 条</text>
   <path d="M246 78h25" fill="none" stroke="#4b605b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4b605b)"/>
   <path d="M12 133H508" fill="none" stroke="#c7d1cb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="15" y="158" text-anchor="start" font-size="17" font-weight="710" fill="#20332f">按目的卡去重 · 两种布局发送相同的输入</text>
-  <text x="62" y="191" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 0</text>
-  <text x="457" y="191" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 1</text>
-  <path d="M62 219H457" fill="none" stroke="#224f85" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a224f85)"/>
-  <circle cx="155" cy="219" r="13" fill="#e3effa" stroke="#224f85" stroke-width="1.35"/>
-  <text x="155" y="225.11" text-anchor="middle" font-size="17.42" font-weight="680" fill="#224f85">a</text>
-  <circle cx="200" cy="219" r="13" fill="#e3effa" stroke="#224f85" stroke-width="1.35"/>
-  <text x="200" y="225.11" text-anchor="middle" font-size="17.42" font-weight="680" fill="#224f85">b</text>
-  <rect x="265" y="206" width="83" height="26" rx="4" fill="#fcfbf7" stroke="#fcfbf7" stroke-width="1"/>
-  <text x="306.5" y="224.44" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">16 KiB</text>
-  <path d="M457 269H62" fill="none" stroke="#224f85" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a224f85)"/>
-  <circle cx="155" cy="269" r="13" fill="#e3effa" stroke="#224f85" stroke-width="1.35"/>
-  <text x="155" y="275.11" text-anchor="middle" font-size="17.42" font-weight="680" fill="#224f85">c</text>
-  <circle cx="200" cy="269" r="13" fill="#e3effa" stroke="#224f85" stroke-width="1.35"/>
-  <text x="200" y="275.11" text-anchor="middle" font-size="17.42" font-weight="680" fill="#224f85">d</text>
-  <rect x="265" y="256" width="83" height="26" rx="4" fill="#fcfbf7" stroke="#fcfbf7" stroke-width="1"/>
-  <text x="306.5" y="274.44" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">16 KiB</text>
-  <path d="M12 298H508" fill="none" stroke="#c7d1cb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="260" y="329" text-anchor="middle" font-size="20" font-weight="690" fill="#20332f">两方向共 4 行  ×  8 KiB  =  32 KiB</text>
+  <text x="15" y="158" text-anchor="start" font-size="18" font-weight="580" fill="#20332f">整层前向 · 按目的卡去重</text>
+  <g transform="translate(0 185)">
+    <text x="15" y="0" text-anchor="start" font-size="17" font-weight="690" fill="#20332f">移动前 · E3 在卡 1</text>
+    <rect x="12" y="11" width="193" height="196" rx="6" fill="#fff" stroke="#c7d1cb"/>
+    <text x="108" y="35" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 0</text>
+    <rect x="315" y="11" width="193" height="196" rx="6" fill="#fff" stroke="#c7d1cb"/>
+    <text x="411" y="35" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 1</text>
+    <path d="M197 58H322" fill="none" stroke="#224f85" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a224f85)"/>
+    <circle cx="183" cy="58" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="183" y="64" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">a</text>
+    <circle cx="337" cy="58" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="337" y="64" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">a</text>
+    <path d="M197 94H322" fill="none" stroke="#224f85" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a224f85)"/>
+    <circle cx="183" cy="94" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="183" y="100" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">b</text>
+    <circle cx="337" cy="94" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="337" y="100" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">b</text>
+    <path d="M323 132H198" fill="none" stroke="#224f85" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a224f85)"/>
+    <circle cx="337" cy="132" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="337" y="138" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">c</text>
+    <circle cx="183" cy="132" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="183" y="138" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">c</text>
+    <path d="M323 190H198" fill="none" stroke="#224f85" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a224f85)"/>
+    <circle cx="337" cy="190" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="337" y="196" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">d</text>
+    <circle cx="183" cy="190" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="183" y="196" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">d</text>
+    <text x="260" y="82" text-anchor="middle" font-size="15" font-weight="650" fill="#224f85">共 16 KiB</text>
+    <text x="260" y="167" text-anchor="middle" font-size="15" font-weight="650" fill="#224f85">共 16 KiB</text>
+    <path d="M350 58H378L416 74H430" fill="none" stroke="#4b605b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a4b605b)"/>
+    <path d="M350 94H378L416 74H430" fill="none" stroke="#4b605b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a4b605b)"/>
+    <rect x="432" y="61" width="48" height="26" rx="4" fill="#dfefe9" stroke="#8bada0"/>
+    <text x="456" y="80" text-anchor="middle" font-size="16" font-weight="680" fill="#17685c">E2</text>
+    <path d="M350 94H392L415 106H430" fill="none" stroke="#4b605b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a4b605b)"/>
+    <rect x="432" y="93" width="48" height="26" rx="4" fill="#dfefe9" stroke="#8bada0"/>
+    <text x="456" y="112" text-anchor="middle" font-size="16" font-weight="680" fill="#17685c">E3</text>
+    <path d="M170 132H78" fill="none" stroke="#4b605b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a4b605b)"/>
+    <rect x="28" y="119" width="48" height="26" rx="4" fill="#dfefe9" stroke="#8bada0"/>
+    <text x="52" y="138" text-anchor="middle" font-size="16" font-weight="680" fill="#17685c">E1</text>
+    <path d="M170 190H78" fill="none" stroke="#4b605b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a4b605b)"/>
+    <rect x="28" y="177" width="48" height="26" rx="4" fill="#dfefe9" stroke="#8bada0"/>
+    <text x="52" y="196" text-anchor="middle" font-size="16" font-weight="680" fill="#17685c">E0</text>
+  </g>
+  <g transform="translate(0 417)">
+    <text x="15" y="0" text-anchor="start" font-size="17" font-weight="690" fill="#20332f">移动后 · E3 在卡 0</text>
+    <rect x="12" y="11" width="193" height="196" rx="6" fill="#fff" stroke="#c7d1cb"/>
+    <text x="108" y="35" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 0</text>
+    <rect x="315" y="11" width="193" height="196" rx="6" fill="#fff" stroke="#c7d1cb"/>
+    <text x="411" y="35" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 1</text>
+    <path d="M197 58H322" fill="none" stroke="#224f85" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a224f85)"/>
+    <circle cx="183" cy="58" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="183" y="64" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">a</text>
+    <circle cx="337" cy="58" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="337" y="64" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">a</text>
+    <path d="M197 94H322" fill="none" stroke="#224f85" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a224f85)"/>
+    <circle cx="183" cy="94" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="183" y="100" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">b</text>
+    <circle cx="337" cy="94" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="337" y="100" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">b</text>
+    <path d="M323 132H198" fill="none" stroke="#224f85" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a224f85)"/>
+    <circle cx="337" cy="132" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="337" y="138" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">c</text>
+    <circle cx="183" cy="132" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="183" y="138" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">c</text>
+    <path d="M323 190H198" fill="none" stroke="#224f85" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a224f85)"/>
+    <circle cx="337" cy="190" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="337" y="196" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">d</text>
+    <circle cx="183" cy="190" r="12" fill="#e3effa" stroke="#224f85"/>
+    <text x="183" y="196" text-anchor="middle" font-size="17" font-weight="650" fill="#224f85">d</text>
+    <text x="260" y="82" text-anchor="middle" font-size="15" font-weight="650" fill="#224f85">共 16 KiB</text>
+    <text x="260" y="167" text-anchor="middle" font-size="15" font-weight="650" fill="#224f85">共 16 KiB</text>
+    <path d="M350 58H378L416 74H430" fill="none" stroke="#4b605b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a4b605b)"/>
+    <path d="M350 94H378L416 74H430" fill="none" stroke="#4b605b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a4b605b)"/>
+    <rect x="432" y="61" width="48" height="26" rx="4" fill="#dfefe9" stroke="#8bada0"/>
+    <text x="456" y="80" text-anchor="middle" font-size="16" font-weight="680" fill="#17685c">E2</text>
+    <path d="M170 132H78" fill="none" stroke="#4b605b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a4b605b)"/>
+    <rect x="28" y="119" width="48" height="26" rx="4" fill="#dfefe9" stroke="#8bada0"/>
+    <text x="52" y="138" text-anchor="middle" font-size="16" font-weight="680" fill="#17685c">E1</text>
+    <path d="M170 190H78" fill="none" stroke="#4b605b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a4b605b)"/>
+    <rect x="28" y="177" width="48" height="26" rx="4" fill="#dfefe9" stroke="#8bada0"/>
+    <text x="52" y="196" text-anchor="middle" font-size="16" font-weight="680" fill="#17685c">E0</text>
+    <path d="M136 132L109 161H78" fill="none" stroke="#17685c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a17685c)" stroke-dasharray="5 3"/>
+    <path d="M136 190L109 161H78" fill="none" stroke="#17685c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a17685c)" stroke-dasharray="5 3"/>
+    <rect x="28" y="148" width="48" height="26" rx="4" fill="#dfefe9" stroke="#8bada0"/>
+    <text x="52" y="167" text-anchor="middle" font-size="16" font-weight="680" fill="#17685c">E3</text>
+  </g>
+  <path d="M14 639H506" fill="none" stroke="#c7d1cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="260" y="665" text-anchor="middle" font-size="19" font-weight="690" fill="#20332f">两种布局都是  2 × 16 KiB = 32 KiB</text>
 </svg>
