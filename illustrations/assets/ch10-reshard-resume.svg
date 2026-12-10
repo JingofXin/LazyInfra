@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="267" viewBox="0 0 640 267" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="353" viewBox="0 0 640 353" role="img" aria-labelledby="title desc">
 <title id="title">换卡数时同时重建权重与样本</title>
-<desc id="desc">原四个物理参数片在两张新卡上重组成两个完整 TP 块。下一次更新的样本仍为 13 到 16，从两副本并行变成一副本分两次计算。</desc>
+<desc id="desc">四个权重片重组成两个 TP 块。旧布局将两个 DP 副本的梯度和 2、0 相加，除以四个有效位置得 0.5。新布局在两个微批间若有完整快照，从 15、16 续算；仅有第 3 步检查点则从 13 重放。</desc>
 <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#485c68"/></marker></defs>
-<rect width="640" height="267" fill="#fcfcf9"/>
+<rect width="640" height="353" fill="#fcfcf9"/>
 <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <text x="22" y="30" fill="#243746" font-size="18" font-weight="650" text-anchor="start">原布局　TP2 × DP2</text>
 <text x="356" y="30" fill="#243746" font-size="18" font-weight="650" text-anchor="start">恢复布局　TP2 × DP1</text>
@@ -21,9 +21,9 @@
 <rect x="343" y="100" width="259" height="34" rx="6" fill="#e2edf9" stroke="none"/>
 <text x="472.5" y="122.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">新右卡　右块 4 × 2</text>
 <path d="M18 153 L622 153" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="20" y="182" fill="#243746" font-size="17" font-weight="650" text-anchor="start">下一次更新的样本</text>
-<text x="20" y="209" fill="#485c68" font-size="16" font-weight="450" text-anchor="start">旧：两副本各算两条</text>
-<text x="322" y="209" fill="#485c68" font-size="16" font-weight="450" text-anchor="start">新：一副本依次算两个微批</text>
+<text x="20" y="182" fill="#243746" font-size="17" font-weight="650" text-anchor="start">第 4 步 · 四条样本合成一次更新</text>
+<text x="20" y="209" fill="#485c68" font-size="16" font-weight="450" text-anchor="start">DP2 · 两副本各处理一组</text>
+<text x="322" y="209" fill="#485c68" font-size="16" font-weight="450" text-anchor="start">DP1 · 一个副本顺序算两批</text>
 <rect x="18" y="221" width="127" height="30" rx="6" fill="#dcefe8" stroke="none"/>
 <text x="81.5" y="241.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">13、14</text>
 <rect x="153" y="221" width="127" height="30" rx="6" fill="#e2edf9" stroke="none"/>
@@ -32,5 +32,15 @@
 <text x="377.0" y="241.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">13、14</text>
 <path d="M436 236 L465 236" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
 <rect x="470" y="221" width="106" height="30" rx="6" fill="#e2edf9" stroke="none"/>
-<text x="523.0" y="241.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">15、16</text></g>
+<text x="523.0" y="241.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">15、16</text>
+<circle cx="450" cy="236" r="4" fill="#81520d"/>
+<path d="M450 241V253" stroke="#81520d" stroke-width="1.5" fill="none"/>
+<text x="149" y="274" fill="#243746" font-size="15" font-weight="650" text-anchor="middle">合并梯度　(2 + 0) ÷ (1 + 3) = 0.5</text>
+<text x="450" y="273" fill="#81520d" font-size="15" font-weight="650" text-anchor="middle">步中快照 · 尚未更新</text>
+<path d="M18 286H622" stroke="#a5b4bc" fill="none"/>
+<text x="20" y="311" fill="#15695e" font-size="16" font-weight="650">有完整步中快照</text>
+<text x="171" y="311" fill="#243746" font-size="16">已存梯度和 2、计数 1　→　从 15、16 续算</text>
+<text x="20" y="339" fill="#285888" font-size="16" font-weight="650">仅有步末检查点</text>
+<text x="171" y="339" fill="#243746" font-size="16">已完成第 3 步　　　　　→　从 13 重放第 4 步</text>
+</g>
 </svg>
