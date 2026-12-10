@@ -365,7 +365,7 @@
     "method": "source",
     "anchor_text": "两表总长都是 10 格。每一级有四次前向、四次反向，忙 8 格、空 2 格；所以这个例子的空槽率是 $2",
     "anchor_id": "fig-1-4-5",
-    "replaced_by": "topic-8-3-从时间线读出气泡和激活峰值"
+    "replaced_by": "topic-8-3-微批调度的流水线气泡与激活峰值"
   },
   {
     "section": "8.3",
@@ -379,6 +379,6 @@
     "method": "source",
     "anchor_text": "扫描微批大小时，同时记录空槽、单批计算耗时和消息启动。若图像路径的等待在纯文本对照中消失，先比较视觉级何",
     "anchor_id": "fig-1-4-9",
-    "replaced_by": "topic-8-3-从时间线读出气泡和激活峰值"
+    "replaced_by": "topic-8-3-微批调度的流水线气泡与激活峰值"
   }
 ]

@@ -322,7 +322,7 @@ $16\times16$ 和 $4\times64$ 都有 256 个元素。沿短轴构造 Gram 矩阵�
 
 下面的固定版本实现用于核对这些约束怎样落到代码。掌握模型机制后，可按正在适配的层型查对应路径。
 
-上下文并行（CP）让多个进程共同处理长序列。取贯穿例的前八个 token，rank 0 持位置 0 至 3，rank 1 持位置 4 至 7。先在[两卡因果矩阵的连续布局](model-parallel.md#连续分配查询时为什么末段的有效配对更多)圈出两张卡各自负责的查询行及其可见列，再用同图的镜像布局核对同一行及其可见列的物理所有权。随后看各层选择哪些列、传递哪些状态。取四个本地头、头宽 8 作示意，实际 Q/K/V 头数各按配置读取。连续分段是逻辑例子，Transformer Engine（TE）的运行位置应从实际分片打印，尤其要核对平衡切分。
+上下文并行（CP）让多个进程共同处理长序列。取贯穿例的前八个 token，rank 0 持位置 0 至 3，rank 1 持位置 4 至 7。先在[两卡因果矩阵的连续布局](model-parallel.md#连续分段与首尾配对的负载差异)圈出两张卡各自负责的查询行及其可见列，再用同图的镜像布局核对同一行及其可见列的物理所有权。随后看各层选择哪些列、传递哪些状态。取四个本地头、头宽 8 作示意，实际 Q/K/V 头数各按配置读取。连续分段是逻辑例子，Transformer Engine（TE）的运行位置应从实际分片打印，尤其要核对平衡切分。
 
 下面三个路径分别来自固定检查点与实现。Flash-Next 的 Bridge 快照为 `64814a361`，27B 的启动脚本来自 Swift `fd008278e`。从 Bridge 仓库根查起，层入口为 `src/mcore_bridge/model/gpts/qwen4_exp.py`，通信包装和索引器分别为 `src/mcore_bridge/model/modules/qwen38_context.py`、`src/mcore_bridge/model/modules/qsa_indexer.py`。所读兼容入口在 CP 大于 1 时要求显式 CP group 与配置大小一致，且要求 TP=1。27B 的 Megatron 示例脚本为 `examples/megatron/moe/qwen3.8_27B_256k_full.sh`。[8.2 Qwen Flash-Next 的并行约束](training-onboarding.md#qwen-flash-next-的并行约束)
 
@@ -402,7 +402,7 @@ $$
 
 四个和八个有效目标合并做 token mean 时，两篇文档的权重为 $1/3$ 与 $2/3$。直接等权平均两个局部文档均值会改动训练目标。若长文由两个 rank 分担，先给各逻辑目标编号，再查监督总数是否仍为十二。测试可以先给每个短文目标赋损失 1、长文目标赋 4，正确的全局均值是 $(4+32)/12=3$，等权平均文档则得 2.5。
 
-若 stage 误用静态组，短 microbatch 可能正常，切换组后首次 collective 可能挂住，或按错误布局解释 mask。XLM 的 Flash-Next 兼容入口用配置大小核对传入组，动态切组需要匹配的入口。公开参考配方使用 Qwen3.5-35B-A3B。调度算法与平衡切分详见 1.3。[CP 与变长调度](model-parallel.md#长短样本如何选择-cp-组) · [Megatron Bridge Dynamic CP 文档](https://docs.nvidia.com/nemo/megatron-bridge/latest/training/dynamic-context-parallel.html)
+若 stage 误用静态组，短 microbatch 可能正常，切换组后首次 collective 可能挂住，或按错误布局解释 mask。XLM 的 Flash-Next 兼容入口用配置大小核对传入组，动态切组需要匹配的入口。公开参考配方使用 Qwen3.5-35B-A3B。调度算法与平衡切分详见 1.3。[CP 与变长调度](model-parallel.md#变长样本的打包与-cp-分组) · [Megatron Bridge Dynamic CP 文档](https://docs.nvidia.com/nemo/megatron-bridge/latest/training/dynamic-context-parallel.html)
 
 :::flow Dynamic CP 怎样决定下一批的参与者
 读取样本长度｜四 token 与八 token > 选分包和组｜教学例 CP1、CP2 > 随批传元数据｜校验组成员与文档范围 > 各层运行｜选择组内通信 > 还原逻辑位置｜核对梯度与有效监督数
