@@ -1,35 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="232" viewBox="0 0 620 232" role="img" aria-labelledby="title desc">
-  <title id="title">同一集群中的机内互联与跨机网络</title>
-  <desc id="desc">两台主机各有两张 GPU。图示机型中，同机 GPU 之间有 NVLink，也都连接本机 PCIe 交换机。跨机传输经 PCIe、源网卡、网络交换机、目的网卡和对端 PCIe 到达目标 GPU。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="334" viewBox="0 0 620 334" role="img" aria-labelledby="title desc">
+  <title id="title">GPU 跨机传输的机内路径与跨机路径</title>
+  <desc id="desc">两台主机各有两张 GPU。① 主机 A 的 GPU 0 经同一 PCIe 交换机把数据送到网卡 A；在主机 B 内，经本机 PCIe 交换机送达 GPU 0。② 两张网卡间的交换网络可选 InfiniBand（IB），或通过以太网传输 RoCEv2。</desc>
   <style>
-    text { font: 17px "PingFang SC",system-ui,sans-serif; fill: #212735; text-anchor: middle; }
-    .head { font-size: 19px; font-weight: 650; }
-    .small { font-size: 15px; }
-    .host { fill: #fbfaf7; stroke: #c9d3d0; }
-    .local { fill: none; stroke: #614aa3; stroke-width: 2.3; }
-    .network { fill: none; stroke: #08756a; stroke-width: 2.8; }
-    .device { fill: #fff; stroke: #a39abf; }
+    text { font: 18px "PingFang SC",system-ui,sans-serif; fill: #243c41; text-anchor: middle; }
+    .head { font-size: 20px; font-weight: 650; }
+    .small { font-size: 16px; }
+    .host { fill: #fcfcfa; stroke: #cbd7d0; }
+    .other { fill: none; stroke: #a5b2b3; stroke-width: 1.8; }
+    .local { fill: none; stroke: #655393; stroke-width: 2.3; marker-end: url(#local-arrow); }
+    .network { fill: none; stroke: #237968; stroke-width: 2.3; marker-end: url(#net-arrow); }
+    .device { fill: #fff; stroke: #bdc8c5; }
+    .nic { fill: #e4f1ea; stroke: #95baaa; }
   </style>
-  <rect width="620" height="232" fill="#fff"/>
   <defs>
+    <marker id="local-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#655393"/>
+    </marker>
+    <marker id="net-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#237968"/>
+    </marker>
     <g id="node">
-      <rect class="host" x="0" y="0" width="228" height="204" rx="7"/>
-      <path class="local" d="M70 76H158M42 91v15l47 18M186 91v15l-47 18M114 145v22"/>
-      <text class="small" x="114" y="68">NVLink</text>
-      <g class="device"><rect x="8" y="61" width="65" height="30" rx="4"/><rect x="155" y="61" width="65" height="30" rx="4"/></g>
-      <text x="41" y="82">GPU 0</text><text x="188" y="82">GPU 1</text>
-      <rect class="device" x="49" y="119" width="130" height="28" rx="4"/>
-      <text class="small" x="114" y="139">PCIe 交换机</text>
+      <rect class="host" width="266" height="201" rx="8"/>
+      <path class="other" d="M86 66h94 M221 82v12l-60 27"/>
+      <text class="small" x="133" y="58">NVLink</text>
+      <g class="device"><rect x="12" y="51" width="74" height="31" rx="4"/><rect x="180" y="51" width="74" height="31" rx="4"/></g>
+      <text x="49" y="73">GPU 0</text><text x="217" y="73">GPU 1</text>
+      <rect class="device" x="62" y="112" width="142" height="30" rx="4"/>
+      <text x="133" y="133">PCIe 交换机</text>
+      <rect class="nic" x="84" y="163" width="98" height="30" rx="4"/>
+      <text class="small" x="198" y="157">① 机内路径</text>
     </g>
   </defs>
-  <use href="#node" x="10" y="12"/><use href="#node" x="382" y="12"/>
-  <text class="head" x="124" y="46">主机 A</text><text class="head" x="496" y="46">主机 B</text>
-  <path class="network" d="M124 192H496"/>
-  <g fill="#e0f0ea" stroke="#84afa0">
-    <rect x="79" y="178" width="90" height="29" rx="4"/><rect x="451" y="178" width="90" height="29" rx="4"/>
-    <rect x="260" y="176" width="100" height="33" rx="4"/>
+  <rect width="620" height="334" fill="#fff"/>
+  <g transform="translate(10 8)">
+    <use href="#node"/>
+    <text class="head" x="133" y="31">主机 A</text><text x="133" y="184">网卡 A</text>
+    <path class="local" d="M49 83v9l45 18"/><path class="local" d="M133 143v18"/>
   </g>
-  <text x="124" y="199">网卡 A</text><text x="496" y="199">网卡 B</text>
-  <text x="310" y="198">交换网络</text>
-  <text class="small" x="310" y="163">IB / RoCE</text>
+  <g transform="translate(344 8)">
+    <use href="#node"/>
+    <text class="head" x="133" y="31">主机 B</text><text x="133" y="184">网卡 B</text>
+    <path class="local" d="M94 111 49 92v-8"/><path class="local" d="M133 162v-18"/>
+  </g>
+  <path class="network" d="M143 202v68h54"/>
+  <path class="network" d="M422 270h55v-66"/>
+  <rect class="nic" x="200" y="221" width="220" height="102" rx="7"/>
+  <text class="head" x="310" y="247">② 跨机路径</text>
+  <text x="310" y="278">InfiniBand（IB）网络</text>
+  <text x="310" y="307">或 以太网（RoCEv2）</text>
 </svg>

@@ -24,9 +24,18 @@ GPU 有本机设备编号，参与训练的进程也需要编号。常见配置�
 
 ### 多机多卡的跨网传输路径
 
-跨节点通信通常沿“源 GPU → 本机网卡 → 网络交换机 → 对端网卡 → 目标 GPU”的路径传输。**InfiniBand** 使用专用网络，**RoCEv2** 在以太网上承载远程直接内存访问（RDMA）。软硬件支持 **GPUDirect RDMA** 时，网卡可直接读写已注册的 GPU 显存。若需要主机内存中转，还要计入额外的复制。GPU 与网卡的拓扑亲和性决定载荷在出机前需要经过哪些本地链路。
+从主机 A 的 GPU 0 向主机 B 的 GPU 0 发送张量，数据先在 A 内部抵达网卡，再穿过网络，最后由 B 的网卡送入目标显存。图中标出了机内和跨机两段路径。
 
-![两台主机各有两张 GPU 与一张网卡。机内对拷可走 NVLink，跨机载荷经两端的 PCIe 与网卡穿过交换网络。](../figures/communication-cluster-paths.svg)
+[![① 两端主机内，GPU 0 经本机 PCIe 交换机与网卡相连。② 网卡 A 到网卡 B 之间可使用 InfiniBand（IB）网络，或使用承载 RoCEv2 的以太网。](../figures/communication-cluster-paths.svg) 查看大图](../figures/communication-cluster-paths.svg)
+
+**① GPU 到本机网卡。** GPU 与网卡的**拓扑亲和性**描述两者在机内互连上的远近。图中 GPU 0 和网卡 A 接在同一台 PCIe 交换机上，载荷经过这台交换机就能到达网卡。在多网卡主机上，若换用另一条 PCIe 分支上的网卡，载荷还可能经过 CPU 的主机桥。硬件接线决定有哪些路径可走，通信库再根据拓扑和网卡绑定配置选择出口。[NVIDIA 的 GPU–网卡拓扑说明](https://docs.nvidia.com/cuda/gpudirect-rdma/index.html#supported-systems)
+
+**② 网卡 A 到网卡 B。** 远程直接内存访问（**RDMA**）允许网卡在获得授权后直接读写远端已注册的内存。这段跨机传输常用以下两种网络中的一种。
+
+- **InfiniBand（IB）** 使用 IB 端口和 IB 交换网络，原生支持 RDMA。
+- **RoCEv2** 将 RDMA 传输封装在 UDP/IP 中，经以太网端口和以太网交换机转发。[NVIDIA 的 RoCE 协议说明](https://networking-docs.nvidia.com/mlnxofedswum/586042lts/rdma-over-converged-ethernet-roce)
+
+两种网络都可以配合 **GPUDirect RDMA** 使用。在硬件、驱动和 PCIe 路径支持时，网卡可以直接读写本机已注册的 GPU 显存，省去载荷经主机内存中转的复制。
 
 ### 每一段带宽用同一个方向计算
 
