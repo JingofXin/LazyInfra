@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="221" viewBox="0 0 640 221" role="img" aria-labelledby="title desc">
+<title id="title">计算用两列，常驻只存一列</title>
+<desc id="desc">四卡各保存第 0、1、2、3 列中的一列。恢复组交换列，两个成员各用自己的样本做乘法。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#455c69"/></marker></defs>
+<rect width="640" height="221" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="320" y="26" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">TP2／恢复2 · 恢复前的每卡常驻权重</text>
+<rect x="12" y="43" width="140" height="59" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="82" y="65" fill="#15695e" font-size="17" font-weight="650" text-anchor="middle">R0 · 列 0</text>
+<text x="82" y="89" fill="#15695e" font-size="15" font-weight="450" text-anchor="middle">[1, 5, 9, 13]</text>
+<rect x="169" y="43" width="140" height="59" rx="5" fill="#f9eacb" stroke="none"/>
+<text x="239" y="65" fill="#81520d" font-size="17" font-weight="650" text-anchor="middle">R2 · 列 1</text>
+<text x="239" y="89" fill="#81520d" font-size="15" font-weight="450" text-anchor="middle">[2, 6, 10, 14]</text>
+<rect x="331" y="43" width="140" height="59" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="401" y="65" fill="#285888" font-size="17" font-weight="650" text-anchor="middle">R1 · 列 2</text>
+<text x="401" y="89" fill="#285888" font-size="15" font-weight="450" text-anchor="middle">[3, 7, 11, 15]</text>
+<rect x="488" y="43" width="140" height="59" rx="5" fill="#f0e8f2" stroke="none"/>
+<text x="558" y="65" fill="#6e5078" font-size="17" font-weight="650" text-anchor="middle">R3 · 列 3</text>
+<text x="558" y="89" fill="#6e5078" font-size="15" font-weight="450" text-anchor="middle">[4, 8, 12, 16]</text>
+<path d="M82 105 V115 H239 V105" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.5 115L160.5 133" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="21.5" y="138" width="278" height="35" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="160.5" y="161.28" fill="#15695e" font-size="17" font-weight="650" text-anchor="middle">左恢复组各得列 0、1</text>
+<text x="160.5" y="200" fill="#243746" font-size="15" font-weight="650" text-anchor="middle">R0 算甲 [14, 16]　R2 算乙 [6, 8]</text>
+<path d="M401 105 V115 H558 V105" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M479.5 115L479.5 133" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="340.5" y="138" width="278" height="35" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="479.5" y="161.28" fill="#285888" font-size="17" font-weight="650" text-anchor="middle">右恢复组各得列 2、3</text>
+<text x="479.5" y="200" fill="#243746" font-size="15" font-weight="650" text-anchor="middle">R1 算甲 [18, 20]　R3 算乙 [10, 12]</text>
+</g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="249" viewBox="0 0 640 249" role="img" aria-labelledby="title desc">
+<title id="title">一次投影的两张卡，怎样接成两个流水阶段</title><desc id="desc">R0、R1 处理前 40 层，R8、R9 处理后 40 层。前向跨阶段发送激活，反向送回输入梯度。第二个微批让两个阶段能够重叠执行。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#455c69"/></marker></defs>
+<rect width="640" height="249" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="128" y="27" font-size="17" font-weight="650" fill="#243746" text-anchor="middle">A · R0、R1 · 层 1–40</text>
+<text x="512" y="27" font-size="17" font-weight="650" fill="#243746" text-anchor="middle">B · R8、R9 · 层 41–80</text>
+<rect x="18" y="45" width="105" height="36" rx="5" fill="#dcefe8"/>
+<text x="70.5" y="68.5" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">R0 · 左片</text>
+<rect x="133" y="45" width="105" height="36" rx="5" fill="#e2edf9"/>
+<text x="185.5" y="68.5" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">R1 · 右片</text>
+<rect x="403" y="45" width="105" height="36" rx="5" fill="#dcefe8"/>
+<text x="455.5" y="68.5" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">R8 · 左片</text>
+<rect x="518" y="45" width="105" height="36" rx="5" fill="#e2edf9"/>
+<text x="570.5" y="68.5" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">R9 · 右片</text>
+<text x="320" y="46" font-size="15" font-weight="650" fill="#455c69" text-anchor="middle">前向：激活</text>
+<path d="M245 56H394" stroke="#455c69" stroke-width="1.7" fill="none" marker-end="url(#tip)"/>
+<path d="M394 79H245" stroke="#455c69" stroke-width="1.7" fill="none" marker-end="url(#tip)"/>
+<text x="320" y="100" font-size="15" font-weight="650" fill="#455c69" text-anchor="middle">反向：输入梯度</text>
+<path d="M18 120H622" stroke="#455c69" stroke-width="1.7" fill="none"/>
+<text x="18" y="151" font-size="16" font-weight="650" fill="#243746" text-anchor="start">只看前向</text>
+<text x="217" y="151" font-size="15" font-weight="450" fill="#455c69" text-anchor="middle">先运行</text>
+<text x="390" y="151" font-size="15" font-weight="450" fill="#455c69" text-anchor="middle">两段同时运行</text>
+<text x="553" y="151" font-size="15" font-weight="450" fill="#455c69" text-anchor="middle">后运行</text>
+<text x="18" y="185" font-size="15" font-weight="650" fill="#243746" text-anchor="start">A · 前半模型</text>
+<rect x="148" y="162" width="148" height="32" rx="5" fill="#dcefe8"/>
+<text x="222.0" y="183.5" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">微批一</text>
+<rect x="306" y="162" width="148" height="32" rx="5" fill="#e2edf9"/>
+<text x="380.0" y="183.5" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">微批二</text>
+<rect x="464" y="162" width="148" height="32" rx="5" fill="#edf1f2"/>
+<text x="538.0" y="183.5" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">空闲</text>
+<text x="18" y="226" font-size="15" font-weight="650" fill="#243746" text-anchor="start">B · 后半模型</text>
+<rect x="148" y="203" width="148" height="32" rx="5" fill="#edf1f2"/>
+<text x="222.0" y="224.5" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">空闲</text>
+<rect x="306" y="203" width="148" height="32" rx="5" fill="#dcefe8"/>
+<text x="380.0" y="224.5" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">微批一</text>
+<rect x="464" y="203" width="148" height="32" rx="5" fill="#e2edf9"/>
+<text x="538.0" y="224.5" font-size="16" font-weight="650" fill="#243746" text-anchor="middle">微批二</text>
+</g></svg>

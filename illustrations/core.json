@@ -28,20 +28,6 @@
     "caption": "先算两张卡的本地均值再平均，结果是 2。两个副本贡献的标签数不同，按全部 2560 个标签求平均得到 1.8。"
   },
   {
-    "section": "10.3",
-    "heading": "从进程号还原模型坐标",
-    "file": "r2-parallel-data-replicas.svg",
-    "caption": "TP2×CP2×DP2 的八个 rank 共同处理甲、乙两份样本。图中核验的是行切输出投影归约后的层末隐藏表示：未启用 SP，此时 TP 各卡已有相同的完整 H；各副本内按位置拼回 CP 两段，TP 重复行只取一份。每份样本为八个位置，甲乙隐藏表示分别保留；参数更新时再归约同一参数的梯度。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "典型 DDP 由采样器",
-    "anchor_id": "fig-0-1-10",
-    "adaptation": ""
-  },
-  {
     "section": "1.2",
     "heading": "从模型计算量推到 MFU 和 HFU",
     "file": "systems-r1-three-gemms.svg",
@@ -200,85 +186,6 @@
     "replaced_by": "topic-9-3-专家副本放置与负载预测"
   },
   {
-    "section": "10.1",
-    "heading": "",
-    "file": "parallel-gtp-two-axes.svg",
-    "caption": "教学布局 TP2×GTP2：TP 将完整矩阵分成两片供不同列计算；每片再由两个 GTP owner 常驻保存，使用前在本列的恢复组内 AllGather。反向 ReduceScatter 将同片梯度按原索引交回 owner。图中的 rank 编号仅为本例约定。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "前面的 TP 把一层矩阵按特征分给多张卡，但每张卡仍要常驻自己那一片权重。若这片权重连同优化器状态仍挤占",
-    "anchor_id": "fig-1-6-1"
-  },
-  {
-    "section": "10.1",
-    "heading": "两张卡如何共同持有一张矩阵",
-    "file": "core-gen-1-6-1.webp",
-    "caption": "两个 rank 分别持有连续行段，计算前还原同一 TP-local 权重，梯度归约后各自接收所属行段。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "两卡按组序拼齐四行，再乘各自的输入。R0 的 (2,3) 得 (2,3,5,1)，R1 的 (1,4) 得 (1,4,5,−2)。容量按两行常驻计，GEMM 按四行权重计。",
-    "anchor_id": "fig-1-6-2"
-  },
-  {
-    "section": "10.1",
-    "heading": "权重布局、填充与执行期峰值",
-    "file": "core-gen-1-6-2.webp",
-    "caption": "图示仅对应每卡按一行对齐、五行补六行：R0 持 0–2，R1 持 3、4 和一行 pad。正文另讨论按四行对齐时补到八行，此时 R0 持 0–3，R1 持 4 与三行 pad。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "每卡对齐一行，五行补六行，R1 持两行真实权重和一行 pad。若每卡对齐四行，总数补到八，R1 只持一行真实权重和三行 pad。此时第 3 行应在 R0。恢复逻辑矩阵都只取真实五行。",
-    "anchor_id": "fig-1-6-3"
-  },
-  {
-    "section": "10.1",
-    "heading": "输出头 RS 等待放在哪里",
-    "file": "core-gen-1-6-4.webp",
-    "caption": "ReduceScatter 入队与结果可读是两个时刻。将等待后移到首次消费者，才有机会利用中间的独立计算。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "**输出头**是把最终隐藏向量投影成词表分数的权重层。本段的 RS 处理的是输出头权重的**梯度**：各",
-    "anchor_id": "fig-1-6-6"
-  },
-  {
-    "section": "10.1",
-    "heading": "用最后一次设备读写决定释放",
-    "file": "core-gen-1-6-5.webp",
-    "caption": "同一物理缓冲可以有多个视图；只有最后一项真实读取完成，才可将这段存储交给下一微批覆写。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "甲、乙是同一回读缓冲的视图。主流在②读完甲，复制流在③才读完乙。即使甲的 Python 引用已消失，下一微批仍要等最后一次设备读取完成，最早④才能覆写。编号表示依赖次序。",
-    "anchor_id": "fig-1-6-7"
-  },
-  {
-    "section": "10.3",
-    "heading": "从进程号还原模型坐标",
-    "file": "r3-parallel-rank13-groups.svg",
-    "caption": "按 r=8p+4d+t 展开 TP4×DP2×PP2，rank 13 位于 (1,1,1)。每次只改一个轴，得到 TP [12,13,14,15]、DP [9,13]、PP [5,13]。图中的 54、22 以各 rank 的编号为输入，是核对建组的 SUM 探针值；真实激活与梯度并不等于进程编号。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "对 rank 13，先算 $13\\bmod4=1$，所以 $t=1$；再算 $\\lfloor13/4\\r",
-    "anchor_id": "fig-1-7-3",
-    "adaptation": ""
-  },
-  {
     "section": "2.1",
     "heading": "从整网走到一个解码器块",
     "file": "r5-operators-model-route.svg",
@@ -417,50 +324,6 @@
     "method": "svg",
     "anchor_text": "把两卡的 BF16 稠密计算上界都固定为",
     "anchor_id": "fig-5-1-4",
-    "adaptation": "第二轮按正文数据和显式前提确定性重绘；非设备实测"
-  },
-  {
-    "section": "10.3",
-    "heading": "把进程映射到一条物理路径",
-    "file": "core-gen-5-3-1.webp",
-    "caption": "P、G、N 分别表示进程、GPU 和 NIC。两侧都保持进程到 GPU 的绑定，改变的是 GPU 的候选网口：左侧选同列出口，右侧选跨列出口。是否真的经过更远的 PCIe 路径、是否借另一张 GPU 转发，仍需由拓扑、通信日志和端口计数确认。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "按当前版本的图例读矩阵。NV 通常表示经 NVLink 连通，PIX、PXB、PHB、SYS 表示不同的桥接或主机互联距离。矩阵用于筛选候选网口，实际流量可能先经另一张 GPU 转送到网卡。启动前设 `NCCL_DEBUG=INFO` 与 `NCCL_DEBUG_SUBSYS=NET,GRAPH`，从日志找候选出口，再比较同一窗口的本端发送、对端接收增量，查实际出口与分流情况。Linux InfiniBand 可在 `/sys/class/infiniband/<设备>/ports/<端口>/counters/` 读取 `port_xmit_data` 和 `port_rcv_data`，差值乘 4 得字节。其他接口查对应计数单位，有背景流量就先取等长空载基线。应用张量的字节数另从发送记录算。",
-    "anchor_id": "fig-5-3-2"
-  },
-  {
-    "section": "10.3",
-    "heading": "两种放置的链路账本",
-    "file": "r2-hardware-rank-placement.svg",
-    "caption": "同一套 R0–R15 设备编号下，TP8×PP2 的一个 PP 边界跨机，TP4×PP4 仅阶段 1→2 跨机；在给定 BF16 序列分片假设下，两者每微批的跨机前向激活均为 64 MiB。TP4×PP2×DP2 的 PP 留机内，跨机通信变为对应权重分片的 DP 梯度桶。实线为 PP 前向，虚线仅表示 DP 配对。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "在 TP4×PP4 方案中，按 A 的两个岛、B 的两个岛依次放四个阶段，分别在 R0–R3、R4–R7、R8–R11、R12–R15 上运行。沿用上面的 BF16 边界形状，假设每个阶段都按序列四等分，每 rank 发 16 MiB。三个前向边界各发 64 MiB，只有阶段 1 到阶段 2 跨机，由 R4–R7 发往 B 的 R8–R11。若这条共享 rail 同样实测 20 GB/s，跨机边界的带宽项仍为 3.36 ms，另外两个边界走各自机内路径。在图示 TP4×PP2×DP2 方案中，每个副本的 PP 边界留机内，跨机账本改记 DP 的梯度桶，大小和频次需从训练实测。相同跨机激活量也可能因边界频次、阶段速度和微批空闲而产生不同的整步时间。",
-    "anchor_id": "fig-5-3-3",
-    "adaptation": "第二轮按正文数据和显式前提确定性重绘；非设备实测",
-    "anchor_aliases": [
-      "fig-5-3-1"
-    ]
-  },
-  {
-    "section": "10.3",
-    "heading": "用四路并发检验实际出口",
-    "file": "r2-hardware-ring-cut.svg",
-    "caption": "沿 R0→R1→R2→R3→R8→R9→R10→R11→R0 的八 rank 单环，只有 R3→R8 和 R11→R0 两条边跨机，每方向各累计 112 MiB。两台节点未参与该环的另外八卡省略。若双向可同时各获得 20 GB/s，带宽项下界为 5.87 ms；这不等于完整 AllReduce 的实测时间。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "机外带宽由实际跨机的网口与上行决定。八卡环中每个 rank 发 112 MiB，只有跨过出口的环边才计入机外流量。离开 NVLink 机架进入 Ethernet 或 InfiniBand 时，沿跨机架的物理路径重算。",
-    "anchor_id": "fig-5-3-4",
     "adaptation": "第二轮按正文数据和显式前提确定性重绘；非设备实测"
   },
   {
@@ -740,19 +603,6 @@
     "anchor_text": "若把回程 slot 互换",
     "anchor_id": "fig-1-5-7",
     "replaced_by": "topic-9-2-两路输出怎样合回一行"
-  },
-  {
-    "section": "10.1",
-    "heading": "权重布局、填充与执行期峰值",
-    "file": "core-detail-09.webp",
-    "caption": "即将计算的一层与正在预取的下一层同时物化，会抬高执行期峰值；峰值取决于两段权重存活窗口是否相交。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "预取下一层时，当前层权重的读取与下一层权重的接收会重叠，两层完整缓冲同时占显存。隐藏通信需要有独立计算、可用资源及足够提前量。",
-    "anchor_id": "fig-1-6-4"
   },
   {
     "section": "2.2",
@@ -1390,46 +1240,6 @@
     "anchor_text": "先看一条最短路径：R0 上的 token a",
     "anchor_id": "fig-1-5-1",
     "replaced_by": "topic-9-2-每条路由都要有回程地址"
-  },
-  {
-    "section": "10.3",
-    "heading": "进阶：沿 rank 编号复核放置账本",
-    "file": "core-hf-5d_full.svg",
-    "caption": "原书总览将并行机制放入同一层，菱形表示激活通信。原图按其 DP、EP 定义写 b/(DP×EP)；本节用稠密 DP 和专家 EP/ETP 两套坐标重解同一批 rank，不能再把 EP 乘到稠密 world size 上。实际设备数与组员以本节坐标表为准。",
-    "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/5d_full.svg",
-    "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
-    "license": "Apache-2.0",
-    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-    "method": "source",
-    "anchor_text": "核对注意力头的切分、EP 专家数",
-    "anchor_id": "fig-1-7-1"
-  },
-  {
-    "section": "10.3",
-    "heading": "从进程号还原模型坐标",
-    "file": "core-hf-tp-sp-layout-crop.webp",
-    "caption": "原图截取真实 TP 到 SP 的转换：竖条表示隐藏维分片，横条表示序列分片；输出投影的部分和经 ReduceScatter 后成为每卡的一段完整行。旁边的 CPU 列表脚本核验拼列与分行，未实现图中的集合通信和归一化。",
-    "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/5d_nutshell_tp_sp.svg",
-    "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
-    "license": "Apache-2.0",
-    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-    "method": "source",
-    "adaptation": "原图裁切，保留讲解的数据或面板",
-    "anchor_text": "前面的组表只核对成员，并不执行真实通信。可运行 `python3 parallel_example.py",
-    "anchor_id": "fig-1-7-4"
-  },
-  {
-    "section": "10.3",
-    "heading": "问：384 卡、16B 模型放得进 8 卡，为何 FSDP 比 TP8 快 20% 不能直接外推？",
-    "file": "core-hf-what_we_learnt_heatmap.svg",
-    "caption": "两面板横轴是模型参数量（十亿），纵轴是节点数，每节点 8 张 H100；原实验序列长 4096、全局批量 1M token。左侧格内依次列 MFU（%）与显存（GB），颜色也编码 MFU，越黄越高。右侧同一格列该实验候选中的最佳 DP/TP/PP、梯度累积次数（GAS）、微批大小（MBS）及 ZeRO 阶段。80B 的低节点数空白格没有展示结果，不能读成 MFU 为零；这批候选的最优配置也不能直接套到另一模型或集群。",
-    "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/what_we_learnt_heatmap.svg",
-    "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
-    "license": "Apache-2.0",
-    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-    "method": "source",
-    "anchor_text": "这是一个独立的规模外推问题：假设同一 16B 模型在单机八卡上测得 FSDP 的完整更新时间比 TP8 ",
-    "anchor_id": "fig-1-7-5"
   },
   {
     "section": "12.3",

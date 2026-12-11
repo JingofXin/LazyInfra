@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="247" viewBox="0 0 640 247" role="img" aria-labelledby="title desc">
+<title id="title">两份输入在四卡上怎样算出两行结果</title>
+<desc id="desc">甲在 R0、R1 分别得到 14、16 和 18、20；乙在 R2、R3 分别得到 6、8 和 10、12。每个输出行来自同一个输入行。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#455c69"/></marker></defs>
+<rect width="640" height="247" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="74" y="26" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">输入按样本分行</text>
+<text x="315" y="26" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">各卡的输入行 × 本地权重块</text>
+<text x="554" y="26" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">按输出列拼接</text>
+<rect x="12" y="60" width="123" height="62" rx="5" fill="#edf1f2" stroke="none"/>
+<text x="74" y="85" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">样本甲</text>
+<text x="74" y="109" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">[1, 0, 0, 1]</text>
+<path d="M136 91 H154 V67 H177" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M154 91 V116 H177" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="181" y="51" width="257" height="33" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="309.5" y="72.94" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">R0　甲 × 左块　→　[14, 16]</text>
+<rect x="181" y="99" width="257" height="33" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="309.5" y="120.94" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">R1　甲 × 右块　→　[18, 20]</text>
+<path d="M439 67 H454 V91 H475" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M439 116 H454 V91" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="480" y="70" width="151" height="43" rx="5" fill="#edf1f2" stroke="none"/>
+<text x="555.5" y="96.94" fill="#243746" font-size="16" font-weight="650" text-anchor="middle">[14, 16, 18, 20]</text>
+<rect x="12" y="163" width="123" height="62" rx="5" fill="#edf1f2" stroke="none"/>
+<text x="74" y="188" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">样本乙</text>
+<text x="74" y="212" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">[1, 1, 0, 0]</text>
+<path d="M136 194 H154 V170 H177" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M154 194 V219 H177" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="181" y="154" width="257" height="33" rx="5" fill="#f9eacb" stroke="none"/>
+<text x="309.5" y="175.94" fill="#81520d" font-size="16" font-weight="650" text-anchor="middle">R2　乙 × 左块　→　[6, 8]</text>
+<rect x="181" y="202" width="257" height="33" rx="5" fill="#f0e8f2" stroke="none"/>
+<text x="309.5" y="223.94" fill="#6e5078" font-size="16" font-weight="650" text-anchor="middle">R3　乙 × 右块　→　[10, 12]</text>
+<path d="M439 170 H454 V194 H475" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M439 219 H454 V194" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="480" y="173" width="151" height="43" rx="5" fill="#edf1f2" stroke="none"/>
+<text x="555.5" y="199.94" fill="#243746" font-size="16" font-weight="650" text-anchor="middle">[6, 8, 10, 12]</text>
+</g>
+</svg>

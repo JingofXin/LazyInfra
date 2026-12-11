@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236" role="img" aria-labelledby="title desc">
+<title id="title">左块的生产、读取和下一次覆写</title>
+<desc id="desc">两条流共用一条时间轴。通信完成后计算读取，最后一次读取结束后，下一种用途才能覆写原存储。</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#485c68"/></marker></defs>
+<rect width="640" height="236" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="28" fill="#243746" font-size="20" font-weight="650" text-anchor="start">一份临时权重缓冲</text>
+<text x="623" y="28" fill="#485c68" font-size="16" font-weight="450" text-anchor="end">时间向右 →</text>
+<text x="118" y="61" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">提交</text>
+<path d="M118 67 L118 179" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="285" y="61" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">可读</text>
+<path d="M285 67 L285 179" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="445" y="61" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">读完</text>
+<path d="M445 67 L445 179" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="553" y="61" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">复用</text>
+<path d="M553 67 L553 179" fill="none" stroke="#a5b4bc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="18" y="100" fill="#243746" font-size="17" font-weight="650" text-anchor="start">通信流</text>
+<text x="18" y="148" fill="#243746" font-size="17" font-weight="650" text-anchor="start">计算流</text>
+<text x="18" y="195" fill="#243746" font-size="17" font-weight="650" text-anchor="start">存储</text>
+<rect x="118" y="77" width="167" height="32" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="201.5" y="98.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">拼回左块</text>
+<rect x="118" y="125" width="157" height="32" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="196.5" y="146.44" fill="#243746" font-size="16" font-weight="650" text-anchor="middle">上一层计算</text>
+<rect x="285" y="125" width="160" height="32" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="365.0" y="146.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">读取左块</text>
+<path d="M285 107 L285 123" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M445 158 V173 H549" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="118" y="183" width="327" height="14" rx="6" fill="#f9eacb" stroke="none"/>
+<rect x="445" y="183" width="108" height="14" rx="6" fill="#edf1f2" stroke="none"/>
+<rect x="553" y="183" width="70" height="14" rx="6" fill="#f0e8f2" stroke="none"/>
+<text x="280" y="221" fill="#81520d" font-size="16" font-weight="450" text-anchor="middle">最后一次读完前，缓冲仍在使用</text>
+<text x="497" y="221" fill="#485c68" font-size="15" font-weight="450" text-anchor="middle">可复用</text></g>
+</svg>

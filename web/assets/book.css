@@ -32,6 +32,16 @@ main{min-width:0}
 .local-outline,.local-toc{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.6rem 0 1rem;margin:0 0 1.6rem;font-family:var(--sans);font-size:.92rem}
 .local-outline summary{font-weight:500}
 .reader .topic{padding:1.5rem 0 2.4rem;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.reader .topic[id^="topic-10-"]{padding-block:1rem .75rem}
+.reader .topic[id^="topic-10-"] math{font-family:inherit;font-size:1em;font-weight:normal;color:inherit}
+.reader .topic[id^="topic-10-"] .math-display{margin:.75rem 0;padding:.25rem 0}
+.reader .topic[id^="topic-10-"] .math-display math{margin-inline:0;width:max-content}
+.reader .topic[id^="topic-10-"] .math-display:has(+.math-display){margin-bottom:0}
+.reader .topic[id^="topic-10-"] .math-display+.math-display{margin-top:0}
+.reader .topic[id^="topic-10-"]>:last-child{margin-bottom:0}
+.reader .topic[id^="topic-10-"]>.book-plate:last-child figcaption{border-bottom:0;padding-bottom:0}
+.reader .topic[id^="topic-10-"]>:is(.table-wrap,.book-plate):has(+h3){margin-bottom:0}
+.reader .topic[id^="topic-10-"]>:is(.table-wrap,.book-plate)+h3{margin-top:1.2rem}
 .reader .topic:target{border-left:0;padding-left:0}
 .reader .topic h2{margin:0 0 1.6rem;font:700 clamp(1.55rem,2.8vw,2.05rem)/1.45 var(--serif);letter-spacing:0}
 .reader .topic h2 span{font:500 .92rem var(--sans);color:var(--teal);vertical-align:middle;margin-right:.35rem}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="242" viewBox="0 0 640 242" role="img" aria-labelledby="title desc">
+<title id="title">十六个 rank 的模型坐标</title>
+<desc id="desc">两台节点各放一个阶段。每一行固定上下文和数据副本，同行两格对应张量片 0、1。R0 的伙伴分别是 R1、R2、R4、R8。</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#485c68"/></marker></defs>
+<rect width="640" height="242" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="18" y="28" fill="#243746" font-size="18" font-weight="650" text-anchor="start">阶段 0 · 节点 A</text>
+<text x="358" y="28" fill="#243746" font-size="18" font-weight="650" text-anchor="start">阶段 1 · 节点 B</text>
+<text x="18" y="71" fill="#485c68" font-size="15" font-weight="450" text-anchor="start">c0  d0</text>
+<rect x="101" y="50" width="66" height="28" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="134.0" y="69.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">R0</text>
+<rect x="175" y="50" width="66" height="28" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="208.0" y="69.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">R1</text>
+<text x="18" y="106" fill="#485c68" font-size="15" font-weight="450" text-anchor="start">c0  d1</text>
+<rect x="101" y="85" width="66" height="28" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="134.0" y="104.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">R2</text>
+<rect x="175" y="85" width="66" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="208.0" y="104.44" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">R3</text>
+<text x="18" y="141" fill="#485c68" font-size="15" font-weight="450" text-anchor="start">c1  d0</text>
+<rect x="101" y="120" width="66" height="28" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="134.0" y="139.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">R4</text>
+<rect x="175" y="120" width="66" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="208.0" y="139.44" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">R5</text>
+<text x="18" y="176" fill="#485c68" font-size="15" font-weight="450" text-anchor="start">c1  d1</text>
+<rect x="101" y="155" width="66" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="134.0" y="174.44" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">R6</text>
+<rect x="175" y="155" width="66" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="208.0" y="174.44" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">R7</text>
+<text x="356" y="71" fill="#485c68" font-size="15" font-weight="450" text-anchor="start">c0  d0</text>
+<rect x="439" y="50" width="66" height="28" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="472.0" y="69.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">R8</text>
+<rect x="513" y="50" width="66" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="546.0" y="69.44" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">R9</text>
+<text x="356" y="106" fill="#485c68" font-size="15" font-weight="450" text-anchor="start">c0  d1</text>
+<rect x="439" y="85" width="66" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="472.0" y="104.44" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">R10</text>
+<rect x="513" y="85" width="66" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="546.0" y="104.44" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">R11</text>
+<text x="356" y="141" fill="#485c68" font-size="15" font-weight="450" text-anchor="start">c1  d0</text>
+<rect x="439" y="120" width="66" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="472.0" y="139.44" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">R12</text>
+<rect x="513" y="120" width="66" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="546.0" y="139.44" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">R13</text>
+<text x="356" y="176" fill="#485c68" font-size="15" font-weight="450" text-anchor="start">c1  d1</text>
+<rect x="439" y="155" width="66" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="472.0" y="174.44" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">R14</text>
+<rect x="513" y="155" width="66" height="28" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="546.0" y="174.44" fill="#485c68" font-size="16" font-weight="650" text-anchor="middle">R15</text>
+<path d="M275 64 L326 64" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="301" y="99" fill="#485c68" font-size="15" font-weight="650" text-anchor="middle">PP</text>
+<text x="320" y="220" fill="#243746" font-size="16" font-weight="650" text-anchor="middle">以 R0 为起点　　TP → R1　　 DP → R2　　 CP → R4　　 PP → R8</text></g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="257" viewBox="0 0 640 257" role="img" aria-labelledby="title desc">
+<title id="title">固定卡数时把并行度从数据副本移给上下文</title>
+<desc id="desc">短序列用 DP128、CP1，长序列用 DP8、CP16，单步两边都是 16777216 个输入位置。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#455c69"/></marker></defs>
+<rect width="640" height="257" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="320" y="25" fill="#243746" font-size="17" font-weight="650" text-anchor="middle">Llama 3 405B · 固定 TP8、PP16 和 16,384 张 GPU</text>
+<rect x="10" y="46" width="292" height="31" rx="5" fill="#dcefe8" stroke="none"/>
+<text x="156" y="66.94" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">短序列</text>
+<rect x="336" y="46" width="292" height="31" rx="5" fill="#e2edf9" stroke="none"/>
+<text x="482" y="66.94" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">长序列</text>
+<rect x="41" y="84" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="350" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="87.1" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="366" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="90.2" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="382" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="93.3" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="398" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="96.4" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="414" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="99.5" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="430" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="102.6" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="446" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="105.7" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="462" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="108.8" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="478" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="111.9" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="494" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="115" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="510" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="118.1" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="526" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="121.2" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="542" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="124.3" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="558" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="127.4" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="574" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<rect x="41" y="130.5" width="77" height="2" rx="0" fill="#15695e" stroke="none"/>
+<rect x="590" y="96" width="14" height="12" rx="1" fill="#e2edf9" stroke="#285888"/>
+<text x="191" y="113" fill="#15695e" font-size="15" font-weight="650" text-anchor="middle">多份独立数据</text>
+<text x="480" y="132" fill="#285888" font-size="15" font-weight="650" text-anchor="middle">多卡分担同一序列</text>
+<path d="M301 104L330 104" stroke="#455c69" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="154" y="162" fill="#243746" font-size="16" font-weight="650" text-anchor="middle">128 份数据副本 × CP1</text>
+<text x="480" y="162" fill="#243746" font-size="16" font-weight="650" text-anchor="middle">8 份数据副本 × CP16</text>
+<text x="154" y="190" fill="#455c69" font-size="15" font-weight="450" text-anchor="middle">2,048 条 × 8,192 位置</text>
+<text x="480" y="190" fill="#455c69" font-size="15" font-weight="450" text-anchor="middle">128 条 × 131,072 位置</text>
+<rect x="121" y="207" width="398" height="33" rx="5" fill="#f9eacb" stroke="none"/>
+<text x="320" y="228.94" fill="#81520d" font-size="16" font-weight="650" text-anchor="middle">每步输入总量相同　16,777,216 token</text>
+</g>
+</svg>

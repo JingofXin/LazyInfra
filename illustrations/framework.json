@@ -41,19 +41,6 @@
     "replaced_by": "topic-7-3-前向释放权重后的反向拼回"
   },
   {
-    "section": "10.3",
-    "heading": "把逻辑组放到物理设备上",
-    "file": "pytorch-distributed-device_mesh.webp",
-    "caption": "沿二维设备网格的一行或一列，可以分别找出两个逻辑通信组。把格内的 rank 对照机器清单，才能判断这组通信是留在节点内，还是要经过机间网卡。",
-    "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/device_mesh.png",
-    "author": "PyTorch Tutorials 贡献者",
-    "license": "BSD 3-Clause",
-    "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
-    "method": "source",
-    "anchor_text": "组成员决定谁和谁通信，主机及网卡映射决定经过哪条链路。按 $p$ 把两级各放一节点，PP 跨机。按 $d$ 把同副本的两级放同一节点，PP 留机内，DP 跨机。",
-    "anchor_id": "fig-1-7-2"
-  },
-  {
     "section": "8.1",
     "heading": "分片词表交叉熵的归约",
     "file": "pytorch-distributed-loss_parallel.webp",

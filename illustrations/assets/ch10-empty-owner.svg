@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="204" viewBox="0 0 640 204" role="img" aria-labelledby="title desc">
+<title id="title">本地没有图像，仍持有图像参数</title>
+<desc id="desc">R0 提供上两行权重给 R2 的图像乘法，随后接回这些行的梯度。R2 自己更新下两行。</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#485c68"/></marker></defs>
+<rect width="640" height="204" fill="#fcfcf9"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="18" y="26" fill="#243746" font-size="20" font-weight="650" text-anchor="start">图像投影左块的分片组</text>
+<text x="20" y="67" fill="#15695e" font-size="21" font-weight="650" text-anchor="start">R0</text>
+<text x="20" y="90" fill="#485c68" font-size="15" font-weight="450" text-anchor="start">纯文本</text>
+<text x="20" y="159" fill="#285888" font-size="21" font-weight="650" text-anchor="start">R2</text>
+<text x="20" y="182" fill="#485c68" font-size="15" font-weight="450" text-anchor="start">有图像</text>
+<rect x="104" y="43" width="130" height="44" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="169.0" y="70.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">持有上两行</text>
+<rect x="104" y="140" width="130" height="44" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="169.0" y="167.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">持有下两行</text>
+<rect x="266" y="43" width="138" height="44" rx="6" fill="#edf1f2" stroke="none"/>
+<text x="335.0" y="70.44" fill="#243746" font-size="16" font-weight="650" text-anchor="middle">本地贡献 0</text>
+<rect x="266" y="140" width="138" height="44" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="335.0" y="167.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">算图像梯度</text>
+<rect x="462" y="43" width="156" height="44" rx="6" fill="#dcefe8" stroke="none"/>
+<text x="540.0" y="70.44" fill="#15695e" font-size="16" font-weight="650" text-anchor="middle">更新上两行</text>
+<rect x="462" y="140" width="156" height="44" rx="6" fill="#e2edf9" stroke="none"/>
+<text x="540.0" y="167.44" fill="#285888" font-size="16" font-weight="650" text-anchor="middle">更新下两行</text>
+<path d="M234 65 H245 V163 H263" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M405 162 H432 V65 H459" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M405 168 L459 168" fill="none" stroke="#485c68" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="168" y="120" fill="#15695e" font-size="15" font-weight="450" text-anchor="middle">上两行参与拼回</text>
+<text x="508" y="119" fill="#285888" font-size="15" font-weight="450" text-anchor="middle">上两行的梯度归位</text></g>
+</svg>
