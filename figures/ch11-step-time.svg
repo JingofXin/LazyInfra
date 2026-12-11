@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="690" viewBox="0 0 1080 690" role="img" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" aria-labelledby="title desc">
+  <title id="title">带宽提升，整步时间会缩短多少？</title>
+  <desc id="desc">理想隔离带宽的串行算例。原步时100毫秒，其中60毫秒不变，40毫秒受显存带宽限制。假设有效带宽按H100的3.35 TB/s到H200的4.8 TB/s同比提高，受限部分缩为27.92毫秒，新步时87.92毫秒，节省12.08毫秒。若存在重叠，需重算关键路径。</desc>
+  <rect x="0" y="0" width="1080" height="690" fill="#F6F8FC" rx="0" />
+  <text x="44" y="60" font-size="34" fill="#14304E" font-weight="700" text-anchor="start">带宽更高，哪一段训练时间能缩短？</text>
+  <text x="44" y="101" font-size="24" fill="#52657C" font-weight="400" text-anchor="start">一次参数更新的教学算例 · 两个区间依次执行</text>
+  <text x="200.0" y="181" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">0</text>
+  <line x1="200.0" y1="198" x2="200.0" y2="465" stroke="#D8E1ED" stroke-width="1.5" stroke-dasharray="4 7" />
+  <text x="360.0" y="181" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">20</text>
+  <line x1="360.0" y1="198" x2="360.0" y2="465" stroke="#D8E1ED" stroke-width="1.5" stroke-dasharray="4 7" />
+  <text x="520.0" y="181" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">40</text>
+  <line x1="520.0" y1="198" x2="520.0" y2="465" stroke="#D8E1ED" stroke-width="1.5" stroke-dasharray="4 7" />
+  <text x="680.0" y="181" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">60</text>
+  <line x1="680.0" y1="198" x2="680.0" y2="465" stroke="#D8E1ED" stroke-width="1.5" stroke-dasharray="4 7" />
+  <text x="840.0" y="181" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">80</text>
+  <line x1="840.0" y1="198" x2="840.0" y2="465" stroke="#D8E1ED" stroke-width="1.5" stroke-dasharray="4 7" />
+  <text x="1000.0" y="181" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">100</text>
+  <line x1="1000.0" y1="198" x2="1000.0" y2="465" stroke="#D8E1ED" stroke-width="1.5" stroke-dasharray="4 7" />
+  <text x="1000" y="148" font-size="21" fill="#52657C" font-weight="400" text-anchor="end">时间 / ms</text>
+  <text x="44" y="262" font-size="28" fill="#14304E" font-weight="700" text-anchor="start">H100</text>
+  <text x="44" y="295" font-size="21" fill="#52657C" font-weight="400" text-anchor="start">3.35 TB/s</text>
+  <rect x="200" y="228" width="480" height="80" fill="#2862D8" rx="0" />
+  <rect x="680" y="228" width="320" height="80" fill="#0D8076" rx="0" />
+  <text x="440" y="277" font-size="25" fill="#FFFFFF" font-weight="600" text-anchor="middle">计算与其他工作 60 ms</text>
+  <text x="840" y="277" font-size="23" fill="#FFFFFF" font-weight="600" text-anchor="middle">访存受限 40 ms</text>
+  <text x="1000" y="215" font-size="24" fill="#14304E" font-weight="600" text-anchor="end">100 ms</text>
+  <text x="44" y="412" font-size="28" fill="#14304E" font-weight="700" text-anchor="start">H200</text>
+  <text x="44" y="445" font-size="21" fill="#52657C" font-weight="400" text-anchor="start">4.8 TB/s</text>
+  <rect x="200" y="378" width="480" height="80" fill="#2862D8" rx="0" />
+  <rect x="680" y="378" width="223.33333333333334" height="80" fill="#0D8076" rx="0" />
+  <text x="440" y="427" font-size="25" fill="#FFFFFF" font-weight="600" text-anchor="middle">计算与其他工作 60 ms</text>
+  <text x="791.6666666666666" y="427" font-size="23" fill="#FFFFFF" font-weight="600" text-anchor="middle">访存受限 27.92 ms</text>
+  <text x="1000" y="365" font-size="24" fill="#14304E" font-weight="600" text-anchor="end">87.92 ms ≈ 88 ms</text>
+  <rect x="903.3333333333334" y="378" width="96.66666666666663" height="80" fill="#FFF0DE" rx="0" />
+  <line x1="903.3333333333334" y1="474" x2="1000" y2="474" stroke="#B85E0F" stroke-width="2" />
+  <line x1="903.3333333333334" y1="468" x2="903.3333333333334" y2="480" stroke="#B85E0F" stroke-width="2" />
+  <line x1="1000" y1="468" x2="1000" y2="480" stroke="#B85E0F" stroke-width="2" />
+  <text x="1000" y="508" font-size="22" fill="#B85E0F" font-weight="600" text-anchor="end">省下 12.08 ms</text>
+  <rect x="44" y="536" width="992" height="126" fill="#FFFFFF" rx="16" />
+  <text x="64" y="575" font-size="24" fill="#14304E" font-weight="600" text-anchor="start">新的步时 = 60 + 40 ÷ (4.8 ÷ 3.35) = 87.92 ms ≈ 88 ms</text>
+  <text x="64" y="610" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">假设有效带宽与标称值同比提高；这是估算，不是实测结果。</text>
+  <text x="64" y="643" font-size="22" fill="#B85E0F" font-weight="400" text-anchor="start">若搬运与通信或计算重叠，应按新的时间线重算关键路径。</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 891" width="1080" height="891" role="img" aria-labelledby="title desc">
+  <title id="title">线程 0 怎样算出 C[0] = 2 + 3</title>
+  <desc id="desc">A、B、C 的示例全局地址分别为 4096、8192、12288。蓝色路径表示普通加载。L1 在所用指令支持时可供数，L2 由多个 SM 共用，缓存未命中时才读取 HBM。蓝线表示数据返回到寄存器，通用计算单元将 2 和 3 相加。绿线表示给同一次加法加上显式复制。数据先到线程块的共享内存，等待复制完成，再由线程 0 读取到寄存器相加。两条路径都向 C[0] 的地址写入 5。</desc>
+  <defs>
+    <marker id="blue-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#377BC4"/>
+    </marker>
+    <marker id="green-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#258C83"/>
+    </marker>
+    <marker id="gray-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#557084"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #18354D; }
+    .heading { font-size: 30px; font-weight: 700; }
+    .label { font-size: 26px; font-weight: 700; }
+    .note { font-size: 23px; }
+    .center { text-anchor: middle; }
+    .blue { fill: #235A93; }
+    .green { fill: #236A62; }
+    .node { stroke-width: 1.6; }
+    .blue-node { fill: #EDF4FC; stroke: #98B6DA; }
+    .green-node { fill: #E9F6F3; stroke: #93BFB3; }
+    .route { fill: none; stroke-width: 3; stroke-linejoin: round; }
+    .load { stroke: #377BC4; marker-end: url(#blue-tip); }
+    .copy { stroke: #258C83; marker-end: url(#green-tip); }
+    .store { stroke: #557084; marker-end: url(#gray-tip); }
+  </style>
+  <rect width="1080" height="891" fill="white"/>
+  <text x="50" y="47" class="heading">同一次向量相加，两种取数方式</text>
+  <rect x="50" y="68" width="980" height="104" rx="12" class="node green-node"/>
+  <text x="76" y="107" class="label">HBM（显存）</text>
+  <text x="1004" y="105" class="note" text-anchor="end">全局地址示例 · 每项 2 B</text>
+  <text y="146" class="note">
+    <tspan x="76">4096 存 A[0] = 2</tspan>
+    <tspan x="368">8192 存 B[0] = 3</tspan>
+    <tspan x="672">12288 留给 C[0]</tspan>
+  </text>
+
+  <rect x="27" y="191" width="1026" height="633" rx="17" fill="#F8FAFC" stroke="#CBD9E4" stroke-width="1.6"/>
+  <text x="145" y="218" class="note">GPU 计算芯片</text>
+  <path d="M535 172V226" class="route store"/>
+  <text x="558" y="214" class="note">L2 未命中时从 HBM 取数</text>
+  <path d="M122 229V174" class="route store" stroke-dasharray="5 5"/>
+  <rect x="108" y="229" width="914" height="69" rx="12" class="node green-node"/>
+  <text x="565" y="258" class="label center">L2 缓存 · 多个 SM 共用</text>
+  <text x="565" y="285" class="note center">命中时从这里取数</text>
+
+  <rect x="101" y="335" width="743" height="389" rx="12" fill="white" stroke="#BCCCDC" stroke-width="1.6"/>
+  <text x="122" y="370" class="label">线程 0 所在的 SM</text>
+  <rect x="868" y="335" width="154" height="80" rx="12" fill="white" stroke="#BCCCDC" stroke-width="1.6"/>
+  <text x="945" y="384" class="label center">其他 SM</text>
+  <path d="M945 298V330" class="route store"/>
+  <path d="M231 298V319H119V464H137" class="route load"/>
+  <path d="M663 298V319H827V464H810" class="route copy"/>
+  <text x="151" y="414" class="label blue">普通加载</text>
+  <text x="504" y="414" class="label green">显式搬运</text>
+
+  <rect x="140" y="430" width="315" height="67" rx="10" class="node blue-node" stroke-dasharray="6 5"/>
+  <text x="297" y="459" class="label center">L1 缓存</text>
+  <text x="297" y="485" class="note center">视加载指令而用</text>
+  <rect x="492" y="430" width="315" height="67" rx="10" class="node green-node"/>
+  <text x="649" y="459" class="label center">线程块的共享内存</text>
+  <text x="649" y="485" class="note center">两个槽位分别放 2 和 3</text>
+  <path d="M297 497V539" class="route load"/>
+  <path d="M649 497V539" class="route copy"/>
+  <text x="666" y="528" class="note green">等复制完成</text>
+
+  <rect x="140" y="544" width="315" height="54" rx="10" class="node blue-node"/>
+  <rect x="492" y="544" width="315" height="54" rx="10" class="node green-node"/>
+  <text x="297" y="579" class="label center">线程寄存器 · 2 和 3</text>
+  <text x="649" y="579" class="label center">线程寄存器 · 2 和 3</text>
+  <path d="M297 599V633" class="route load"/>
+  <path d="M649 599V633" class="route copy"/>
+  <rect x="140" y="638" width="315" height="60" rx="10" class="node blue-node"/>
+  <rect x="492" y="638" width="315" height="60" rx="10" class="node green-node"/>
+  <text x="297" y="676" class="label center">通用计算单元 · 2 + 3 = 5</text>
+  <text x="649" y="676" class="label center">通用计算单元 · 2 + 3 = 5</text>
+
+  <path d="M297 699V750" class="route load"/>
+  <path d="M649 699V750" class="route copy"/>
+  <rect x="227" y="754" width="492" height="49" rx="10" fill="white" stroke="#BBCAD8" stroke-width="1.6"/>
+  <text x="473" y="786" class="label center">写回全局地址 12288，C[0] 得到 5</text>
+  <path d="M227 778H65V268H103" class="route store" stroke-dasharray="6 5"/>
+  <text x="50" y="863" class="note">彩色箭头跟踪数值到达的位置。灰色虚线表示写回路径。</text>
+</svg>
