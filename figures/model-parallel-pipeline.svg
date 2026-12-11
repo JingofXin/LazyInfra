@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 305" role="img" aria-labelledby="title desc">
+  <title id="title">两个阶段、四个微批的同步流水线</title>
+  <desc id="desc">横轴每格是一次计算的时长。两种调度每级都忙八格、空两格，第一级同时保存的激活峰值分别为四份和两份。</desc>
+  <style>
+    text { font: 15px system-ui, sans-serif; fill: #263e36 }
+    .title { font-size: 18px; font-weight: 650 }
+    .cell { text-anchor: middle; font-weight: 600 }
+    .forward { fill: #d7ece2 }
+    .backward { fill: #f7e2bf }
+    .idle { fill: #f0f3f1 }
+    .peak { font-weight: 750; fill: #075d42 }
+  </style>
+  <g transform="translate(12 37)">
+    <text class="title" y="-8">先完成全部前向</text>
+    <g transform="translate(0 0)">
+      <text y="20">第一级</text>
+      <rect x="70" width="37" height="25" rx="3" class="forward"/><text x="88.5" y="18" class="cell">F1</text>
+      <rect x="110" width="37" height="25" rx="3" class="forward"/><text x="128.5" y="18" class="cell">F2</text>
+      <rect x="150" width="37" height="25" rx="3" class="forward"/><text x="168.5" y="18" class="cell">F3</text>
+      <rect x="190" width="37" height="25" rx="3" class="forward"/><text x="208.5" y="18" class="cell">F4</text>
+      <rect x="230" width="37" height="25" rx="3" class="idle"/><text x="248.5" y="18" class="cell">·</text>
+      <rect x="270" width="37" height="25" rx="3" class="idle"/><text x="288.5" y="18" class="cell">·</text>
+      <rect x="310" width="37" height="25" rx="3" class="backward"/><text x="328.5" y="18" class="cell">B4</text>
+      <rect x="350" width="37" height="25" rx="3" class="backward"/><text x="368.5" y="18" class="cell">B3</text>
+      <rect x="390" width="37" height="25" rx="3" class="backward"/><text x="408.5" y="18" class="cell">B2</text>
+      <rect x="430" width="37" height="25" rx="3" class="backward"/><text x="448.5" y="18" class="cell">B1</text>
+    </g>
+    <g transform="translate(0 30)">
+      <text y="20">第二级</text>
+      <rect x="70" width="37" height="25" rx="3" class="idle"/><text x="88.5" y="18" class="cell">·</text>
+      <rect x="110" width="37" height="25" rx="3" class="forward"/><text x="128.5" y="18" class="cell">F1</text>
+      <rect x="150" width="37" height="25" rx="3" class="forward"/><text x="168.5" y="18" class="cell">F2</text>
+      <rect x="190" width="37" height="25" rx="3" class="forward"/><text x="208.5" y="18" class="cell">F3</text>
+      <rect x="230" width="37" height="25" rx="3" class="forward"/><text x="248.5" y="18" class="cell">F4</text>
+      <rect x="270" width="37" height="25" rx="3" class="backward"/><text x="288.5" y="18" class="cell">B4</text>
+      <rect x="310" width="37" height="25" rx="3" class="backward"/><text x="328.5" y="18" class="cell">B3</text>
+      <rect x="350" width="37" height="25" rx="3" class="backward"/><text x="368.5" y="18" class="cell">B2</text>
+      <rect x="390" width="37" height="25" rx="3" class="backward"/><text x="408.5" y="18" class="cell">B1</text>
+      <rect x="430" width="37" height="25" rx="3" class="idle"/><text x="448.5" y="18" class="cell">·</text>
+    </g>
+    <text y="79">一级留存</text>
+    <text x="88.5" y="79" class="cell">1</text>
+    <text x="128.5" y="79" class="cell">2</text>
+    <text x="168.5" y="79" class="cell">3</text>
+    <text x="208.5" y="79" class="cell peak">4</text>
+    <text x="248.5" y="79" class="cell peak">4</text>
+    <text x="288.5" y="79" class="cell peak">4</text>
+    <text x="328.5" y="79" class="cell">3</text>
+    <text x="368.5" y="79" class="cell">2</text>
+    <text x="408.5" y="79" class="cell">1</text>
+    <text x="448.5" y="79" class="cell">0</text>
+  </g>
+  <g transform="translate(12 177)">
+    <text class="title" y="-8">稳态交替前向、反向（1F1B）</text>
+    <g transform="translate(0 0)">
+      <text y="20">第一级</text>
+      <rect x="70" width="37" height="25" rx="3" class="forward"/><text x="88.5" y="18" class="cell">F1</text>
+      <rect x="110" width="37" height="25" rx="3" class="forward"/><text x="128.5" y="18" class="cell">F2</text>
+      <rect x="150" width="37" height="25" rx="3" class="idle"/><text x="168.5" y="18" class="cell">·</text>
+      <rect x="190" width="37" height="25" rx="3" class="backward"/><text x="208.5" y="18" class="cell">B1</text>
+      <rect x="230" width="37" height="25" rx="3" class="forward"/><text x="248.5" y="18" class="cell">F3</text>
+      <rect x="270" width="37" height="25" rx="3" class="backward"/><text x="288.5" y="18" class="cell">B2</text>
+      <rect x="310" width="37" height="25" rx="3" class="forward"/><text x="328.5" y="18" class="cell">F4</text>
+      <rect x="350" width="37" height="25" rx="3" class="backward"/><text x="368.5" y="18" class="cell">B3</text>
+      <rect x="390" width="37" height="25" rx="3" class="idle"/><text x="408.5" y="18" class="cell">·</text>
+      <rect x="430" width="37" height="25" rx="3" class="backward"/><text x="448.5" y="18" class="cell">B4</text>
+    </g>
+    <g transform="translate(0 30)">
+      <text y="20">第二级</text>
+      <rect x="70" width="37" height="25" rx="3" class="idle"/><text x="88.5" y="18" class="cell">·</text>
+      <rect x="110" width="37" height="25" rx="3" class="forward"/><text x="128.5" y="18" class="cell">F1</text>
+      <rect x="150" width="37" height="25" rx="3" class="backward"/><text x="168.5" y="18" class="cell">B1</text>
+      <rect x="190" width="37" height="25" rx="3" class="forward"/><text x="208.5" y="18" class="cell">F2</text>
+      <rect x="230" width="37" height="25" rx="3" class="backward"/><text x="248.5" y="18" class="cell">B2</text>
+      <rect x="270" width="37" height="25" rx="3" class="forward"/><text x="288.5" y="18" class="cell">F3</text>
+      <rect x="310" width="37" height="25" rx="3" class="backward"/><text x="328.5" y="18" class="cell">B3</text>
+      <rect x="350" width="37" height="25" rx="3" class="forward"/><text x="368.5" y="18" class="cell">F4</text>
+      <rect x="390" width="37" height="25" rx="3" class="backward"/><text x="408.5" y="18" class="cell">B4</text>
+      <rect x="430" width="37" height="25" rx="3" class="idle"/><text x="448.5" y="18" class="cell">·</text>
+    </g>
+    <text y="79">一级留存</text>
+    <text x="88.5" y="79" class="cell">1</text>
+    <text x="128.5" y="79" class="cell peak">2</text>
+    <text x="168.5" y="79" class="cell peak">2</text>
+    <text x="208.5" y="79" class="cell">1</text>
+    <text x="248.5" y="79" class="cell peak">2</text>
+    <text x="288.5" y="79" class="cell">1</text>
+    <text x="328.5" y="79" class="cell peak">2</text>
+    <text x="368.5" y="79" class="cell">1</text>
+    <text x="408.5" y="79" class="cell">1</text>
+    <text x="448.5" y="79" class="cell">0</text>
+  </g>
+  <text x="12" y="289">绿色 F 为前向，金色 B 为反向，灰色为等待。</text>
+</svg>

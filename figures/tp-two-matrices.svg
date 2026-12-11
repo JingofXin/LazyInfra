@@ -1,85 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 590" role="img"><title>两个连续投影的张量并行</title><desc>绿色为卡零，金色为卡一。第一权重沿列分片；第二权重沿行分片，两个完整宽度的部分和需要相加。</desc><style>text{font:20px system-ui,sans-serif;fill:#183c35}.cap{font-weight:700}.n{text-anchor:middle;font:22px system-ui,sans-serif}.small{font-size:17px}</style><defs><marker id="arrow" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6" fill="#507467"/></marker></defs><rect width="100%" height="100%" fill="#f7faf7"/>
-<text x="24" y="35" class="cap">两个连续投影 · 每行一个 token</text>
-<text x="24" y="72" class="">第一步　两卡各持有 W 的一列、完整的 X。</text>
-<text x="38" y="110" class="cap">X</text>
-<text x="194" y="110" class="cap">W</text>
-<text x="398" y="110" class="cap">H = XW</text>
-<rect x="38" y="124" width="45" height="39" fill="#e5e9eb" stroke="#697e74"/>
-<text x="60" y="151" class="n">1</text>
-<rect x="83" y="124" width="45" height="39" fill="#e5e9eb" stroke="#697e74"/>
-<text x="105" y="151" class="n">2</text>
-<rect x="38" y="163" width="45" height="39" fill="#e5e9eb" stroke="#697e74"/>
-<text x="60" y="190" class="n">3</text>
-<rect x="83" y="163" width="45" height="39" fill="#e5e9eb" stroke="#697e74"/>
-<text x="105" y="190" class="n">4</text>
-<rect x="194" y="124" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="216" y="151" class="n">1</text>
-<rect x="239" y="124" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="261" y="151" class="n">0</text>
-<rect x="194" y="163" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="216" y="190" class="n">0</text>
-<rect x="239" y="163" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="261" y="190" class="n">1</text>
-<rect x="398" y="124" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="420" y="151" class="n">1</text>
-<rect x="443" y="124" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="465" y="151" class="n">2</text>
-<rect x="398" y="163" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="420" y="190" class="n">3</text>
-<rect x="443" y="163" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="465" y="190" class="n">4</text>
-<text x="154" y="169" class="">×</text>
-<path d="M304 163 H373" stroke="#507467" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-<text x="24" y="244" class="cap">第二步　各卡的 H 分量乘对应的 V 行。</text>
-<rect x="41" y="279" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="63" y="306" class="n">1</text>
-<rect x="41" y="318" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="63" y="345" class="n">3</text>
-<rect x="131" y="295" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="153" y="322" class="n">1</text>
-<rect x="176" y="295" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="198" y="322" class="n">2</text>
-<rect x="398" y="279" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="420" y="306" class="n">1</text>
-<rect x="443" y="279" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="465" y="306" class="n">2</text>
-<rect x="398" y="318" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="420" y="345" class="n">3</text>
-<rect x="443" y="318" width="45" height="39" fill="#bce6d0" stroke="#697e74"/>
-<text x="465" y="345" class="n">6</text>
-<text x="95" y="324" class="">×</text>
-<text x="24" y="268" class="small">卡 0</text>
-<text x="398" y="268" class="small">partial 0</text>
-<path d="M250 318 H373" stroke="#507467" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-<rect x="41" y="400" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="63" y="427" class="n">2</text>
-<rect x="41" y="439" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="63" y="466" class="n">4</text>
-<rect x="131" y="416" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="153" y="443" class="n">3</text>
-<rect x="176" y="416" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="198" y="443" class="n">4</text>
-<rect x="398" y="400" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="420" y="427" class="n">6</text>
-<rect x="443" y="400" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="465" y="427" class="n">8</text>
-<rect x="398" y="439" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="420" y="466" class="n">12</text>
-<rect x="443" y="439" width="45" height="39" fill="#f2dbab" stroke="#697e74"/>
-<text x="465" y="466" class="n">16</text>
-<text x="95" y="445" class="">×</text>
-<text x="24" y="389" class="small">卡 1</text>
-<text x="398" y="389" class="small">partial 1</text>
-<path d="M250 439 H373" stroke="#507467" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-<text x="24" y="520" class="cap">第三步　逐坐标求和</text>
-<text x="24" y="553" class="small">两卡 AllReduce 后各持有同一结果。</text>
-<rect x="398" y="502" width="45" height="39" fill="#e5e9eb" stroke="#697e74"/>
-<text x="420" y="529" class="n">7</text>
-<rect x="443" y="502" width="45" height="39" fill="#e5e9eb" stroke="#697e74"/>
-<text x="465" y="529" class="n">10</text>
-<rect x="398" y="541" width="45" height="39" fill="#e5e9eb" stroke="#697e74"/>
-<text x="420" y="568" class="n">15</text>
-<rect x="443" y="541" width="45" height="39" fill="#e5e9eb" stroke="#697e74"/>
-<text x="465" y="568" class="n">22</text>
-<text x="398" y="496" class="small">reduced</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="516" height="176" viewBox="0 0 516 176" role="img" aria-labelledby="title desc">
+  <title id="title">前馈网络中一直留在原卡的中间通道</title>
+  <desc id="desc">两卡各读同一行输入。每张卡分别按相同的列分割门控和特征上投影，就地处理对应通道。下投影行块与通道对齐，返回的部分和 p0、p1 在最右端求和。</desc>
+  <style>
+    text { font: 17px system-ui, "PingFang SC", sans-serif; fill: #223d34; text-anchor: middle }
+    .title { font-weight: 650 } .note { font-size: 15px } .digit { font-variant-numeric: tabular-nums }
+    .a { fill: #b6dcca } .b { fill: #f3d69e } .both { fill: #e0e5df }
+    .other { fill: none; stroke: #c5cfc7; stroke-dasharray: 2 2 }
+    .rule { stroke: #c5cfc7; fill: none } .arrow { fill: none; stroke: #677f71; stroke-width: 1.7; marker-end: url(#end) }
+  </style>
+  <defs><marker id="end" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5" fill="#677f71"/></marker></defs>
+  <text x="137" y="21" class="title">两支上投影</text>
+  <text x="257" y="21" class="title">本地门控</text>
+  <text x="365" y="21" class="title">下投影</text>
+  <text x="470" y="21" class="title">求和</text>
+  <text x="28" y="62" class="title">卡 0</text>
+  <rect x="57" y="43" width="27" height="26" rx="2" class="both"/>
+  <text x="70.5" y="62" class="digit">x</text>
+  <path d="M88 56h17" class="arrow"/>
+  <rect x="112" y="43" width="21" height="25" rx="2" class="other"/>
+  <rect x="112" y="43" width="10" height="25" rx="2" class="a"/>
+  <path d="M122.5 43v25" class="rule"/>
+  <rect x="137" y="43" width="21" height="25" rx="2" class="other"/>
+  <rect x="137" y="43" width="10" height="25" rx="2" class="a"/>
+  <path d="M147.5 43v25" class="rule"/>
+  <path d="M163 56h25" class="arrow"/>
+  <rect x="196" y="43" width="118" height="26" rx="2" class="a"/>
+  <text x="255" y="62" class="note">前 7,168 通道</text>
+  <path d="M318 56h22" class="arrow"/>
+  <rect x="349" y="41" width="32" height="31" rx="2" class="other"/>
+  <rect x="349" y="41" width="32" height="15" rx="2" class="a"/>
+  <path d="M386 56h17" class="arrow"/>
+  <rect x="409" y="43" width="28" height="26" rx="2" class="a"/>
+  <text x="423" y="62" class="digit">p₀</text>
+  <path d="M439 56h8L464 80" class="arrow"/>
+  <text x="28" y="120" class="title">卡 1</text>
+  <rect x="57" y="101" width="27" height="26" rx="2" class="both"/>
+  <text x="70.5" y="120" class="digit">x</text>
+  <path d="M88 114h17" class="arrow"/>
+  <rect x="112" y="101" width="21" height="25" rx="2" class="other"/>
+  <rect x="123" y="101" width="10" height="25" rx="2" class="b"/>
+  <path d="M122.5 101v25" class="rule"/>
+  <rect x="137" y="101" width="21" height="25" rx="2" class="other"/>
+  <rect x="148" y="101" width="10" height="25" rx="2" class="b"/>
+  <path d="M147.5 101v25" class="rule"/>
+  <path d="M163 114h25" class="arrow"/>
+  <rect x="196" y="101" width="118" height="26" rx="2" class="b"/>
+  <text x="255" y="120" class="note">后 7,168 通道</text>
+  <path d="M318 114h22" class="arrow"/>
+  <rect x="349" y="99" width="32" height="31" rx="2" class="other"/>
+  <rect x="349" y="115" width="32" height="15" rx="2" class="b"/>
+  <path d="M386 114h17" class="arrow"/>
+  <rect x="409" y="101" width="28" height="26" rx="2" class="b"/>
+  <text x="423" y="120" class="digit">p₁</text>
+  <path d="M439 114h8L464 86" class="arrow"/>
+  <rect x="466" y="69" width="39" height="30" rx="2" class="both"/>
+  <text x="485" y="91" class="title">Σ</text>
+  <path d="M167 146H381" class="rule"/>
+  <text x="275" y="166" class="note">中间通道始终留在本卡</text>
 </svg>
