@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 395" width="1080" height="395" role="img" aria-labelledby="title desc">
+  <title id="title">矩阵乘沿K分块的累加和复用</title>
+  <desc id="desc">A为二乘六，B为六乘二，输出二乘二。沿K每次处理两个数，三轮相乘累加才能覆盖全部K。较大BF16示例展示输入流量与浮点运算量。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="395" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">tile 是一块输出的责任区，K 分段后仍要全部加完</text>
+  <text x="40" y="98" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">例：A[2,6] × B[6,2] → C[2,2]；每轮取 Bₖ = 2，共三轮。</text>
+  <text x="40" y="161" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#18354D" text-anchor="start">A：两行、六列</text>
+  <rect x="40" y="181" width="60" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="70.0" y="212" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">1</text>
+  <rect x="100" y="181" width="60" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="130.0" y="212" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">2</text>
+  <rect x="160" y="181" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="190.0" y="212" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">3</text>
+  <rect x="220" y="181" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="250.0" y="212" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">4</text>
+  <rect x="280" y="181" width="60" height="46" rx="0" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="310.0" y="212" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">5</text>
+  <rect x="340" y="181" width="60" height="46" rx="0" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="370.0" y="212" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">6</text>
+  <rect x="40" y="227" width="60" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="70.0" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">7</text>
+  <rect x="100" y="227" width="60" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="130.0" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">8</text>
+  <rect x="160" y="227" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="190.0" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">9</text>
+  <rect x="220" y="227" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="250.0" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">10</text>
+  <rect x="280" y="227" width="60" height="46" rx="0" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="310.0" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">11</text>
+  <rect x="340" y="227" width="60" height="46" rx="0" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="370.0" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">12</text>
+  <text x="455" y="160" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#18354D" text-anchor="start">B：六行、两列</text>
+  <rect x="475" y="181" width="60" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="505.0" y="212" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">1</text>
+  <rect x="535" y="181" width="60" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="565.0" y="212" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">0</text>
+  <rect x="475" y="227" width="60" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="505.0" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">0</text>
+  <rect x="535" y="227" width="60" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="565.0" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">1</text>
+  <rect x="475" y="273" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="505.0" y="304" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">1</text>
+  <rect x="535" y="273" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="565.0" y="304" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">0</text>
+  <rect x="475" y="319" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="505.0" y="350" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">0</text>
+  <rect x="535" y="319" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="565.0" y="350" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">1</text>
+  <rect x="475" y="365" width="60" height="46" rx="0" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="505.0" y="396" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">1</text>
+  <rect x="535" y="365" width="60" height="46" rx="0" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="565.0" y="396" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">0</text>
+  <rect x="475" y="411" width="60" height="46" rx="0" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="505.0" y="442" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">0</text>
+  <rect x="535" y="411" width="60" height="46" rx="0" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="565.0" y="442" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">1</text>
+  <text x="760" y="161" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#18354D" text-anchor="start">C：两行、两列</text>
+  <rect x="790" y="181" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="820.0" y="212" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">9</text>
+  <rect x="850" y="181" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="880.0" y="212" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">12</text>
+  <rect x="790" y="227" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="820.0" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">27</text>
+  <rect x="850" y="227" width="60" height="46" rx="0" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="880.0" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">30</text>
+  <text x="420" y="241" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="400" fill="#18354D" text-anchor="start">×</text>
+  <line x1="630" y1="228" x2="746" y2="228" stroke="#377BC4" stroke-width="2.5" fill="none" marker-end="url(#arrow-blue)" />
+  <text x="40" y="328" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">三种颜色标出第 0、1、2 块。</text>
+  <text x="690" y="346" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">C = A₀B₀ + A₁B₁ + A₂B₂</text>
+</svg>

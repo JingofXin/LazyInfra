@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1000" width="1080" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">全局sector覆盖与共享bank映射</title>
+  <desc id="desc">三十二个lane读取连续FP32数据，对齐时覆盖四个三十二字节sector，偏移四字节后覆盖五个。共享内存列读取采用跨度三十二时bank冲突，跨度三十三或异或重排可分散bank。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="1000" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">两种地址问题：global 数 sector，shared 看 bank</text>
+  <text x="40" y="98" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">示例：32 个 lane 各读一个 FP32；sector = 32 B，共享 bank 按 4 B 字映射。</text>
+  <rect x="40" y="133" width="1000" height="330" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="171" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">全局访存：连续读取 128 B，还要看起点是否对齐</text>
+  <text x="60" y="249" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#304D63" text-anchor="start">地址 0…124</text>
+  <rect x="270" y="226" width="114" height="39" rx="0" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="270" y="226" width="114" height="39" rx="0" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="327" y="294" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="middle">0–31</text>
+  <rect x="390" y="226" width="114" height="39" rx="0" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="390" y="226" width="114" height="39" rx="0" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="447" y="294" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="middle">32–63</text>
+  <rect x="510" y="226" width="114" height="39" rx="0" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="510" y="226" width="114" height="39" rx="0" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="567" y="294" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="middle">64–95</text>
+  <rect x="630" y="226" width="114" height="39" rx="0" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="630" y="226" width="114" height="39" rx="0" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="687" y="294" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="middle">96–127</text>
+  <rect x="750" y="226" width="114" height="39" rx="0" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="807" y="294" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="middle">128–159</text>
+  <text x="900" y="251" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#258C83" text-anchor="start">4 sectors</text>
+  <text x="60" y="354" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#304D63" text-anchor="start">地址 4…128</text>
+  <rect x="270" y="331" width="114" height="39" rx="0" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="284.25" y="331" width="99.75" height="39" rx="0" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="327" y="399" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="middle">0–31</text>
+  <rect x="390" y="331" width="114" height="39" rx="0" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="390" y="331" width="114" height="39" rx="0" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="447" y="399" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="middle">32–63</text>
+  <rect x="510" y="331" width="114" height="39" rx="0" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="510" y="331" width="114" height="39" rx="0" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="567" y="399" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="middle">64–95</text>
+  <rect x="630" y="331" width="114" height="39" rx="0" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="630" y="331" width="114" height="39" rx="0" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="687" y="399" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="middle">96–127</text>
+  <rect x="750" y="331" width="114" height="39" rx="0" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="750" y="331" width="14.25" height="39" rx="0" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="807" y="399" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="middle">128–159</text>
+  <text x="900" y="356" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#377BC4" text-anchor="start">5 sectors</text>
+  <text x="60" y="440" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">上行：128/128 = 100%；下行：128/160 = 80%。阴影是实际请求的字节。</text>
+  <rect x="40" y="495" width="1000" height="402" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="533" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">共享内存：固定读第 c = 3 列，查看不同 lane 落在哪个 bank</text>
+  <text x="60" y="584" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="start">布局</text>
+  <text x="470" y="584" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="start">lane 0</text>
+  <text x="605" y="584" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="start">lane 1</text>
+  <text x="740" y="584" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="start">lane 2</text>
+  <text x="875" y="584" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="start">lane 3</text>
+  <text x="60" y="636" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">跨度 32：bank = (32r+3)%32</text>
+  <rect x="462" y="607" width="105" height="43" rx="7" fill="#FFF5E6" stroke="#B26B16" stroke-width="1.5" />
+  <text x="514" y="637" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#B26B16" text-anchor="middle">3</text>
+  <rect x="597" y="607" width="105" height="43" rx="7" fill="#FFF5E6" stroke="#B26B16" stroke-width="1.5" />
+  <text x="649" y="637" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#B26B16" text-anchor="middle">3</text>
+  <rect x="732" y="607" width="105" height="43" rx="7" fill="#FFF5E6" stroke="#B26B16" stroke-width="1.5" />
+  <text x="784" y="637" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#B26B16" text-anchor="middle">3</text>
+  <rect x="867" y="607" width="105" height="43" rx="7" fill="#FFF5E6" stroke="#B26B16" stroke-width="1.5" />
+  <text x="919" y="637" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#B26B16" text-anchor="middle">3</text>
+  <text x="60" y="712" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">跨度 33：bank = (33r+3)%32</text>
+  <rect x="462" y="683" width="105" height="43" rx="7" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="514" y="713" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#258C83" text-anchor="middle">3</text>
+  <rect x="597" y="683" width="105" height="43" rx="7" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="649" y="713" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#258C83" text-anchor="middle">4</text>
+  <rect x="732" y="683" width="105" height="43" rx="7" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="784" y="713" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#258C83" text-anchor="middle">5</text>
+  <rect x="867" y="683" width="105" height="43" rx="7" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="919" y="713" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#258C83" text-anchor="middle">6</text>
+  <text x="60" y="788" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">XOR：bank = 3 XOR r</text>
+  <rect x="462" y="759" width="105" height="43" rx="7" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="514" y="789" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#377BC4" text-anchor="middle">3</text>
+  <rect x="597" y="759" width="105" height="43" rx="7" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="649" y="789" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#377BC4" text-anchor="middle">2</text>
+  <rect x="732" y="759" width="105" height="43" rx="7" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="784" y="789" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#377BC4" text-anchor="middle">1</text>
+  <rect x="867" y="759" width="105" height="43" rx="7" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="919" y="789" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#377BC4" text-anchor="middle">0</text>
+  <text x="60" y="859" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">跨度 32：不同字挤进同一 bank；Padding 与 XOR 将这些请求分散。</text>
+  <text x="40" y="948" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#557084" text-anchor="start">同一个字被多 lane 读取可广播；真实 MMA/TMA 布局还需满足具体指令约束。</text>
+</svg>
