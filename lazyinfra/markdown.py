@@ -9,19 +9,29 @@ from mistune import BlockState
 from .catalog import site_links
 
 
-DIAGRAMS = re.compile(r"^:::(flow|bars|schedule|pipeline|ring|scale|curve) ([^\n]+)\n(.*?)^:::$", re.M | re.S)
+DIAGRAMS = re.compile(r"^:::(flow|bars|schedule|pipeline|ring|scale|curve|fold) ([^\n]+)\n(.*?)^:::$", re.M | re.S)
 INTERACTIVE_DIAGRAMS = {"pipeline", "ring", "scale", "curve"}
 
 INLINE_DIAGRAM = re.compile(
     r'<p>(<a href="([\w-]+)\.svg"><img src="\2\.svg" alt="([^"]*)"\s*/?></a>)</p>'
     r'(?:\s*<p><em>(图 \d+-\d+[a-z]?　[^<\n]+)</em></p>)?'
 )
+CAPTIONED_FIGURE = re.compile(
+    r'<p>(<a href="([^"]+)"><img src="\2" alt="[^"]*"\s*/?></a>)</p>\n'
+    r'<p>(<strong>[^<]*图\s*[^<]*</strong>.*?)</p>'
+)
 
 
 def inline_diagram(match):
     image, name, alt, caption = match.groups()
     return (f'<figure class="inline-diagram" id="diagram-{name}">{image}'
-            f'<figcaption>{caption or alt}</figcaption></figure>')
+            f'<figcaption>{caption or alt}<small><a class="plate-zoom" href="{name}.svg" target="_blank" '
+            f'rel="noopener" aria-label="查看插图大图，在新标签页打开">查看大图</a></small></figcaption></figure>')
+
+
+def captioned_figure(match):
+    image, _, caption = match.groups()
+    return f'<figure class="inline-diagram">{image}<figcaption>{caption}</figcaption></figure>'
 
 
 class PlainText(HTMLParser):
@@ -68,6 +78,9 @@ class MarkdownRenderer:
         caption = f"<figcaption>{self.diagram_label(title)}</figcaption>"
         raw_title = title
         title = escape(title)
+        if kind == "fold":
+            return (f'<details class="step-notes"><summary>{self.diagram_label(raw_title)}</summary>'
+                    f'{self.prose(raw.strip())}</details>')
         if kind == "flow":
             cells = []
             for step in raw.strip().split(" > "):
@@ -157,6 +170,8 @@ class MarkdownRenderer:
 
     def prose(self, markdown):
         html = INLINE_DIAGRAM.sub(inline_diagram, site_links(self.parser(markdown), self.source_links))
+        html = CAPTIONED_FIGURE.sub(captioned_figure, html)
+        html = re.sub(r"<p>&lt;small&gt;(.*?)&lt;/small&gt;</p>", r"<p><small>\1</small></p>", html)
         # Allow only empty, named bookmark spans; other raw HTML remains escaped.
         html = re.sub(
             r'<p>&lt;span id=&quot;([a-z][\w-]*)&quot;&gt;&lt;/span&gt;</p>',

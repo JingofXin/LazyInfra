@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 675" width="1080" height="675" role="img" aria-labelledby="title desc">
+  <title id="title">线性层前向和两条反向路径</title>
+  <desc id="desc">两个token共享权重列五、六，输出十七和三十九；上游梯度二、三分别返回输入梯度，同时累加成权重梯度十一、十六。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="675" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">同一张权重表被重复使用，参数梯度就要相加</text>
+  <rect x="40" y="127" width="1000" height="215" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="165" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">前向：每行单独计算 Y = XW + b</text>
+  <text x="78" y="202" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">X</text>
+  <rect x="115" y="183" width="58" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="144.0" y="214" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">1</text>
+  <rect x="173" y="183" width="58" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="202.0" y="214" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">2</text>
+  <rect x="115" y="229" width="58" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="144.0" y="260" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">3</text>
+  <rect x="173" y="229" width="58" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="202.0" y="260" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">4</text>
+  <text x="285" y="244" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="400" fill="#18354D" text-anchor="start">×</text>
+  <text x="340" y="202" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">W</text>
+  <rect x="385" y="183" width="58" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="414.0" y="214" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">5</text>
+  <rect x="385" y="229" width="58" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="414.0" y="260" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">6</text>
+  <line x1="490" y1="232" x2="622" y2="232" stroke="#258C83" stroke-width="2.5" fill="none" marker-end="url(#arrow-teal)" />
+  <text x="654" y="202" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">Y</text>
+  <rect x="700" y="183" width="70" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="735.0" y="214" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">17</text>
+  <rect x="700" y="229" width="70" height="46" rx="0" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="735.0" y="260" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">39</text>
+  <text x="807" y="218" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="start">两行读同一个 W</text>
+  <text x="807" y="253" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="start">得到两个独立输出</text>
+  <text x="78" y="315" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">Y₀ = 1×5 + 2×6 = 17        Y₁ = 3×5 + 4×6 = 39</text>
+  <rect x="40" y="368" width="480" height="274" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="406" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">输入梯度：分别返回每一行</text>
+  <text x="62" y="450" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">上游 G = [2, 3]ᵀ</text>
+  <text x="62" y="495" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">第 0 行：2 × [5,6] = [10,12]</text>
+  <text x="62" y="540" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">第 1 行：3 × [5,6] = [15,18]</text>
+  <text x="62" y="601" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#377BC4" text-anchor="start">dX = GWᵀ，需要 G 与原权重 W</text>
+  <rect x="540" y="368" width="500" height="274" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="560" y="406" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">参数梯度：把两行贡献相加</text>
+  <text x="562" y="450" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">第 0 行贡献：[1,2]ᵀ × 2 = [2,4]ᵀ</text>
+  <text x="562" y="495" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">第 1 行贡献：[3,4]ᵀ × 3 = [9,12]ᵀ</text>
+  <text x="562" y="540" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">相加得 dW = [11,16]ᵀ；db = 5</text>
+  <text x="562" y="601" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#258C83" text-anchor="start">dW = XᵀG，需要 G 与前向输入 X</text>
+</svg>

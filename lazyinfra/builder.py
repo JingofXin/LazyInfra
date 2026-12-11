@@ -43,12 +43,10 @@ def build_site(root, destination):
 
     # Finish rendering before changing the files used by the current preview.
     destination.mkdir(exist_ok=True)
-    # Keep direct links to the previously published illustration working.
-    legacy_plate = root / "illustrations" / "assets" / "core-gen-0-1-1.webp"
-    illustrations.install(destination, (legacy_plate,))
+    illustrations.install(destination, catalog.legacy_plates)
     for folder in ("figures", "labs"):
         for asset in (root / folder).iterdir():
-            if asset.suffix in {".svg", ".webp", ".py", ".csv"}:
+            if asset.suffix in {".svg", ".webp", ".py", ".csv", ".cu"}:
                 copy_asset(asset, output_path(destination, asset.name))
     nojekyll = output_path(destination, ".nojekyll")
     if not nojekyll.is_file():

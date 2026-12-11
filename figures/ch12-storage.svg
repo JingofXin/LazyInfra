@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">视图引用与独立副本的存储寿命</title>
+  <desc id="desc">左侧保存四KiB视图仍引用八MiB底层分配。右侧复制四KiB后，如果原分配没有其他引用，才可释放八MiB。复制瞬间两块共存。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="520" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">小张量不一定只留住小块显存</text>
+  <rect x="40" y="135" width="480" height="365" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="173" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">方案 A：为反向保存 view</text>
+  <rect x="540" y="135" width="500" height="365" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="560" y="173" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">方案 B：复制所需的 4 KiB</text>
+  <rect x="60" y="220" width="440" height="94" rx="14" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="78" y="253" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">原底层分配：8 MiB</text>
+  <rect x="384" y="263" width="96" height="40" rx="6" fill="#FFF5E6" stroke="#DBB484" stroke-width="1.5" />
+  <text x="432" y="290" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#B26B16" text-anchor="middle">4 KiB</text>
+  <rect x="560" y="220" width="440" height="94" rx="14" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="578" y="253" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">原底层分配：8 MiB</text>
+  <rect x="884" y="263" width="96" height="40" rx="6" fill="#FFF5E6" stroke="#DBB484" stroke-width="1.5" />
+  <text x="932" y="290" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#B26B16" text-anchor="middle">4 KiB</text>
+  <path d="M 432 313 L 432 355 L 280 355 L 280 392" stroke="#377BC4" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <path d="M 932 313 L 932 355 L 790 355 L 790 392" stroke="#258C83" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#arrow-teal)" />
+  <rect x="80" y="398" width="400" height="76" rx="14" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="580" y="398" width="420" height="76" rx="14" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="280" y="430" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="middle">保存 view：继续引用 8 MiB</text>
+  <text x="280" y="459" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">直到最后一个引用被释放</text>
+  <text x="790" y="430" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#258C83" text-anchor="middle">保存独立的 4 KiB 副本</text>
+  <text x="790" y="459" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">原块无其他引用时即可释放</text>
+</svg>

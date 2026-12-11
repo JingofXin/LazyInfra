@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" width="1080" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">同样搬 24 字节，逐项加法和矩阵乘各算多少</title>
+  <desc id="desc">输入都是 A 的 2、3、4、5 与 B 的 3、1、2、4。每个 BF16 数占 2 字节。左边逐项相加得到 5、4、6、9，计算量 4 FLOP。右边将相同输入各排成两行两列，矩阵乘得到第一行 12、14，第二行 22、24。A 的第一行 2、3 留在片上，用于算 12 和 14。四个结果各需两次乘加，按每次 2 FLOP 计共 16 FLOP。两边都读 8 个数、写 4 个数，共 24 字节。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #18354D; }
+    .title { font-size: 33px; font-weight: 700; }
+    .heading { font-size: 29px; font-weight: 700; }
+    .body { font-size: 25px; }
+    .result { font-size: 29px; font-weight: 700; }
+    .center { text-anchor: middle; }
+    .blue { fill: #235A93; font-weight: 700; }
+    .green { fill: #236A62; font-weight: 700; }
+    .frame { fill: none; stroke: #557084; stroke-width: 2.4; stroke-linejoin: round; }
+  </style>
+  <rect width="1080" height="720" fill="white"/>
+  <text x="41" y="50" class="title">同样搬 24 字节，两种算法各能做多少运算？</text>
+  <text x="41" y="93" class="body">两份输入各读一次，结果写一次。每个 BF16 数占 2 字节。</text>
+
+  <rect x="41" y="123" width="484" height="463" rx="15" fill="#F8FAFE" stroke="#C6D8E7" stroke-width="1.6"/>
+  <rect x="555" y="123" width="484" height="463" rx="15" fill="#F6FAF8" stroke="#C2DCD6" stroke-width="1.6"/>
+  <text x="283" y="174" class="heading blue center">向量逐项相加</text>
+  <text x="797" y="174" class="heading green center">排成 2×2 矩阵相乘</text>
+  <text x="283" y="222" class="body center">A = [<tspan class="blue">2</tspan>, 3, 4, 5]</text>
+  <text x="283" y="268" class="body center">B = [3, 1, 2, 4]</text>
+  <g class="body center">
+    <text x="640" y="247">A =</text>
+    <text x="822" y="247">B =</text>
+    <path d="M697 200h-12v75h12M772 200h12v75h-12M879 200h-12v75h12M954 200h12v75h-12" class="frame"/>
+    <rect x="693" y="204" width="83" height="32" rx="5" fill="#DCEAFB"/>
+    <text y="230"><tspan x="710" class="blue">2</tspan><tspan x="757" class="blue">3</tspan><tspan x="895">3</tspan><tspan x="942">1</tspan></text>
+    <text y="266"><tspan x="710">4</tspan><tspan x="757">5</tspan><tspan x="895">2</tspan><tspan x="942">4</tspan></text>
+  </g>
+
+  <path d="M66 298H500M580 298H1014" stroke="#C6D8E7" stroke-width="1.6"/>
+  <text x="283" y="341" class="body center">第一项 <tspan class="blue">2</tspan> + 3 = 5</text>
+  <text x="283" y="385" class="body center">这一项 2 只参与一次计算</text>
+  <text x="797" y="341" class="body center">第一列 <tspan class="blue">2</tspan>×3 + <tspan class="blue">3</tspan>×2 = 12</text>
+  <text x="797" y="385" class="body center">第二列 <tspan class="blue">2</tspan>×1 + <tspan class="blue">3</tspan>×4 = 14</text>
+  <text x="797" y="426" class="body center">蓝色首行留在片上，用两次</text>
+
+  <text x="283" y="480" class="body center">C = [5, 4, 6, 9]</text>
+  <g class="body center">
+    <text x="725" y="478">C =</text>
+    <path d="M780 445h-11v67h11M880 445h11v67h-11" class="frame"/>
+    <text y="470"><tspan x="802">12</tspan><tspan x="857">14</tspan></text>
+    <text y="500"><tspan x="802">22</tspan><tspan x="857">24</tspan></text>
+  </g>
+  <text x="283" y="555" class="result blue center">4 项 × 1 次加法 = 4 FLOP</text>
+  <text x="797" y="555" class="result green center">4 项 × 2 次乘加 × 2 = 16 FLOP</text>
+
+  <rect x="41" y="613" width="998" height="70" rx="12" fill="#F2F6FA" stroke="#CBD9E4" stroke-width="1.6"/>
+  <text x="540" y="659" class="heading center">两边都读 8 项，写 4 项，共 (8 + 4) × 2 = 24 字节</text>
+</svg>

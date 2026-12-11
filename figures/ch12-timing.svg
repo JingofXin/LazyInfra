@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 780" width="1080" height="780" role="img" aria-labelledby="title desc">
+  <title id="title">跨流计时的事件依赖与主机返回</title>
+  <desc id="desc">主机提交后可以提前返回，设备操作仍在执行。S0记录开始事件，S1等待开始后完成工作并记录done1，S2等待done1使用结果并记录done2，S0等待done2后记录结束。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="780" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">event 结束前，要接回所有相关 stream 的完成事件</text>
+  <text x="40" y="98" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">顺序示意，不按时长比例绘制；下面示例为 S1 产生数据、S2 再使用数据。</text>
+  <text x="40" y="192" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#18354D" text-anchor="start">CPU</text>
+  <line x1="180" y1="185" x2="1005" y2="185" stroke="#CBD9E4" stroke-width="2" fill="none" marker-end="url(#arrow-muted)" />
+  <text x="40" y="297" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#18354D" text-anchor="start">S0</text>
+  <line x1="180" y1="290" x2="1005" y2="290" stroke="#CBD9E4" stroke-width="2" fill="none" marker-end="url(#arrow-muted)" />
+  <text x="40" y="422" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#18354D" text-anchor="start">S1</text>
+  <line x1="180" y1="415" x2="1005" y2="415" stroke="#CBD9E4" stroke-width="2" fill="none" marker-end="url(#arrow-muted)" />
+  <text x="40" y="547" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#18354D" text-anchor="start">S2</text>
+  <line x1="180" y1="540" x2="1005" y2="540" stroke="#CBD9E4" stroke-width="2" fill="none" marker-end="url(#arrow-muted)" />
+  <rect x="200" y="157" width="330" height="55" rx="8" fill="#FFF5E6" stroke="#B26B16" stroke-width="1.5" />
+  <text x="365" y="193" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#B26B16" text-anchor="middle">提交设备工作后返回</text>
+  <text x="570" y="193" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#B26B16" text-anchor="start">此时 GPU 可能尚未完成</text>
+  <circle cx="210" cy="290" r="9" fill="#377BC4" />
+  <text x="210" y="268" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#377BC4" text-anchor="middle">start</text>
+  <circle cx="585" cy="415" r="9" fill="#377BC4" />
+  <text x="585" y="393" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#377BC4" text-anchor="middle">done1</text>
+  <circle cx="888" cy="540" r="9" fill="#377BC4" />
+  <text x="888" y="518" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#377BC4" text-anchor="middle">done2</text>
+  <circle cx="985" cy="290" r="9" fill="#377BC4" />
+  <text x="985" y="268" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#377BC4" text-anchor="middle">end</text>
+  <rect x="280" y="382" width="245" height="66" rx="8" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="403" y="422" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#258C83" text-anchor="middle">工作 A：产生数据</text>
+  <rect x="650" y="507" width="180" height="66" rx="8" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="740" y="547" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#377BC4" text-anchor="middle">工作 B：读数据</text>
+  <path d="M 210 300 L 210 415 L 273 415" stroke="#377BC4" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <path d="M 585 425 L 585 540 L 643 540" stroke="#377BC4" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <path d="M 888 530 L 888 325 L 985 325 L 985 301" stroke="#377BC4" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#arrow-blue)" />
+  <text x="220" y="355" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">等待 start</text>
+  <text x="596" y="485" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">等待 done1</text>
+  <text x="796" y="369" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">等待 done2</text>
+  <line x1="210" y1="624" x2="985" y2="624" stroke="#377BC4" stroke-width="3" fill="none" />
+  <line x1="210" y1="615" x2="210" y2="634" stroke="#377BC4" stroke-width="3" fill="none" />
+  <line x1="985" y1="615" x2="985" y2="634" stroke="#377BC4" stroke-width="3" fill="none" />
+  <text x="598" y="663" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="middle">设备计时区间：start → 全部必要工作完成 → end</text>
+  <text x="40" y="727" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#557084" text-anchor="start">若有多个分支，结束流需等待各相关分支；漏等会少计，处处全局同步会破坏重叠。</text>
+</svg>
