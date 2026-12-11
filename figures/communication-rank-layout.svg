@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="194" viewBox="0 0 600 194" role="img" aria-labelledby="title desc">
+  <title id="title">进程编号与 GPU 绑定</title>
+  <desc id="desc">全局共四个进程。主机 A 的本地 rank 0、1 对应全局 rank 0、1，主机 B 的本地 rank 0、1 对应全局 rank 2、3。每个进程绑定本机对应编号的 GPU。</desc>
+  <style>
+    text { font: 18px "PingFang SC",system-ui,sans-serif; fill: #212735; }
+    .strong { font-weight: 700; }
+    .label { font-size: 16px; fill: #4c5968; }
+    .n { text-anchor: middle; }
+  </style>
+  <rect width="600" height="194" fill="#fbfaf7"/>
+  <text x="20" y="31" class="strong">进程与设备绑定</text><text x="580" y="31" text-anchor="end">world size = 4</text>
+  <path d="M20 45h560M300 59v117" stroke="#cbd3d4"/>
+  <g transform="translate(20 0)">
+    <text x="0" y="75" class="strong">主机 A</text>
+    <text x="159" y="75" class="n">GPU 0</text><text x="230" y="75" class="n">GPU 1</text>
+    <text x="0" y="118" class="label">global rank</text><text x="159" y="118" class="n strong">0</text><text x="230" y="118" class="n strong">1</text>
+    <text x="0" y="159" class="label">local rank</text><text x="159" y="159" class="n">0</text><text x="230" y="159" class="n">1</text>
+  </g>
+  <g transform="translate(320 0)">
+    <text x="0" y="75" class="strong">主机 B</text>
+    <text x="159" y="75" class="n">GPU 0</text><text x="230" y="75" class="n">GPU 1</text>
+    <text x="0" y="118" class="label">global rank</text><text x="159" y="118" class="n strong">2</text><text x="230" y="118" class="n strong">3</text>
+    <text x="0" y="159" class="label">local rank</text><text x="159" y="159" class="n">0</text><text x="230" y="159" class="n">1</text>
+  </g>
+</svg>

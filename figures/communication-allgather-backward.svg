@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="308" viewBox="0 0 720 308" role="img" aria-labelledby="title desc">
+  <title id="title">AllGather 的两卡反向回传</title>
+  <desc id="desc">前向 rank 0 输入 [1,2]，rank 1 输入 [3,4]，两卡各得到 [1,2,3,4]。反向 rank 0 和 1 的输出梯度分别为 [1,2,3,4] 和 [10,20,30,40]。每列按同位置求和，rank 0 输入的梯度为 [11,22]，rank 1 输入的梯度为 [33,44]。</desc>
+  <style>
+    text { font: 17px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #243e40; }
+    .label { fill: #48696c; font-size: 16px; }
+    .c { text-anchor: middle; }
+    .result { fill: #176552; font-weight: 600; }
+  </style>
+  <rect width="720" height="308" fill="#fcfdfb"/>
+  <text x="22" y="31">前向 AllGather</text>
+  <text x="208" y="31">[1, 2] 与 [3, 4] 拼接后，两卡各得 [1, 2, 3, 4]</text>
+  <path d="M22 52h676" stroke="#c8d7d2"/>
+  <text x="22" y="83">反向按原坐标求和</text>
+  <text x="334" y="83" class="label c">前两项归还 rank 0</text><text x="555" y="83" class="label c">后两项归还 rank 1</text>
+  <text x="22" y="126">rank 0 的输出梯度</text><text x="22" y="174">rank 1 的输出梯度</text>
+  <g fill="#e8eff5"><rect x="265" y="101" width="138" height="36" rx="5"/><rect x="265" y="149" width="138" height="36" rx="5"/></g>
+  <g fill="#e5f0e9"><rect x="486" y="101" width="138" height="36" rx="5"/><rect x="486" y="149" width="138" height="36" rx="5"/></g>
+  <g class="c"><text x="334" y="126">[1, 2]</text><text x="555" y="126">[3, 4]</text><text x="334" y="174">[10, 20]</text><text x="555" y="174">[30, 40]</text></g>
+  <g fill="none" stroke="#588479" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M334 192v22m-5-5 5 5 5-5"/><path d="M555 192v22m-5-5 5 5 5-5"/>
+  </g>
+  <text x="22" y="248">各卡输入的梯度</text>
+  <g class="c result"><text x="334" y="248">[11, 22]</text><text x="555" y="248">[33, 44]</text></g>
+  <path d="M22 265h676" stroke="#c8d7d2"/>
+  <text x="22" y="290" class="label">两份独立的输出梯度按列相加，再把两段结果分别交回输入所在的 rank。</text>
+</svg>

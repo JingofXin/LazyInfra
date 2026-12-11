@@ -13,7 +13,7 @@ DIAGRAMS = re.compile(r"^:::(flow|bars|schedule|pipeline|ring|scale|curve|fold) 
 INTERACTIVE_DIAGRAMS = {"pipeline", "ring", "scale", "curve"}
 
 INLINE_DIAGRAM = re.compile(
-    r'<p>(<a href="([\w-]+)\.svg"><img src="\2\.svg" alt="([^"]*)"\s*/?></a>)</p>'
+    r'<p><a href="([\w-]+)\.svg">(<img src="\1\.svg" alt="([^"]*)"\s*/?>)(?: 查看大图)?</a></p>'
     r'(?:\s*<p><em>(图 \d+-\d+[a-z]?　[^<\n]+)</em></p>)?'
 )
 CAPTIONED_FIGURE = re.compile(
@@ -23,8 +23,8 @@ CAPTIONED_FIGURE = re.compile(
 
 
 def inline_diagram(match):
-    image, name, alt, caption = match.groups()
-    return (f'<figure class="inline-diagram" id="diagram-{name}">{image}'
+    name, image, alt, caption = match.groups()
+    return (f'<figure class="inline-diagram" id="diagram-{name}"><a href="{name}.svg" target="_blank" rel="noopener">{image}</a>'
             f'<figcaption>{caption or alt}<small><a class="plate-zoom" href="{name}.svg" target="_blank" '
             f'rel="noopener" aria-label="查看插图大图，在新标签页打开">查看大图</a></small></figcaption></figure>')
 

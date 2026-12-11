@@ -114,7 +114,7 @@ V_{\mathrm{DDP}} &= C+C = 2C
 \end{aligned}\tag{7-4}
 $$
 
-以下固定每步一个微批、权重与梯度通信精度相同。梯度 RS 和等大权重的 AG 各发送 $C$ 字节，接收另计。[第六章的 Ring AllReduce 分块推导](communication.md#四张卡用六轮做-allreduce)
+以下固定每步一个微批、权重与梯度通信精度相同。梯度 RS 和等大权重的 AG 各发送 $C$ 字节，接收另计。[第六章的 Ring AllReduce 分块推导](communication.md#ring沿环归约再沿环收集)
 
 ### ZeRO-1
 
