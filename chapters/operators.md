@@ -40,7 +40,7 @@
 
 前向、$G_X$、$G_W$ 的密集矩阵乘各约需 $2THD_{out}$ 次浮点运算（FLOP），每次乘加按一次乘法和一次加法计。把多行偏置梯度加成一份结果的过程叫**归约**，其开销和读写数据的时间需另算。冻结权重指本轮固定权重不更新，可省去 $G_W$；若还要向更早的层反传，$G_X$ 仍需计算。显存不够一次放下整批数据时，可以拆成多个微批，分别计算，按损失权重累积梯度，并在约定的更新边界清零。
 
-实现时先对齐维度约定：PyTorch `Linear` 把权重存成 `[输出维, 输入维]`，所以前向乘它的转置。用输入、输出宽度不相等的测试，更容易发现转置错误。$D_{out}$ 随 Q 投影、前馈扩展、词表投影而变化，只有前馈 gate/up 扩展时才对应 $F$；是否使用偏置也以模型配置为准。[PyTorch Linear](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html) · [张量并行中的形状](model-parallel.md#81-tpsp列行切分词表交叉熵与通信重叠)
+实现时先对齐维度约定：PyTorch `Linear` 把权重存成 `[输出维, 输入维]`，所以前向乘它的转置。用输入、输出宽度不相等的测试，更容易发现转置错误。$D_{out}$ 随 Q 投影、前馈扩展、词表投影而变化，只有前馈 gate/up 扩展时才对应 $F$；是否使用偏置也以模型配置为准。[PyTorch Linear](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html) · [张量并行中的形状](model-parallel.md#81-张量并行与序列并行)
 
 在 Llama 类解码器块里，线性投影前通常先做归一化。下一节用第二行 `[3,4]` 看它在投影前改了什么。想查两种算子在整网的位置，可以展开[从 token 到损失的流程](#check-ch12-token-path)。
 

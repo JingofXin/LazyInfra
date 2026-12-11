@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="208" viewBox="-42 0 548 208" role="img" aria-labelledby="title desc">
+  <title id="title">ZeRO-2 两卡常驻布局</title>
+  <desc id="desc">两卡都有全部计算权重。归约后，rank 0 只留坐标 0、1 的梯度，rank 1 只留 2、3。两卡的主权重、梯度均值矩阵和梯度平方均值矩阵均按本卡梯度片的坐标存储。</desc>
+  <style>
+    text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
+    .label { font-size: 14px; fill: #506c65; }
+    .bold { font-weight: 600; }
+  </style>
+  <rect x="-42" width="548" height="208" fill="#fcfdfb"/>
+<text x="-34" y="20" text-anchor="start" class="label">逻辑坐标</text>
+  <rect x="109" y="3" width="129" height="23" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="173.5" y="19.5" text-anchor="middle" class="">A　0、1</text>
+  <rect x="242" y="3" width="129" height="23" rx="3" fill="#deede4" stroke="none"/>
+  <text x="306.5" y="19.5" text-anchor="middle" class="">B　2、3</text>
+  <path d="M240 2 L240 28" stroke="#506c65" fill="none" stroke-dasharray="2 2"/>
+  <g transform="translate(0 28)">
+  <text x="195" y="20" text-anchor="middle" class="bold">rank 0</text>
+  <text x="402" y="20" text-anchor="middle" class="bold">rank 1</text>
+  <path d="M-33 28 L500 28" stroke="#c4d4ca" fill="none"/>
+  <path d="M299 32 L299 177" stroke="#c4d4ca" fill="none"/>
+  <text x="-34" y="51" text-anchor="start" class="label">计算权重 W</text>
+  <rect x="100" y="35" width="92" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="146.0" y="51.0" text-anchor="middle" class="">w₀  w₁</text>
+  <rect x="194" y="35" width="92" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="240.0" y="51.0" text-anchor="middle" class="">w₂  w₃</text>
+  <rect x="307" y="35" width="92" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="353.0" y="51.0" text-anchor="middle" class="">w₀  w₁</text>
+  <rect x="401" y="35" width="92" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="447.0" y="51.0" text-anchor="middle" class="">w₂  w₃</text>
+  <text x="-34" y="79" text-anchor="start" class="label">梯度 g</text>
+  <rect x="100" y="63" width="92" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="146.0" y="79.0" text-anchor="middle" class="">g₀  g₁</text>
+  <rect x="194" y="63" width="92" height="22" rx="3" fill="none" stroke="#c9d6ce" stroke-dasharray="3 4"/>
+  <rect x="307" y="63" width="92" height="22" rx="3" fill="none" stroke="#c9d6ce" stroke-dasharray="3 4"/>
+  <rect x="401" y="63" width="92" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="447.0" y="79.0" text-anchor="middle" class="">g₂  g₃</text>
+  <text x="-34" y="107" text-anchor="start" class="label">主权重 W*</text>
+  <rect x="100" y="91" width="92" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="146.0" y="107.0" text-anchor="middle" class="">w₀*  w₁*</text>
+  <rect x="194" y="91" width="92" height="22" rx="3" fill="none" stroke="#c9d6ce" stroke-dasharray="3 4"/>
+  <rect x="307" y="91" width="92" height="22" rx="3" fill="none" stroke="#c9d6ce" stroke-dasharray="3 4"/>
+  <rect x="401" y="91" width="92" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="447.0" y="107.0" text-anchor="middle" class="">w₂*  w₃*</text>
+  <text x="-34" y="135" text-anchor="start" class="label">梯度均值矩阵 m</text>
+  <rect x="100" y="119" width="92" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="146.0" y="135.0" text-anchor="middle" class="">m₀  m₁</text>
+  <rect x="194" y="119" width="92" height="22" rx="3" fill="none" stroke="#c9d6ce" stroke-dasharray="3 4"/>
+  <rect x="307" y="119" width="92" height="22" rx="3" fill="none" stroke="#c9d6ce" stroke-dasharray="3 4"/>
+  <rect x="401" y="119" width="92" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="447.0" y="135.0" text-anchor="middle" class="">m₂  m₃</text>
+  <text x="-34" y="163" text-anchor="start" class="label">梯度平方均值矩阵 v</text>
+  <rect x="100" y="147" width="92" height="22" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="146.0" y="163.0" text-anchor="middle" class="">v₀  v₁</text>
+  <rect x="194" y="147" width="92" height="22" rx="3" fill="none" stroke="#c9d6ce" stroke-dasharray="3 4"/>
+  <rect x="307" y="147" width="92" height="22" rx="3" fill="none" stroke="#c9d6ce" stroke-dasharray="3 4"/>
+  <rect x="401" y="147" width="92" height="22" rx="3" fill="#deede4" stroke="none"/>
+  <text x="447.0" y="163.0" text-anchor="middle" class="">v₂  v₃</text>
+  <path d="M-38 63 L-38 85" stroke-width="3" stroke="#467b68" fill="none"/>
+  </g>
+</svg>

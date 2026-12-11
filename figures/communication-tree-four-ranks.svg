@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="365" viewBox="0 0 720 365" role="img" aria-labelledby="title desc">
+  <title id="title">四个输入两两配对，组成深度为二的归约树</title>
+  <desc id="desc">从图底向上读，四个叶子是四个 rank 的输入。rank 1 发送给 0，rank 3 发送给 2，二者分别生成 X₀+X₁ 和 X₂+X₃。rank 2 再发送给根 rank 0，形成完整总和 S。只有实线跨卡传输。广播反向使用相同的边。</desc>
+  <style>
+    text { font: 17px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #243e40; }
+    .head { font-size: 19px; font-weight: 550; }
+    .note { font-size: 16px; fill: #526d70; }
+    .c { text-anchor: middle; }
+    .wire { fill: none; stroke: #467b73; stroke-width: 1.9; marker-end: url(#send); }
+    .local { fill: none; stroke: #91a6a1; stroke-width: 1.6; stroke-dasharray: 4 4; }
+  </style>
+  <defs><marker id="send" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0 8 4 0 8z" fill="#467b73"/></marker></defs>
+  <rect width="720" height="365" fill="#fcfdfb"/>
+  <text class="head" x="20" y="31">从四个输入逐层归约到根</text>
+  <path class="wire" d="M421 26h28"/><text class="note" x="459" y="31">跨卡发送</text>
+  <path class="local" d="M566 26h30"/><text class="note" x="603" y="31">本地保留</text>
+  <path d="M20 48h680" stroke="#cbdad4"/>
+  <rect x="269" y="63" width="182" height="46" rx="9" fill="#deeee7"/>
+  <text class="head c" x="360" y="92">根 rank 0 · S</text>
+  <path class="local" d="M194 153 311 109"/>
+  <path class="wire" d="M526 153 409 109"/>
+  <g fill="#eef3f5" stroke="#d2dfe2"><rect x="88" y="154" width="201" height="42" rx="7"/><rect x="431" y="154" width="201" height="42" rx="7"/></g>
+  <text class="c" x="188" y="181">rank 0 · X₀ + X₁</text><text class="c" x="532" y="181">rank 2 · X₂ + X₃</text>
+  <path class="local" d="M95 239 162 196"/><path class="wire" d="M281 239 215 196"/>
+  <path class="local" d="M439 239 506 196"/><path class="wire" d="M625 239 558 196"/>
+  <g class="c">
+    <text x="95" y="260">rank 0 · X₀</text><text x="281" y="260">rank 1 · X₁</text>
+    <text x="439" y="260">rank 2 · X₂</text><text x="625" y="260">rank 3 · X₃</text>
+  </g>
+  <path d="M20 285h680" stroke="#cbdad4"/>
+  <text x="20" y="315">沿树广播 S</text>
+  <text class="note" x="181" y="314">第 3 轮</text><text x="248" y="314">0 → 2</text>
+  <text class="note" x="361" y="314">第 4 轮</text><text x="430" y="314">0 → 1、2 → 3 同时发送</text>
+  <text class="note" x="20" y="345">S = (X₀ + X₁) + (X₂ + X₃)，四个 rank 最终各持一份。</text>
+</svg>

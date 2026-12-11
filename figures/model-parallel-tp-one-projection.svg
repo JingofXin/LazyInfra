@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="518" height="214" viewBox="0 0 518 214" role="img" aria-labelledby="title desc">
+  <title id="title">一个 token、同一权重的两种分工</title>
+  <desc id="desc">同一行输入二和三乘权重。左侧绿色和黄色分别覆盖权重的一列，各算出八十和一百八十。右侧分别覆盖权重的一行，得二十和六十、六十和一百二十两组部分和，逐项相加得到相同输出。</desc>
+  <style>
+    text { font: 17px system-ui, "PingFang SC", sans-serif; fill: #223d34; text-anchor: middle }
+    .title { font-weight: 650 } .note { font-size: 15px } .digit { font-variant-numeric: tabular-nums }
+    .a { fill: #b6dcca } .b { fill: #f3d69e } .both { fill: #e0e5df }
+    .rule { stroke: #c5cfc7; fill: none } .arrow { fill: none; stroke: #677f71; stroke-width: 1.7; marker-end: url(#end) }
+  </style>
+  <defs><marker id="end" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5" fill="#677f71"/></marker></defs>
+  <text x="124" y="21" class="title">按输出列切</text>
+  <text x="392" y="21" class="title">按输入行切</text>
+  <path d="M257 8V183" class="rule"/>
+  <rect x="26" y="52" width="33" height="24" rx="2" class="both"/>
+  <text x="42.5" y="70" class="digit">2</text>
+  <rect x="60" y="52" width="33" height="24" rx="2" class="both"/>
+  <text x="76.5" y="70" class="digit">3</text>
+  <text x="113" y="69">×</text>
+  <rect x="136" y="36" width="34" height="24" rx="2" class="a"/>
+  <text x="153" y="54" class="digit">10</text>
+  <rect x="171" y="36" width="34" height="24" rx="2" class="b"/>
+  <text x="188" y="54" class="digit">30</text>
+  <rect x="136" y="61" width="34" height="24" rx="2" class="a"/>
+  <text x="153" y="79" class="digit">20</text>
+  <rect x="171" y="61" width="34" height="24" rx="2" class="b"/>
+  <text x="188" y="79" class="digit">40</text>
+  <path d="M124 89v14" class="arrow"/>
+  <rect x="292" y="52" width="33" height="24" rx="2" class="a"/>
+  <text x="308.5" y="70" class="digit">2</text>
+  <rect x="326" y="52" width="33" height="24" rx="2" class="b"/>
+  <text x="342.5" y="70" class="digit">3</text>
+  <text x="379" y="69">×</text>
+  <rect x="402" y="36" width="34" height="24" rx="2" class="a"/>
+  <text x="419" y="54" class="digit">10</text>
+  <rect x="437" y="36" width="34" height="24" rx="2" class="a"/>
+  <text x="454" y="54" class="digit">30</text>
+  <rect x="402" y="61" width="34" height="24" rx="2" class="b"/>
+  <text x="419" y="79" class="digit">20</text>
+  <rect x="437" y="61" width="34" height="24" rx="2" class="b"/>
+  <text x="454" y="79" class="digit">40</text>
+  <path d="M390 89v14" class="arrow"/>
+  <rect x="40" y="109" width="76" height="25" rx="2" class="a"/>
+  <text x="78" y="127.5" class="digit">80</text>
+  <rect x="132" y="109" width="76" height="25" rx="2" class="b"/>
+  <text x="170" y="127.5" class="digit">180</text>
+  <rect x="279" y="109" width="89" height="25" rx="2" class="a"/>
+  <text x="323.5" y="127.5" class="digit">20, 60</text>
+  <text x="383" y="128">+</text>
+  <rect x="400" y="109" width="100" height="25" rx="2" class="b"/>
+  <text x="450" y="127.5" class="digit">60, 120</text>
+  <text x="124" y="156" class="note">拼接不同坐标</text>
+  <text x="392" y="156" class="note">合并同一坐标</text>
+  <text x="124" y="180" class="title">[80, 180]</text>
+  <text x="392" y="180" class="title">[80, 180]</text>
+  <rect x="117" y="197" width="11" height="11" rx="2" class="a"/>
+  <text x="149" y="208" class="note">卡 0</text>
+  <rect x="187" y="197" width="11" height="11" rx="2" class="b"/>
+  <text x="219" y="208" class="note">卡 1</text>
+  <rect x="260" y="197" width="11" height="11" rx="2" class="both"/>
+  <text x="310" y="208" class="note">两卡共有</text>
+</svg>

@@ -127,7 +127,8 @@ dialog{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
 .reader li > .inline-diagram { margin-inline-start: -40px; }
 .inline-diagram figcaption { font: .9rem/1.6 var(--sans); color: var(--muted); max-width: 48rem; margin: 0 auto; }
 .reader .inline-diagram img { margin-bottom: .4rem; }
-.reader .inline-diagram[id^="diagram-ep-"] { max-width: 32.5rem; margin: 1rem auto; }
+.reader .inline-diagram:is([id^="diagram-dp-"],[id^="diagram-ep-"]) { max-width: 32.5rem; margin: 1rem auto; }
+.reader .inline-diagram[id^="diagram-dp-"] img { width: auto; max-width: 100%; margin: 0 auto .35rem; }
 
 /* Chapter 2 figures fit the reading column and the available screen height. */
 @media screen{
@@ -163,3 +164,8 @@ dialog{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
 .reader .worked-example{border-top:1px solid var(--line);margin:1.2rem 0}
 .reader .worked-example summary{cursor:pointer;padding:.8rem 0;color:var(--teal)}
 .reader .worked-example summary h3{display:inline;font:600 1.05rem/1.65 var(--serif);margin:0}
+
+:is(#topic-8-1, #topic-8-2, #topic-8-4) .table-wrap table{min-width:0}
+.reader #diagram-cp-causal-ownership { max-width: 40rem; margin-inline: auto; }
+.reader .inline-diagram[id^="diagram-model-parallel-"] { max-width: 34rem; margin-inline: auto; }
+.reader #diagram-tp-two-matrices, .reader #diagram-model-parallel-tp-one-projection { max-width: 31rem; margin-inline: auto; }
