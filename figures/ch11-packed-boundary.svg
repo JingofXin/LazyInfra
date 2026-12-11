@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="892" viewBox="0 0 1080 892" role="img" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" aria-labelledby="title desc">
+  <title id="title">打包后，文档边界仍然必须保留</title>
+  <desc id="desc">文档A有A0、A1、A2三个token，文档B只有B0。每行是查询Q，每列是键K。正确因果可见矩阵为左上三乘三下三角及右下一个格子；错误矩阵把四个token当成单篇，使B0错误读到A0、A1、A2。令Q和K全为零，V为0、0、0、1，正确B0输出1，错误输出四分之一。cu_seqlens为0、3、4，max_seqlen为3。</desc>
+  <rect x="0" y="0" width="1080" height="892" fill="#F6F8FC" rx="0" />
+  <text x="44" y="58" font-size="34" fill="#14304E" font-weight="700" text-anchor="start">打包后，文档边界仍然必须保留</text>
+  <text x="44" y="99" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">每行是查询 Q，每列是键 K；有色格表示该查询可以读取的位置。</text>
+  <rect x="44" y="126" width="464" height="514" fill="#FFFFFF" rx="18" />
+  <text x="276" y="170" font-size="27" fill="#14304E" font-weight="700" text-anchor="middle">正确：保留文档边界</text>
+  <text x="204" y="213" font-size="22" fill="#14304E" font-weight="600" text-anchor="middle">A0</text>
+  <text x="150" y="258" font-size="22" fill="#14304E" font-weight="600" text-anchor="end">A0</text>
+  <text x="268" y="213" font-size="22" fill="#14304E" font-weight="600" text-anchor="middle">A1</text>
+  <text x="150" y="322" font-size="22" fill="#14304E" font-weight="600" text-anchor="end">A1</text>
+  <text x="332" y="213" font-size="22" fill="#14304E" font-weight="600" text-anchor="middle">A2</text>
+  <text x="150" y="386" font-size="22" fill="#14304E" font-weight="600" text-anchor="end">A2</text>
+  <text x="396" y="213" font-size="22" fill="#14304E" font-weight="600" text-anchor="middle">B0</text>
+  <text x="150" y="450" font-size="22" fill="#14304E" font-weight="600" text-anchor="end">B0</text>
+  <rect x="174" y="228" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="204" cy="258" r="7" fill="#0D8076" />
+  <rect x="238" y="228" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="302" y="228" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="366" y="228" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="174" y="292" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="204" cy="322" r="7" fill="#0D8076" />
+  <rect x="238" y="292" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="268" cy="322" r="7" fill="#0D8076" />
+  <rect x="302" y="292" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="366" y="292" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="174" y="356" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="204" cy="386" r="7" fill="#0D8076" />
+  <rect x="238" y="356" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="268" cy="386" r="7" fill="#0D8076" />
+  <rect x="302" y="356" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="332" cy="386" r="7" fill="#0D8076" />
+  <rect x="366" y="356" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="174" y="420" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="238" y="420" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="302" y="420" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="366" y="420" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="396" cy="450" r="7" fill="#0D8076" />
+  <line x1="364" y1="222" x2="364" y2="486" stroke="#14304E" stroke-width="1.5" stroke-dasharray="5 6" />
+  <line x1="168" y1="418" x2="432" y2="418" stroke="#14304E" stroke-width="1.5" stroke-dasharray="5 6" />
+  <text x="276" y="523" font-size="23" fill="#14304E" font-weight="400" text-anchor="middle">B0 只读取自身的 V</text>
+  <rect x="72" y="546" width="408" height="68" fill="#E9F6F2" rx="12" />
+  <text x="276" y="590" font-size="30" fill="#0D8076" font-weight="700" text-anchor="middle">B0 输出 = 1</text>
+  <rect x="572" y="126" width="464" height="514" fill="#FFFFFF" rx="18" />
+  <text x="804" y="170" font-size="27" fill="#B85E0F" font-weight="700" text-anchor="middle">错误：当成一篇文档</text>
+  <text x="732" y="213" font-size="22" fill="#14304E" font-weight="600" text-anchor="middle">A0</text>
+  <text x="678" y="258" font-size="22" fill="#14304E" font-weight="600" text-anchor="end">A0</text>
+  <text x="796" y="213" font-size="22" fill="#14304E" font-weight="600" text-anchor="middle">A1</text>
+  <text x="678" y="322" font-size="22" fill="#14304E" font-weight="600" text-anchor="end">A1</text>
+  <text x="860" y="213" font-size="22" fill="#14304E" font-weight="600" text-anchor="middle">A2</text>
+  <text x="678" y="386" font-size="22" fill="#14304E" font-weight="600" text-anchor="end">A2</text>
+  <text x="924" y="213" font-size="22" fill="#14304E" font-weight="600" text-anchor="middle">B0</text>
+  <text x="678" y="450" font-size="22" fill="#14304E" font-weight="600" text-anchor="end">B0</text>
+  <rect x="702" y="228" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="732" cy="258" r="7" fill="#0D8076" />
+  <rect x="766" y="228" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="830" y="228" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="894" y="228" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="702" y="292" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="732" cy="322" r="7" fill="#0D8076" />
+  <rect x="766" y="292" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="796" cy="322" r="7" fill="#0D8076" />
+  <rect x="830" y="292" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="894" y="292" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="702" y="356" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="732" cy="386" r="7" fill="#0D8076" />
+  <rect x="766" y="356" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="796" cy="386" r="7" fill="#0D8076" />
+  <rect x="830" y="356" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="860" cy="386" r="7" fill="#0D8076" />
+  <rect x="894" y="356" width="60" height="60" fill="#E7EDF5" rx="6" />
+  <rect x="702" y="420" width="60" height="60" fill="#FFE0BE" rx="6" />
+  <text x="732" y="458" font-size="22" fill="#B85E0F" font-weight="600" text-anchor="middle">跨篇</text>
+  <rect x="766" y="420" width="60" height="60" fill="#FFE0BE" rx="6" />
+  <text x="796" y="458" font-size="22" fill="#B85E0F" font-weight="600" text-anchor="middle">跨篇</text>
+  <rect x="830" y="420" width="60" height="60" fill="#FFE0BE" rx="6" />
+  <text x="860" y="458" font-size="22" fill="#B85E0F" font-weight="600" text-anchor="middle">跨篇</text>
+  <rect x="894" y="420" width="60" height="60" fill="#CFECE7" rx="6" />
+  <circle cx="924" cy="450" r="7" fill="#0D8076" />
+  <line x1="892" y1="222" x2="892" y2="486" stroke="#14304E" stroke-width="1.5" stroke-dasharray="5 6" />
+  <line x1="696" y1="418" x2="960" y2="418" stroke="#14304E" stroke-width="1.5" stroke-dasharray="5 6" />
+  <text x="804" y="523" font-size="23" fill="#B85E0F" font-weight="400" text-anchor="middle">B0 错读了 A 的 3 个位置</text>
+  <rect x="600" y="546" width="408" height="68" fill="#FFF2E3" rx="12" />
+  <text x="804" y="589" font-size="24" fill="#B85E0F" font-weight="700" text-anchor="middle">(0 + 0 + 0 + 1) ÷ 4 = 1/4</text>
+  <rect x="126" y="658" width="24" height="24" fill="#CFECE7" rx="4" />
+  <text x="162" y="679" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">允许读取</text>
+  <rect x="390" y="658" width="24" height="24" fill="#E7EDF5" rx="4" />
+  <text x="426" y="679" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">被掩码遮蔽</text>
+  <rect x="680" y="658" width="24" height="24" fill="#FFE0BE" rx="4" />
+  <text x="716" y="679" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">错误跨文档读取</text>
+  <text x="44" y="725" font-size="24" fill="#14304E" font-weight="600" text-anchor="start">固定输入：Q = K = 0，V = [0, 0, 0, 1]。</text>
+  <text x="44" y="760" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">可见位置的分数相同，因此 Softmax 会让它们的 V 取平均。</text>
+  <rect x="44" y="784" width="992" height="82" fill="#FFFFFF" rx="14" />
+  <text x="64" y="818" font-size="22" fill="#14304E" font-weight="400" text-anchor="start">cu_seqlens = [0, 3, 4]：A 占 [0, 3)，B 占 [3, 4)。</text>
+  <text x="64" y="851" font-size="22" fill="#14304E" font-weight="400" text-anchor="start">max_seqlen = 3：最长文档有 3 个 token，打包后的总长度为 4。</text>
+</svg>
