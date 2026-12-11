@@ -309,7 +309,7 @@ n-gram 指连续 $n$ 个 token 的局部片段（此处 $n$ 为片段长度，�
 | mcore-bridge：Flash-Next | `64814a361` | 层入口 `qwen4_exp.py`；通信 `qwen38_context.py`；索引器 `qsa_indexer.py` | [查看提交](https://gitlab.sh.sensetime.com/xlm/mcore-bridge/-/commit/64814a361e775430ba85362f9283467f5373d6d6) |
 | Swift：27B 训练示例 | `fd008278e` | 启动脚本 `qwen3.8_27B_256k_full.sh` | [查看提交](https://gitlab.sh.sensetime.com/xlm/ms-swift/-/commit/fd008278e324ada94c3e16d4df842db0fe389030) |
 
-下文统一用 8 个 token、CP=2（一卡一进程）推演：rank 0 持位置 0 至 3，rank 1 持位置 4 至 7，每层设 4 个本地头、每头宽 8。先在[两卡因果矩阵的连续布局](model-parallel.md#因果三角为什么让最后一个-rank-变慢)确认连续切分与镜像平衡切分下各 rank 负责的查询行与可见列，再逐层核对通信与反向。
+下文统一用 8 个 token、CP=2（一卡一进程）推演：rank 0 持位置 0 至 3，rank 1 持位置 4 至 7，每层设 4 个本地头、每头宽 8。先在[两卡因果矩阵的连续布局](model-parallel.md#连续分段与首尾配对的负载差异)确认连续切分与镜像平衡切分下各 rank 负责的查询行与可见列，再逐层核对通信与反向。
 
 #### QSA：KV AllGather 与远端梯度归位
 
@@ -375,7 +375,7 @@ $$
 
 #### Dynamic CP 与两步重放排查
 
-NVIDIA 公开的 Megatron Bridge Dynamic CP 建立在在线 packing 上，从 DP×CP 进程池按样本长度动态分配 2 的幂大小的 CP group，并让各 rank 在一步中跑相同数量的 microbatch（公开参考配方为 Qwen3.5-35B-A3B；内部 Flash-Next 入口是否支持动态组需按内部源码核实）。假设每 rank 处理 4 个有效 token，4 token 文档走 CP=1，8 token 文档走 CP=2，并随 microbatch 通过 `PackedSeqParams` 传递组成员、全局位置与文档边界。[Megatron Core Dynamic CP](https://developer.nvidia.com/blog/speeding-up-variable-length-training-with-dynamic-context-parallelism-and-nvidia-megatron-core/) · [Megatron Bridge Dynamic CP 文档](https://docs.nvidia.com/nemo/megatron-bridge/latest/training/dynamic-context-parallel.html) · [CP 与变长调度](model-parallel.md#长短样本如何选择-cp-组)
+NVIDIA 公开的 Megatron Bridge Dynamic CP 建立在在线 packing 上，从 DP×CP 进程池按样本长度动态分配 2 的幂大小的 CP group，并让各 rank 在一步中跑相同数量的 microbatch（公开参考配方为 Qwen3.5-35B-A3B；内部 Flash-Next 入口是否支持动态组需按内部源码核实）。假设每 rank 处理 4 个有效 token，4 token 文档走 CP=1，8 token 文档走 CP=2，并随 microbatch 通过 `PackedSeqParams` 传递组成员、全局位置与文档边界。[Megatron Core Dynamic CP](https://developer.nvidia.com/blog/speeding-up-variable-length-training-with-dynamic-context-parallelism-and-nvidia-megatron-core/) · [Megatron Bridge Dynamic CP 文档](https://docs.nvidia.com/nemo/megatron-bridge/latest/training/dynamic-context-parallel.html) · [CP 与变长调度](model-parallel.md#变长样本的打包与-cp-分组)
 
 合并 4 个和 8 个有效目标做 token mean 时，两篇文档权重应为 $1/3$ 与 $2/3$。测试时给短文每个目标赋损失 1、长文赋 4，全局均值应为 $(4+32)/12=3$；直接等权平均两篇文档均值会错成 2.5。接入流水线时，还须确认下游 stage 随当前 microbatch 切换通信组，避免误用静态组导致切组后卡死或掩码错位。
 

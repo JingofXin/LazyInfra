@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="254" viewBox="0 0 504 254" role="img" aria-labelledby="title desc">
+  <title id="title">两层前向中的权重交换与本地激活</title>
+  <desc id="desc">两层各做一次权重 AllGather。rank 0 保管各层第一行，rank 1 保管第二行。第一层拼齐两行 [1,2]、[3,4] 后，两卡各自将输入 [1,1]、[2,1] 映射为 [4,6]、[5,8]。释放第一层完整权重，本地激活保留。第二层拼齐两行 [2,1]、[1,0]，两卡分别算出 [14,4]、[18,5]。跨卡传输的是蓝色和绿色的权重片。</desc>
+  <style>
+    text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
+    .mid { text-anchor: middle; }
+    .label { font-size: 14px; fill: #506c65; }
+    .strong { font-weight: 600; }
+    .a, .b { fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+    .a { stroke: #186bb5; }
+    .b { stroke: #147347; stroke-dasharray: 4 2; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#186bb5"/></marker>
+    <marker id="b" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#147347"/></marker>
+  </defs>
+  <rect width="504" height="254" fill="#fcfdfb"/>
+  <text x="192" y="19" class="mid strong">rank 0</text>
+  <text x="402" y="19" class="mid strong">rank 1</text>
+  <path d="M9 26h481 M297 6v241" fill="none" stroke="#d1ded7"/>
+  <text x="8" y="49" class="label">本地输入 x</text>
+  <rect x="121" y="33" width="142" height="22" fill="#f4ead5" rx="4"/>
+  <text x="192.0" y="49" class="mid">[1, 1]</text>
+  <rect x="331" y="33" width="142" height="22" fill="#f4ead5" rx="4"/>
+  <text x="402.0" y="49" class="mid">[2, 1]</text>
+  <text x="8" y="77" class="label">第一层分片</text>
+  <rect x="105" y="61" width="86" height="22" fill="#dfeaf2" rx="4"/>
+  <text x="148.0" y="77" class="mid">A₀ [1, 2]</text>
+  <rect x="403" y="61" width="86" height="22" fill="#deede4" rx="4"/>
+  <text x="446.0" y="77" class="mid">B₀ [3, 4]</text>
+  <path d="M148 83v5h210v9" class="a" marker-end="url(#a)"/>
+  <path d="M446 83v10H236v4" class="b" marker-end="url(#b)"/>
+  <text x="8" y="116" class="label">AG 拼齐 W₀</text>
+  <rect x="105" y="100" width="86" height="22" fill="#dfeaf2" rx="4"/>
+  <text x="148.0" y="116" class="mid">A₀ [1, 2]</text>
+  <rect x="193" y="100" width="86" height="22" fill="#deede4" rx="4"/>
+  <text x="236.0" y="116" class="mid">B₀ [3, 4]</text>
+  <rect x="315" y="100" width="86" height="22" fill="#dfeaf2" rx="4"/>
+  <text x="358.0" y="116" class="mid">A₀ [1, 2]</text>
+  <rect x="403" y="100" width="86" height="22" fill="#deede4" rx="4"/>
+  <text x="446.0" y="116" class="mid">B₀ [3, 4]</text>
+  <text x="8" y="145" class="label">本地 h = xW₀</text>
+  <rect x="121" y="129" width="142" height="22" fill="#f4ead5" rx="4"/>
+  <text x="192.0" y="145" class="mid">[4, 6]</text>
+  <rect x="331" y="129" width="142" height="22" fill="#f4ead5" rx="4"/>
+  <text x="402.0" y="145" class="mid">[5, 8]</text>
+  <text x="8" y="173" class="label">第二层分片</text>
+  <rect x="105" y="157" width="86" height="22" fill="#dfeaf2" rx="4"/>
+  <text x="148.0" y="173" class="mid">A₁ [2, 1]</text>
+  <rect x="403" y="157" width="86" height="22" fill="#deede4" rx="4"/>
+  <text x="446.0" y="173" class="mid">B₁ [1, 0]</text>
+  <path d="M148 179v5h210v9" class="a" marker-end="url(#a)"/>
+  <path d="M446 179v10H236v4" class="b" marker-end="url(#b)"/>
+  <text x="8" y="212" class="label">AG 拼齐 W₁</text>
+  <rect x="105" y="196" width="86" height="22" fill="#dfeaf2" rx="4"/>
+  <text x="148.0" y="212" class="mid">A₁ [2, 1]</text>
+  <rect x="193" y="196" width="86" height="22" fill="#deede4" rx="4"/>
+  <text x="236.0" y="212" class="mid">B₁ [1, 0]</text>
+  <rect x="315" y="196" width="86" height="22" fill="#dfeaf2" rx="4"/>
+  <text x="358.0" y="212" class="mid">A₁ [2, 1]</text>
+  <rect x="403" y="196" width="86" height="22" fill="#deede4" rx="4"/>
+  <text x="446.0" y="212" class="mid">B₁ [1, 0]</text>
+  <text x="8" y="240" class="label">本地 y = hW₁</text>
+  <rect x="121" y="224" width="142" height="22" fill="#f4ead5" rx="4"/>
+  <text x="192.0" y="240" class="mid">[14, 4]</text>
+  <rect x="331" y="224" width="142" height="22" fill="#f4ead5" rx="4"/>
+  <text x="402.0" y="240" class="mid">[18, 5]</text>
+</svg>

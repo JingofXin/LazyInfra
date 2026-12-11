@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="201" viewBox="0 0 544 201" role="img" aria-labelledby="title desc">
+  <title id="title">各卡负责不同的注意力头，查询能看到相同的历史</title>
+  <desc id="desc">上排每个窄格是一个查询头，四个相邻窄格共用一个键值头。卡零负责前十六个查询头，卡一负责后十六个。下方对照其中两个头对同一句话的注意力，头零赋给阳光百分之四十五，头十六赋给落在百分之四十五。未来的上在两行均被屏蔽。</desc>
+  <style>
+    text { font: 16px system-ui, "PingFang SC", sans-serif; fill: #233d34 }
+    .title, .selected { font-weight: 650 }
+    .left, .token { font-size: 15px }
+    .small { font-size: 14px; fill: #495d54 }
+    .head0 { fill: #32654f; font-weight: 650 }
+    .head1 { fill: #825918; font-weight: 650 }
+    .value { font-variant-numeric: tabular-nums }
+    .mask { fill: #65716b }
+  </style>
+  <defs><pattern id="masked" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f2f2ed"/><path d="M-1 1l2-2 M0 6l6-6 M5 7l2-2" stroke="#e0e3dd" stroke-width="1"/></pattern></defs>
+  <text x="193" y="22" text-anchor="middle" class="title">卡 0 · 查询头 0–15</text>
+  <text x="419" y="22" text-anchor="middle" class="title">卡 1 · 查询头 16–31</text>
+  <text x="7" y="52" text-anchor="start" class="left">查询头</text>
+  <text x="7" y="78" text-anchor="start" class="left">键值头</text>
+  <rect x="86" y="36" width="10" height="21" rx="1.5" fill="#38795f"/>
+  <rect x="98" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <rect x="110" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <rect x="122" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <text x="109" y="78" text-anchor="middle" class="small">KV0</text>
+  <rect x="141" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <rect x="153" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <rect x="165" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <rect x="177" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <text x="164" y="78" text-anchor="middle" class="small">KV1</text>
+  <rect x="196" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <rect x="208" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <rect x="220" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <rect x="232" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <text x="219" y="78" text-anchor="middle" class="small">KV2</text>
+  <rect x="251" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <rect x="263" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <rect x="275" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <rect x="287" y="36" width="10" height="21" rx="1.5" fill="#b6dcca"/>
+  <text x="274" y="78" text-anchor="middle" class="small">KV3</text>
+  <rect x="314" y="36" width="10" height="21" rx="1.5" fill="#a16f27"/>
+  <rect x="326" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <rect x="338" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <rect x="350" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <text x="337" y="78" text-anchor="middle" class="small">KV4</text>
+  <rect x="369" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <rect x="381" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <rect x="393" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <rect x="405" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <text x="392" y="78" text-anchor="middle" class="small">KV5</text>
+  <rect x="424" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <rect x="436" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <rect x="448" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <rect x="460" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <text x="447" y="78" text-anchor="middle" class="small">KV6</text>
+  <rect x="479" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <rect x="491" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <rect x="503" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <rect x="515" y="36" width="10" height="21" rx="1.5" fill="#efcf91"/>
+  <text x="502" y="78" text-anchor="middle" class="small">KV7</text>
+  <path d="M6 95H537" stroke="#cbd3cb"/>
+  <text x="7" y="121" text-anchor="start" class="left">查询「窗台」</text>
+  <text x="127" y="121" text-anchor="middle" class="token">清晨</text>
+  <text x="182" y="121" text-anchor="middle" class="token">的</text>
+  <text x="237" y="121" text-anchor="middle" class="token">阳光</text>
+  <text x="292" y="121" text-anchor="middle" class="token">穿过</text>
+  <text x="347" y="121" text-anchor="middle" class="token">树梢</text>
+  <text x="402" y="121" text-anchor="middle" class="token">落在</text>
+  <text x="457" y="121" text-anchor="middle" class="token selected">窗台</text>
+  <text x="512" y="121" text-anchor="middle" class="token">上</text>
+  <text x="7" y="153" text-anchor="start" class="head0">卡 0 · 头 0</text>
+  <rect x="102" y="132" width="50" height="27" rx="3" fill="#edf5ef"/>
+  <text x="127" y="151" text-anchor="middle" class="value">5%</text>
+  <rect x="157" y="132" width="50" height="27" rx="3" fill="#edf5ef"/>
+  <text x="182" y="151" text-anchor="middle" class="value">5%</text>
+  <rect x="212" y="132" width="50" height="27" rx="3" fill="#7fb89b"/>
+  <text x="237" y="151" text-anchor="middle" class="value">45%</text>
+  <rect x="267" y="132" width="50" height="27" rx="3" fill="#edf5ef"/>
+  <text x="292" y="151" text-anchor="middle" class="value">5%</text>
+  <rect x="322" y="132" width="50" height="27" rx="3" fill="#d8ebdf"/>
+  <text x="347" y="151" text-anchor="middle" class="value">10%</text>
+  <rect x="377" y="132" width="50" height="27" rx="3" fill="#d8ebdf"/>
+  <text x="402" y="151" text-anchor="middle" class="value">10%</text>
+  <rect x="432" y="132" width="50" height="27" rx="3" fill="#bbdcca"/>
+  <text x="457" y="151" text-anchor="middle" class="value">20%</text>
+  <rect x="487" y="132" width="50" height="27" rx="3" fill="url(#masked)"/>
+  <text x="512" y="151" text-anchor="middle" class="mask">×</text>
+  <text x="7" y="187" text-anchor="start" class="head1">卡 1 · 头 16</text>
+  <rect x="102" y="166" width="50" height="27" rx="3" fill="#fbf4e6"/>
+  <text x="127" y="185" text-anchor="middle" class="value">5%</text>
+  <rect x="157" y="166" width="50" height="27" rx="3" fill="#fbf4e6"/>
+  <text x="182" y="185" text-anchor="middle" class="value">5%</text>
+  <rect x="212" y="166" width="50" height="27" rx="3" fill="#f5e5c8"/>
+  <text x="237" y="185" text-anchor="middle" class="value">10%</text>
+  <rect x="267" y="166" width="50" height="27" rx="3" fill="#fbf4e6"/>
+  <text x="292" y="185" text-anchor="middle" class="value">5%</text>
+  <rect x="322" y="166" width="50" height="27" rx="3" fill="#f5e5c8"/>
+  <text x="347" y="185" text-anchor="middle" class="value">10%</text>
+  <rect x="377" y="166" width="50" height="27" rx="3" fill="#dbad60"/>
+  <text x="402" y="185" text-anchor="middle" class="value">45%</text>
+  <rect x="432" y="166" width="50" height="27" rx="3" fill="#f0d39c"/>
+  <text x="457" y="185" text-anchor="middle" class="value">20%</text>
+  <rect x="487" y="166" width="50" height="27" rx="3" fill="url(#masked)"/>
+  <text x="512" y="185" text-anchor="middle" class="mask">×</text>
+</svg>

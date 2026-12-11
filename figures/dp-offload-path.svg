@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="149" viewBox="0 0 500 149" role="img" aria-labelledby="title desc">
+  <title id="title">CPU 更新与 NVMe 暂存路径</title>
+  <desc id="desc">GPU 发送已归约的本片梯度到 CPU。CPU 维护主权重、梯度均值矩阵和梯度平方均值矩阵，更新后将计算权重回传 GPU。若使用 NVMe，卸载的状态在 CPU 主存与 NVMe 间暂存和读写。</desc>
+  <style>
+    text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
+    .label { font-size: 14px; fill: #506c65; }
+    .bold { font-weight: 600; }
+  </style>
+  <rect width="500" height="149" fill="#fcfdfb"/>
+  <text x="14" y="24" text-anchor="start" class="bold">GPU</text>
+  <text x="195" y="24" text-anchor="start" class="bold">CPU / 主存</text>
+  <text x="399" y="24" text-anchor="start" class="bold">NVMe</text>
+  <path d="M10 32 L491 32" stroke="#c4d4ca" fill="none"/>
+  <rect x="10" y="44" width="103" height="26" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="61.5" y="62.0" text-anchor="middle" class="">本片梯度</text>
+  <rect x="166" y="44" width="158" height="26" rx="3" fill="#deede4" stroke="none"/>
+  <text x="245.0" y="62.0" text-anchor="middle" class="">用主权重、m、v 更新</text>
+  <text x="138" y="63" text-anchor="middle" class="">→</text>
+  <text x="138" y="90" text-anchor="middle" class="label">PCIe</text>
+  <rect x="10" y="107" width="103" height="26" rx="3" fill="#deede4" stroke="none"/>
+  <text x="61.5" y="125.0" text-anchor="middle" class="">本片新权重</text>
+  <rect x="166" y="107" width="158" height="26" rx="3" fill="#deede4" stroke="none"/>
+  <text x="245.0" y="125.0" text-anchor="middle" class="">转回计算精度</text>
+  <text x="137" y="126" text-anchor="middle" class="">←</text>
+  <path d="M245 72v29m-4-5 4 5 4-5" stroke="#648878" fill="none"/>
+  <rect x="373" y="66" width="116" height="37" rx="3" fill="#f3e7cf" stroke="none"/>
+  <text x="431.0" y="89.5" text-anchor="middle" class="">卸载的状态</text>
+  <path d="M326 80h40m-5-4 5 4-5 4 M367 93h-40m5-4-5 4 5 4" stroke="#8c866c" stroke-dasharray="3 2" fill="none"/>
+  <text x="431" y="123" text-anchor="middle" class="label">按需读写</text>
+</svg>

@@ -1,92 +1,5 @@
 [
   {
-    "section": "6.1",
-    "heading": "AllReduce 如何让每个副本获得同一份和",
-    "file": "pytorch-distributed-all_reduce.webp",
-    "caption": "上排四个 rank 各持一个输入。沿箭头做逐元素归约，下排每个 rank 都得到同一个结果。框下的四色标记表示四个输入都参与了运算。若操作为 SUM、四个标量分别为 1、2、3、4，则每个 rank 得到 10。",
-    "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/all_reduce.png",
-    "author": "PyTorch Tutorials 贡献者",
-    "license": "BSD 3-Clause",
-    "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
-    "method": "source",
-    "anchor_text": "AllReduce SUM先对同坐标的输入求和，再让所有成员都得到这个和。R0提供[1,2]、R1提供[3,4]，完成后两卡各得到[4,6]。每卡输入与输出都是两项，不能与输出四项的AllGather混淆。",
-    "anchor_id": "fig-3-1-7",
-    "anchor_aliases": [
-      "fig-3-1-6"
-    ]
-  },
-  {
-    "section": "6.1",
-    "heading": "AllGather：让每个进程拿到完整拼接结果",
-    "file": "pytorch-distributed-all_gather.webp",
-    "caption": "先按进程给各输入分片编号，再沿箭头检查每个输出都包含哪些原分片。图示 AllGather 收集数据，数值在此处没有相加。",
-    "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/all_gather.png",
-    "author": "PyTorch Tutorials 贡献者",
-    "license": "BSD 3-Clause",
-    "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
-    "method": "source",
-    "anchor_text": "AllGather把Gather的“只有根得到完整结果”改为“每个成员都得到完整结果”。R0输入[1,2]、R1输入[3,4]，完成后两卡各持[1,2,3,4]。元素没有相加，R0的两项仍在前面，R1的两项仍在后面。",
-    "anchor_id": "fig-3-1-5"
-  },
-  {
-    "section": "6.1",
-    "heading": "Broadcast 和 Reduce 由谁读写根节点的值",
-    "file": "pytorch-distributed-broadcast.webp",
-    "caption": "根进程的一份输入复制给多个接收者。按箭头检查各副本来源；这张图只说明Broadcast的前向数据去向。",
-    "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/broadcast.png",
-    "author": "PyTorch Tutorials 贡献者",
-    "license": "BSD 3-Clause",
-    "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
-    "method": "source",
-    "anchor_text": "Broadcast（广播）由根提供一份完整输入。若R0的输入是[1,2]，完成后R0、R1的有效输出都为[1,2]。R1原接收缓冲里的[3,4]不会参与运算，也不会与根的数据相加。",
-    "anchor_id": "fig-3-1-9",
-    "anchor_aliases": [
-      "fig-3-1-8"
-    ]
-  },
-  {
-    "section": "6.1",
-    "heading": "Gather 和 Scatter 怎样保留每个来源的位置",
-    "file": "pytorch-distributed-gather.webp",
-    "caption": "Gather保留各来源的槽位并在根收集，不对这些元素求和。",
-    "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/gather.png",
-    "author": "PyTorch Tutorials 贡献者",
-    "license": "BSD 3-Clause",
-    "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
-    "method": "source",
-    "anchor_text": "Gather（收集到根）保留每个来源的元素，不做加法。R0提供[1,2]，R1提供[3,4]，根R0按组内rank顺序收到两块，逻辑拼接结果是[1,2,3,4]；R1没有完整收集结果。实际API也可能把各块分别写入列表，这不改变槽位归属。",
-    "anchor_id": "fig-3-1-12",
-    "anchor_aliases": [
-      "fig-3-1-11"
-    ]
-  },
-  {
-    "section": "6.1",
-    "heading": "Gather 和 Scatter 怎样保留每个来源的位置",
-    "file": "pytorch-distributed-scatter.webp",
-    "caption": "从根进程的槽位反向追踪 Scatter：每个接收进程只取得指定的部分。这与把整个根张量广播给每个进程有不同的结果形状。",
-    "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/scatter.png",
-    "author": "PyTorch Tutorials 贡献者",
-    "license": "BSD 3-Clause",
-    "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
-    "method": "source",
-    "anchor_text": "Scatter（从根分发）从根的一份数据中取出不同块。R0提供[1,2,3,4]，约定前两项给R0、后两项给R1，输出分别为[1,2]、[3,4]。它不是Broadcast：广播使每个接收者都拿到完整四项，Scatter只给各自那一块。",
-    "anchor_id": "fig-3-1-13"
-  },
-  {
-    "section": "6.1",
-    "heading": "Send 和 Recv 怎样跨过流水线的切口",
-    "file": "pytorch-distributed-send_recv.webp",
-    "caption": "配对查看发送端与接收端。流水线跨 stage 传激活时，还需约定消息的源、目的、形状与微批，否则单端出现发送调用仍不能证明收发成功。",
-    "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/send_recv.png",
-    "author": "PyTorch Tutorials 贡献者",
-    "license": "BSD 3-Clause",
-    "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
-    "method": "source",
-    "anchor_text": "两个等长微批即使交换顺序也可能通过形状与类型检查，却把梯度接到别的样本。用可辨识的样本值核对源和目的、方向、形状、微批序号以及实际完成时刻。匹配能力依后端而定，不能假定用户标签总能区分微批。异步时，发送缓冲复用要等后端读完，接收方读取要等写入完成。 [PyTorch 分布式原语](https://docs.pytorch.org/docs/2.15/distributed.html)",
-    "anchor_id": "fig-3-1-15"
-  },
-  {
     "section": "R.2",
     "heading": "",
     "file": "pytorch-distributed-reduce.webp",
@@ -110,7 +23,8 @@
     "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
     "method": "source",
     "anchor_text": "前向结束若释放了完整权重，计算输入梯度前要重新收集。反向 dW 经 RS 交给 owner，更新后的分片留在原处，待下次使用再拼。",
-    "anchor_id": "fig-1-1-12"
+    "anchor_id": "fig-1-1-12",
+    "replaced_by": "topic-7-2-zero-3与fsdp"
   },
   {
     "section": "7.3",
@@ -123,7 +37,8 @@
     "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
     "method": "source",
     "anchor_text": "按单元和前反向阶段数逻辑请求，并核对完整缓冲的释放位置。一次请求可以拆成多个内核，重算也可能再次调用前向并触发 AG。FSDP2 的 `reshard_after_forward=None` 对根单元按 `False`，对其他单元按 `True`。",
-    "anchor_id": "fig-1-1-17"
+    "anchor_id": "fig-1-1-17",
+    "replaced_by": "topic-7-3-前向释放权重后的反向拼回"
   },
   {
     "section": "8.1",
@@ -136,7 +51,8 @@
     "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
     "method": "source",
     "anchor_text": "目标落在第二张卡首行时，先判定本卡是否持有该类，再用全局 ID 减去本卡起始索引。若前向对齐但整行梯度和明显偏离零，检查是否有非目标卡也扣了一次一。把局部梯度沿词表轴拼回，逐类别对比，并覆盖跨分片目标、标签平滑和 ignore index。若参考语义排除词表补齐类，最大值、指数和与平滑类别计数都要采用同一词表范围。按有效监督 token 做全局平均时，分母按 DP 更新窗口统计。整个窗口无有效标签时，按训练契约处理。",
-    "anchor_id": "fig-2-1-15"
+    "anchor_id": "fig-2-1-15",
+    "replaced_by": "topic-8-1-分片词表交叉熵的归约"
   },
   {
     "section": "22.4",
@@ -297,7 +213,8 @@
     "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
     "method": "source",
     "anchor_text": "两表总长都是 10 格。每一级有四次前向、四次反向，忙 8 格、空 2 格；所以这个例子的空槽率是 $2",
-    "anchor_id": "fig-1-4-5"
+    "anchor_id": "fig-1-4-5",
+    "replaced_by": "topic-8-3-微批调度的流水线气泡与激活峰值"
   },
   {
     "section": "8.3",
@@ -310,6 +227,7 @@
     "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
     "method": "source",
     "anchor_text": "扫描微批大小时，同时记录空槽、单批计算耗时和消息启动。若图像路径的等待在纯文本对照中消失，先比较视觉级何",
-    "anchor_id": "fig-1-4-9"
+    "anchor_id": "fig-1-4-9",
+    "replaced_by": "topic-8-3-微批调度的流水线气泡与激活峰值"
   }
 ]

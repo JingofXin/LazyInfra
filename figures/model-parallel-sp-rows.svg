@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="363" viewBox="0 0 548 363" role="img" aria-labelledby="title desc">
+  <title id="title">序列并行的两个通信边界，左列前向，右列反向</title>
+  <desc id="desc">只追踪位置 6「窗台」的通信箭头。下投影的两份部分和经归约散发后在卡一相加，逐行运算后全收集。反向先归约散发输入梯度，逐行反传，再全收集供下投影反向使用。</desc>
+  <style>
+    text { font: 16px system-ui, "PingFang SC", sans-serif; fill: #243c33; text-anchor: middle }
+    .title { font-size: 18px; font-weight: 660 } .op { font-weight: 640 } .note { font-size: 14px; fill: #46594f }
+    .card0 { fill: #d2e9dc } .card1 { fill: #f5dfb6 } .shared { fill: #e8ede8 }
+    .guide { stroke: #c6d0c8; fill: none } .fwd, .back { fill: none; stroke: #476b5a; stroke-width: 1.9; stroke-linejoin: round; marker-end: url(#arrow) }
+    .back { stroke: #745b33; marker-end: url(#reverse) }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#476b5a"/></marker>
+    <marker id="reverse" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#745b33"/></marker>
+  </defs>
+  <text x="136" y="23" class="title">前向 ↓ 传激活</text>
+  <text x="410" y="23" class="title">反向 ↑ 传梯度</text>
+  <path d="M273 5v330" class="guide"/>
+  <text x="136" y="52">下投影 ·「窗台」的两份部分和</text>
+  <text x="410" y="52">下投影反向 · 两卡各读 8 行梯度</text>
+  <rect x="6" y="62" width="125" height="28" rx="4" class="card0"/>
+  <text x="68.5" y="81.5">卡 0　p₀</text>
+  <rect x="142" y="62" width="125" height="28" rx="4" class="card1"/>
+  <text x="204.5" y="81.5">卡 1　p₁</text>
+  <rect x="280" y="62" width="125" height="28" rx="4" class="card0"/>
+  <text x="342.5" y="81.5">卡 0　0–7</text>
+  <rect x="417" y="62" width="125" height="28" rx="4" class="card1"/>
+  <text x="479.5" y="81.5">卡 1　0–7</text>
+  <path d="M68 92v9l137 23v13" class="fwd"/>
+  <path d="M215 92v44" class="fwd"/>
+  <text x="86" y="134" class="op">ReduceScatter</text>
+  <path d="M470 140V113L343 99V94" class="back"/>
+  <path d="M481 140V95" class="back"/>
+  <text x="350" y="134" class="op">AllGather</text>
+  <rect x="6" y="148" width="125" height="46" rx="4" class="card0"/>
+  <text x="68.5" y="176.5">卡 0　0–3</text>
+  <rect x="142" y="148" width="125" height="46" rx="4" class="card1"/>
+  <text x="204.5" y="176.5">卡 1　4–7</text>
+  <rect x="280" y="148" width="125" height="46" rx="4" class="card0"/>
+  <text x="342.5" y="176.5">卡 0　0–3</text>
+  <rect x="417" y="148" width="125" height="46" rx="4" class="card1"/>
+  <text x="479.5" y="176.5">卡 1　4–7</text>
+  <text x="136" y="215" class="note">「窗台」在卡 1　p₀ + p₁</text>
+  <text x="410" y="215" class="op">逐行反传归一化、残差</text>
+  <text x="136" y="241" class="op">逐行加残差、归一化</text>
+  <text x="410" y="241" class="note">卡 1 收到「窗台」的 g₀ + g₁</text>
+  <path d="M202 249v15L70 280v10" class="fwd"/>
+  <path d="M214 249v41" class="fwd"/>
+  <text x="68" y="272" class="op">AllGather</text>
+  <path d="M342 291v-10l127-22v-10" class="back"/>
+  <path d="M481 291v-42" class="back"/>
+  <text x="350" y="261" class="op">ReduceScatter</text>
+  <rect x="6" y="296" width="125" height="28" rx="4" class="card0"/>
+  <text x="68.5" y="315.5">卡 0　0–7</text>
+  <rect x="142" y="296" width="125" height="28" rx="4" class="card1"/>
+  <text x="204.5" y="315.5">卡 1　0–7</text>
+  <rect x="280" y="296" width="125" height="28" rx="4" class="card0"/>
+  <text x="342.5" y="315.5">卡 0　g₀</text>
+  <rect x="417" y="296" width="125" height="28" rx="4" class="card1"/>
+  <text x="479.5" y="315.5">卡 1　g₁</text>
+  <text x="136" y="349">下一次列投影读全部 8 行</text>
+  <text x="410" y="349">下一次列投影的输入梯度</text>
+</svg>
