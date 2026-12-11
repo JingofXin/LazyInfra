@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 524" role="img" aria-labelledby="title desc">
+  <title id="title">权重如何拼齐，b 和权重梯度分别向哪里传送</title>
+  <desc id="desc">上部交换权重，两片构成完整 E3 或 E2。中部 b 访问两位专家。底部返回棕色虚线表示的权重梯度片，交给常驻持有者。</desc>
+  <defs><marker id="a4b605b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4b605b"/></marker><marker id="a224f85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224f85"/></marker><marker id="a17685c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#17685c"/></marker><marker id="a92512d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92512d"/></marker><marker id="a20332f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20332f"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#dfefe9"/><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#97bbaf" stroke-width="1"/></pattern></defs>
+  <style>text {font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+  <rect width="520" height="524" fill="#fcfbf7"/>
+  <rect x="12" y="8" width="221" height="37" rx="6" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <rect x="287" y="8" width="221" height="37" rx="6" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="122" y="33" text-anchor="middle" font-size="18" font-weight="690" fill="#20332f">卡 0   ·   常驻片 0</text>
+  <text x="398" y="33" text-anchor="middle" font-size="18" font-weight="690" fill="#20332f">卡 1   ·   常驻片 1</text>
+  <rect x="22" y="58" width="88" height="30" rx="4" fill="#dfefe9" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="66.0" y="78.1" text-anchor="middle" font-size="15" font-weight="630" fill="#17685c">E2 · 片 0</text>
+  <rect x="117" y="58" width="88" height="30" rx="4" fill="#dfefe9" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="161.0" y="78.1" text-anchor="middle" font-size="15" font-weight="630" fill="#17685c">E3 · 片 0</text>
+  <rect x="302" y="58" width="88" height="30" rx="4" fill="#dfefe9" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="346.0" y="78.1" text-anchor="middle" font-size="15" font-weight="630" fill="#17685c">E2 · 片 1</text>
+  <rect x="397" y="58" width="88" height="30" rx="4" fill="#dfefe9" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="441.0" y="78.1" text-anchor="middle" font-size="15" font-weight="630" fill="#17685c">E3 · 片 1</text>
+  <path d="M111 90V159" fill="none" stroke="#c7d1cb" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <path d="M409 90V159" fill="none" stroke="#c7d1cb" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <text x="260.0" y="111" text-anchor="middle" font-size="16" font-weight="620" fill="#17685c">权重  E2 的片 0</text>
+  <path d="M111 118H409" fill="none" stroke="#17685c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a17685c)"/>
+  <text x="260.0" y="143" text-anchor="middle" font-size="16" font-weight="620" fill="#17685c">权重  E3 的片 1</text>
+  <path d="M409 150H111" fill="none" stroke="#17685c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a17685c)"/>
+  <rect x="11" y="164" width="217" height="74" rx="6" fill="#ffffff" stroke="#17685c" stroke-width="1.6"/>
+  <text x="119" y="188" text-anchor="middle" font-size="19" font-weight="690" fill="#17685c">完整 E3</text>
+  <rect x="23" y="197" width="94" height="30" rx="4" fill="#dfefe9" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="70.0" y="217.44" text-anchor="middle" font-size="16" font-weight="630" fill="#17685c">片 0</text>
+  <rect x="121" y="197" width="94" height="30" rx="4" fill="url(#hatch)" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="168.0" y="217.44" text-anchor="middle" font-size="16" font-weight="630" fill="#17685c">片 1</text>
+  <rect x="292" y="164" width="217" height="74" rx="6" fill="#ffffff" stroke="#17685c" stroke-width="1.6"/>
+  <text x="400" y="188" text-anchor="middle" font-size="19" font-weight="690" fill="#17685c">完整 E2</text>
+  <rect x="304" y="197" width="94" height="30" rx="4" fill="#dfefe9" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="351.0" y="217.44" text-anchor="middle" font-size="16" font-weight="630" fill="#17685c">片 0</text>
+  <rect x="402" y="197" width="94" height="30" rx="4" fill="url(#hatch)" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="449.0" y="217.44" text-anchor="middle" font-size="16" font-weight="630" fill="#17685c">片 1</text>
+  <path d="M12 250H508" fill="none" stroke="#c7d1cb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="15" y="275" text-anchor="start" font-size="17" font-weight="710" fill="#20332f">b 的前向</text>
+  <path d="M111 280V377" fill="none" stroke="#c7d1cb" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <path d="M409 280V377" fill="none" stroke="#c7d1cb" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <text x="260.0" y="302" text-anchor="middle" font-size="16" font-weight="620" fill="#224f85">b 的一行输入</text>
+  <path d="M111 309H409" fill="none" stroke="#224f85" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a224f85)"/>
+  <rect x="12" y="318" width="198" height="32" rx="4" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="111.0" y="339.78" text-anchor="middle" font-size="17" font-weight="630" fill="#20332f">本地算 E3(b)</text>
+  <rect x="310" y="318" width="198" height="32" rx="4" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="409.0" y="339.78" text-anchor="middle" font-size="17" font-weight="630" fill="#20332f">远端算 E2(b)</text>
+  <text x="260.0" y="372" text-anchor="middle" font-size="16" font-weight="620" fill="#224f85">E2(b) 的输出</text>
+  <path d="M409 379H111" fill="none" stroke="#224f85" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a224f85)"/>
+  <text x="115" y="400" text-anchor="middle" font-size="17" font-weight="650" fill="#20332f">两路加权合并</text>
+  <path d="M12 416H508" fill="none" stroke="#c7d1cb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="15" y="442" text-anchor="start" font-size="17" font-weight="710" fill="#20332f">反向完成后 · 梯度送回常驻卡</text>
+  <path d="M111 446V510" fill="none" stroke="#c7d1cb" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <path d="M409 446V510" fill="none" stroke="#c7d1cb" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <text x="260.0" y="465" text-anchor="middle" font-size="16" font-weight="620" fill="#92512d">E3 的权重梯度片 1</text>
+  <path d="M111 472H409" fill="none" stroke="#92512d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#a92512d)"/>
+  <text x="260.0" y="499" text-anchor="middle" font-size="16" font-weight="620" fill="#92512d">E2 的权重梯度片 0</text>
+  <path d="M409 506H111" fill="none" stroke="#92512d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#a92512d)"/>
+</svg>

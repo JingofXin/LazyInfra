@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 343" role="img" aria-labelledby="title desc">
+  <title id="title">跟着 c 看两次本地重排</title>
+  <desc id="desc">蓝色高亮 c。来源顺序 a、c、d 变为 E0 的 a、d 和 E1 的 c；专家输出再恢复 a、c、d 的来源顺序，仍在卡 0。</desc>
+  <defs><marker id="a4b605b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4b605b"/></marker><marker id="a224f85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224f85"/></marker><marker id="a17685c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#17685c"/></marker><marker id="a92512d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92512d"/></marker><marker id="a20332f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20332f"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#dfefe9"/><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#97bbaf" stroke-width="1"/></pattern></defs>
+  <style>text {font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+  <rect width="520" height="343" fill="#fcfbf7"/>
+  <text x="17" y="26" text-anchor="start" font-size="19" font-weight="680" fill="#20332f">卡 0 的接收与回传缓冲区</text>
+  <text x="210" y="55" text-anchor="middle" font-size="15" font-weight="540" fill="#4b605b">槽 0</text>
+  <text x="318" y="55" text-anchor="middle" font-size="15" font-weight="540" fill="#4b605b">槽 1</text>
+  <text x="426" y="55" text-anchor="middle" font-size="15" font-weight="540" fill="#4b605b">槽 2</text>
+  <text x="15" y="91" text-anchor="start" font-size="17" font-weight="650" fill="#20332f">按来源接收</text>
+  <rect x="163" y="66" width="95" height="35" rx="4" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="210.5" y="89.28" text-anchor="middle" font-size="17" font-weight="630" fill="#20332f">a → E0</text>
+  <rect x="271" y="66" width="95" height="35" rx="4" fill="#e3effa" stroke="#224f85" stroke-width="1"/>
+  <text x="318.5" y="89.28" text-anchor="middle" font-size="17" font-weight="630" fill="#224f85">c → E1</text>
+  <rect x="379" y="66" width="95" height="35" rx="4" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="426.5" y="89.28" text-anchor="middle" font-size="17" font-weight="630" fill="#20332f">d → E0</text>
+  <path d="M210 102 C210 119 210 139 210 156" fill="none" stroke="#4b605b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4b605b)"/>
+  <path d="M318 102 C318 119 426 139 426 156" fill="none" stroke="#224f85" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a224f85)"/>
+  <path d="M426 102 C426 119 318 139 318 156" fill="none" stroke="#4b605b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4b605b)"/>
+  <text x="15" y="185" text-anchor="start" font-size="17" font-weight="650" fill="#20332f">按专家计算</text>
+  <rect x="163" y="160" width="95" height="35" rx="4" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="210.5" y="183.28" text-anchor="middle" font-size="17" font-weight="630" fill="#20332f">E0(a)</text>
+  <rect x="271" y="160" width="95" height="35" rx="4" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="318.5" y="183.28" text-anchor="middle" font-size="17" font-weight="630" fill="#20332f">E0(d)</text>
+  <rect x="379" y="160" width="95" height="35" rx="4" fill="#e3effa" stroke="#224f85" stroke-width="1"/>
+  <text x="426.5" y="183.28" text-anchor="middle" font-size="17" font-weight="630" fill="#224f85">E1(c)</text>
+  <path d="M210 196 C210 213 210 233 210 250" fill="none" stroke="#4b605b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4b605b)"/>
+  <path d="M318 196 C318 213 426 233 426 250" fill="none" stroke="#4b605b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4b605b)"/>
+  <path d="M426 196 C426 213 318 233 318 250" fill="none" stroke="#224f85" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a224f85)"/>
+  <text x="15" y="279" text-anchor="start" font-size="17" font-weight="650" fill="#20332f">按来源排回</text>
+  <rect x="163" y="254" width="95" height="35" rx="4" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="210.5" y="277.28" text-anchor="middle" font-size="17" font-weight="630" fill="#20332f">E0(a)</text>
+  <rect x="271" y="254" width="95" height="35" rx="4" fill="#e3effa" stroke="#224f85" stroke-width="1"/>
+  <text x="318.5" y="277.28" text-anchor="middle" font-size="17" font-weight="630" fill="#224f85">E1(c)</text>
+  <rect x="379" y="254" width="95" height="35" rx="4" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="426.5" y="277.28" text-anchor="middle" font-size="17" font-weight="630" fill="#20332f">E0(d)</text>
+  <path d="M272 295v6h200v-6" fill="none" stroke="#4b605b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="210" y="325" text-anchor="middle" font-size="16" font-weight="540" fill="#4b605b">本地留下</text>
+  <text x="371" y="325" text-anchor="middle" font-size="16" font-weight="540" fill="#4b605b">下一步发回卡 1</text>
+</svg>

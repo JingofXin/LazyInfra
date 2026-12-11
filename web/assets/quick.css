@@ -197,7 +197,7 @@ main.quick-layout{display:block}
 #quick-detail .math-display math{min-width:100%;font-size:1.1em}
 #quick-detail .math-display math:not(:has(> semantics > mtable[width="100%"])){width:max-content}
 #quick-detail .book-plate,#quick-detail .inline-diagram{margin:16px auto;max-width:100%}
-#quick-detail .inline-diagram[id^="diagram-dp-"]{max-width:min(100%,32.5rem)}
+#quick-detail .inline-diagram:is([id^="diagram-dp-"],[id^="diagram-ep-"]){max-width:min(100%,32.5rem)}
 #quick-detail .plate-image{display:block;text-align:center}
 #quick-detail img{display:block;max-width:100%;width:auto;height:auto;max-height:38rem;object-fit:contain;margin:auto}
 #quick-detail figcaption{font-size:13px;color:var(--muted);margin:6px 0;line-height:1.6}

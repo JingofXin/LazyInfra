@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 367" role="img" aria-labelledby="title desc">
+  <title id="title">按来源和目的地数八条专家任务</title>
+  <desc id="desc">a、b、c、d 是四个 token 位置，各对应一行输入。E0–E3 是四位专家；b·E2 表示 b 的输入行交给 E2 计算。右上格的三个槽是 a·E2、b·E2、b·E3。四格分别有 1、3、2、2 个槽，非对角的两个格子跨卡。</desc>
+  <defs><marker id="a4b605b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4b605b"/></marker><marker id="a224f85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224f85"/></marker><marker id="a17685c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#17685c"/></marker><marker id="a92512d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92512d"/></marker><marker id="a20332f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#20332f"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#dfefe9"/><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#97bbaf" stroke-width="1"/></pattern></defs>
+  <style>text {font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+  <rect width="520" height="367" fill="#fcfbf7"/>
+  <g font-size="17" fill="#20332f">
+    <text x="14" y="24"><tspan font-weight="680" fill="#224f85">a、b、c、d</tspan> 是四个 token 位置，各对应一行输入。</text>
+    <text x="14" y="49"><tspan font-weight="680" fill="#17685c">E0–E3</tspan> 是四位专家。b·E2 表示把 b 的输入行交给 E2 计算。</text>
+  </g>
+  <path d="M14 61H498" stroke="#c7d1cb"/>
+  <g transform="translate(0 66)">
+  <text x="201" y="27" text-anchor="middle" font-size="20" font-weight="700" fill="#20332f">到卡 0</text>
+  <text x="407" y="27" text-anchor="middle" font-size="20" font-weight="700" fill="#20332f">到卡 1</text>
+  <text x="201" y="51" text-anchor="middle" font-size="16" font-weight="650" fill="#17685c">E0 · E1</text>
+  <text x="407" y="51" text-anchor="middle" font-size="16" font-weight="650" fill="#17685c">E2 · E3</text>
+  <text x="14" y="97" text-anchor="start" font-size="17" font-weight="680" fill="#20332f">从卡 0</text>
+  <text x="14" y="124" text-anchor="start" font-size="16" font-weight="540" fill="#4b605b">a、b</text>
+  <text x="14" y="195" text-anchor="start" font-size="17" font-weight="680" fill="#20332f">从卡 1</text>
+  <text x="14" y="222" text-anchor="start" font-size="16" font-weight="540" fill="#4b605b">c、d</text>
+  <rect x="91" y="65" width="199" height="90" rx="6" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="103" y="91" text-anchor="start" font-size="15" font-weight="610" fill="#4b605b">本地保留</text>
+  <text x="275" y="92" text-anchor="end" font-size="17" font-weight="710" fill="#20332f">1 槽</text>
+  <rect x="101" y="107" width="55" height="28" rx="5" fill="#e3effa" stroke="#adc4d9" stroke-width="1"/>
+  <text x="128.5" y="127" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">a·E0</text>
+  <rect x="299" y="65" width="199" height="90" rx="6" fill="#f1f6fb" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="311" y="91" text-anchor="start" font-size="15" font-weight="610" fill="#224f85">跨卡派发</text>
+  <text x="483" y="92" text-anchor="end" font-size="17" font-weight="710" fill="#20332f">3 槽</text>
+  <rect x="309" y="107" width="55" height="28" rx="5" fill="#e3effa" stroke="#adc4d9" stroke-width="1"/>
+  <text x="336.5" y="127" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">a·E2</text>
+  <rect x="368" y="107" width="55" height="28" rx="5" fill="#e3effa" stroke="#adc4d9" stroke-width="1"/>
+  <text x="395.5" y="127" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">b·E2</text>
+  <rect x="427" y="107" width="55" height="28" rx="5" fill="#e3effa" stroke="#adc4d9" stroke-width="1"/>
+  <text x="454.5" y="127" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">b·E3</text>
+  <rect x="91" y="163" width="199" height="90" rx="6" fill="#f1f6fb" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="103" y="189" text-anchor="start" font-size="15" font-weight="610" fill="#224f85">跨卡派发</text>
+  <text x="275" y="190" text-anchor="end" font-size="17" font-weight="710" fill="#20332f">2 槽</text>
+  <rect x="101" y="205" width="55" height="28" rx="5" fill="#e3effa" stroke="#adc4d9" stroke-width="1"/>
+  <text x="128.5" y="225" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">c·E1</text>
+  <rect x="160" y="205" width="55" height="28" rx="5" fill="#e3effa" stroke="#adc4d9" stroke-width="1"/>
+  <text x="187.5" y="225" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">d·E0</text>
+  <rect x="299" y="163" width="199" height="90" rx="6" fill="#ffffff" stroke="#c7d1cb" stroke-width="1"/>
+  <text x="311" y="189" text-anchor="start" font-size="15" font-weight="610" fill="#4b605b">本地保留</text>
+  <text x="483" y="190" text-anchor="end" font-size="17" font-weight="710" fill="#20332f">2 槽</text>
+  <rect x="309" y="205" width="55" height="28" rx="5" fill="#e3effa" stroke="#adc4d9" stroke-width="1"/>
+  <text x="336.5" y="225" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">c·E3</text>
+  <rect x="368" y="205" width="55" height="28" rx="5" fill="#e3effa" stroke="#adc4d9" stroke-width="1"/>
+  <text x="395.5" y="225" text-anchor="middle" font-size="16" font-weight="630" fill="#224f85">d·E3</text>
+  <text x="191" y="285" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 0 执行 3 行</text>
+  <text x="400" y="285" text-anchor="middle" font-size="18" font-weight="680" fill="#20332f">卡 1 执行 5 行</text>
+  </g>
+</svg>
