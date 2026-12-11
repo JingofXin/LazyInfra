@@ -133,7 +133,7 @@ C 在与 A 相同的探针条件下跑完十步。对每组分别在八个 rank�
 
 **从任务尝试到训练行。** 一次 session 可包含多次生成。压缩和分支若改变早期前缀，就另存实际请求的轨迹行，并保留共同 session 标识。
 
-下面的七行算例沿用[策略动作的定义](rl.md#192-在线-rl-状态机actorcriticreference-与-rewardverifier)：每个被监督的生成 token 是一个动作，一次工具调用通常包含多个这样的 token。本例按“采样事件 ID、事件内 token 位置”识别目标，每个目标只计一次。后续请求前缀中再次出现的旧调用或旧回答只作条件输入，动作掩码为零。因此，十一动作指十一处被掩码选中的生成 token，不是十一次工具调用；不能把共享前缀的重复文本也加进这个分母。若实验有意让同一采样 token 参与多个分支目标，就要另行定义这些分支的权重，不能直接沿用本例。[共享前缀与分支目标](rl-onboarding.md#254-harness-压缩编辑和分支后的轨迹重建)
+下面的七行算例沿用[策略动作的定义](rl.md#191-在线-rl-状态机actorcriticreference-与-rewardverifier)：每个被监督的生成 token 是一个动作，一次工具调用通常包含多个这样的 token。本例按“采样事件 ID、事件内 token 位置”识别目标，每个目标只计一次。后续请求前缀中再次出现的旧调用或旧回答只作条件输入，动作掩码为零。因此，十一动作指十一处被掩码选中的生成 token，不是十一次工具调用；不能把共享前缀的重复文本也加进这个分母。若实验有意让同一采样 token 参与多个分支目标，就要另行定义这些分支的权重，不能直接沿用本例。[共享前缀与分支目标](rl-onboarding.md#254-harness-压缩编辑和分支后的轨迹重建)
 
 四个根节点各是一份尝试，七个叶节点是训练行。worker 将 Verifier 奖励与实际 token、行为概率按标识关联。一份尝试只占一票，优势广播给它的各行。统计训练动作只数目标掩码选中的调用与回答。
 
@@ -205,7 +205,7 @@ C 在与 A 相同的探针条件下跑完十步。对每组分别在八个 rank�
 | 梳理 FlashAttention 1 到 4；完善 Attention Kernel 教程 | [分块归一、输出 owner、Magi/FA4](attention.md#131-从单行到分块在线-softmax-与反向复算) | 论文机制、LazyAttention 的固定输入与 GPU replay 报告分开 |
 | 比较 CUDA 与 Triton 算子优化；理解 CUDA 中 CTA关系 | [CTA、program 与 shared bank](operators.md#123-cudatriton-基础warp-归约tile-与运行调度) | 地址手算、launch grid、实际编译配置 |
 | 编写 Transformer Engine FP8 教程 | [配置到实际 FP8 kernel](precision.md#141-bf16fp8fp4-的数据表示量化尺度与累加精度) | 三仓源码和历史日志证明选路；FP8 数值、速度需新运行 |
-| 梳理 Mimo 与 Verl 代码流程；梳理 verl 与 minoagent 的配合 | [采样、Gateway、判分、TQ](agent-rollout.md#201-agent-轨迹采集rollout从单次交互到批量调度)、[GRPO 与 GAE](rl.md#193-ppo-的-gae-与-clipgrpo-的组内优势与损失归约) | 版本固定的源码、轨迹样例、CPU loss oracle |
+| 梳理 Mimo 与 Verl 代码流程；梳理 verl 与 minoagent 的配合 | [采样、Gateway、判分、TQ](agent-rollout.md#201-agent-轨迹采集rollout从单次交互到批量调度)、[GRPO 与 GAE](rl.md#192-ppo-的-gae-与-clipgrpo-的组内优势与损失归约) | 版本固定的源码、轨迹样例、CPU loss oracle |
 | 查询verl的Megatron和FSDP支持；解析 OPD 主线与 Flash RL | [路线和扩容](agent-rollout.md#202-异步采训流水线策略版本概率校正与有效吞吐)、[训练引擎及模型适配](rl-onboarding.md#251-训练端与生成端对齐权重转换与-logprob) | 固定 upstream SHA；架构/内部计划与实验结论分开 |
 | 对比 MFU44 与 magi timeline；分析 FA4 整网性能退化 | [同输入归因](performance.md#211-训练-baselinetrace-与关键路径)、[拷贝与融合](optimization.md#221-算子融合与通信计算重叠) | 同步每 rank 的样本、时间和执行分支 |
 | 分析 u1.5 关闭 DP Overlap 原因；优化 ms-swift 指标统计热路径；实验checkpointing优化recompute | [梯度就绪](optimization.md#221-算子融合与通信计算重叠)、[显存寿命](optimization.md#222-激活保存重算与-cpu-offload) | 梯度 owner、物理 shard、分阶段峰值、实际 timeline |

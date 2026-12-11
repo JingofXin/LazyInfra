@@ -160,9 +160,9 @@ NCCL 原生 `ncclAlltoAll` 对每个对端使用同一个元素 `count`。用框
 
 | 查哪一项 | 核心式与适用条件 | 符号和实现检查 |
 |---|---|---|
-| [PPO 策略裁剪项](rl.md#193-ppo-的-gae-与-clipgrpo-的组内优势与损失归约) | 单个动作的策略裁剪损失为 $-\min(rA,\operatorname{clip}(r,1-\epsilon,1+\epsilon)A)$。 | $A$ 是动作相对基线的优势估计，$\epsilon$ 是裁剪区间的半宽。$r=\pi_\theta(a\mid s)/\pi_{\rm old}(a\mid s)$，是新旧策略在同一状态 $s$ 对同一已选动作 $a$ 的概率比，可用两边对数概率之差取指数。固定旧分数和优势，核对动作掩码及评分口径。 |
-| [DPO 偏好对损失](rl.md#191-dpo偏好对参考策略与损失推导) | 同一个提示下的一对回答，损失为 $-\log\sigma[\beta(\Delta_\theta-\Delta_{\rm ref})]$。 | $x$ 是提示，$y^+,y^-$ 是胜出和落败回答，$\Delta=\log p(y^+\mid x)-\log p(y^-\mid x)$。$\theta$ 和 $\mathrm{ref}$ 分别是当前策略和固定参考策略，$\sigma$ 是 sigmoid，$\beta$ 是对括号内分差的缩放系数。两边按同一掩码汇总回答的序列对数概率。 |
-| [GRPO 组内优势](rl.md#193-ppo-的-gae-与-clipgrpo-的组内优势与损失归约) | 启用组内标准差缩放时，$A_i=(R_i-\bar R)/(s_R+\epsilon)$。 | $R_i$ 是同一提示下第 $i$ 次尝试的奖励，$\bar R$ 是组均值，$s_R$ 是组内标准差，$\epsilon$ 是防止除零的小常数。$A_i$ 是该尝试的相对优势。按独立尝试分组，核对用样本还是总体标准差，以及怎样归约有效动作。 |
+| [PPO 策略裁剪项](rl.md#192-ppo-的-gae-与-clipgrpo-的组内优势与损失归约) | 单个动作的策略裁剪损失为 $-\min(rA,\operatorname{clip}(r,1-\epsilon,1+\epsilon)A)$。 | $A$ 是动作相对基线的优势估计，$\epsilon$ 是裁剪区间的半宽。$r=\pi_\theta(a\mid s)/\pi_{\rm old}(a\mid s)$，是新旧策略在同一状态 $s$ 对同一已选动作 $a$ 的概率比，可用两边对数概率之差取指数。固定旧分数和优势，核对动作掩码及评分口径。 |
+| [DPO 偏好对损失](rl.md#193-dpo偏好对参考策略与损失推导) | 同一个提示下的一对回答，损失为 $-\log\sigma[\beta(\Delta_\theta-\Delta_{\rm ref})]$。 | $x$ 是提示，$y^+,y^-$ 是胜出和落败回答，$\Delta=\log p(y^+\mid x)-\log p(y^-\mid x)$。$\theta$ 和 $\mathrm{ref}$ 分别是当前策略和固定参考策略，$\sigma$ 是 sigmoid，$\beta$ 是对括号内分差的缩放系数。两边按同一掩码汇总回答的序列对数概率。 |
+| [GRPO 组内优势](rl.md#192-ppo-的-gae-与-clipgrpo-的组内优势与损失归约) | 启用组内标准差缩放时，$A_i=(R_i-\bar R)/(s_R+\epsilon)$。 | $R_i$ 是同一提示下第 $i$ 次尝试的奖励，$\bar R$ 是组均值，$s_R$ 是组内标准差，$\epsilon$ 是防止除零的小常数。$A_i$ 是该尝试的相对优势。按独立尝试分组，核对用样本还是总体标准差，以及怎样归约有效动作。 |
 
 核对实例时也看实际的张量布局。比如注意力里的 KV 头可能由多个查询头共享，要确认 GQA 的头映射。全屏蔽行若出现 NaN，先复查该行掩码，再对相同输入验证后端的前向和梯度。
 

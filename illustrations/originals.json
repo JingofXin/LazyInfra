@@ -192,7 +192,7 @@
     "alt": "D2L 的完整 ViT 分类模型。下方九块图像经 Patch Embedding 进入序列，上方再执行 ViT 的 Transformer 与分类头。本节借下方路径说明像素到 token；U1 的实际入口是正文说明的轻量卷积 patch 编码，网格与位置按其 processor 核对。"
   },
   {
-    "section": "19.2",
+    "section": "19.1",
     "heading": "数据、环境与一次训练迭代",
     "file": "d2l-rl-environment.svg",
     "caption": "先沿动作从 agent 到环境，再沿观测和奖励返回。环境返回的内容可以改变下次动作的条件，训练时要另行标明哪些 token 是模型采样的动作。",
