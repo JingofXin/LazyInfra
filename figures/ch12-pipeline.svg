@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 750" width="1080" height="750" role="img" aria-labelledby="title desc">
+  <title id="title">双缓冲的加载与计算时间线</title>
+  <desc id="desc">四块数据，每块加载三时间单位，计算五单位。双缓冲下加载零至三，计算三至八，以此交叠到二十三。输入槽零的下一次加载必须等计算零读取结束。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="750" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">双缓冲重叠搬运与计算，槽位复用仍要等待</text>
+  <text x="40" y="98" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">假设每块搬运 3、计算 5，两个资源独立，忽略同步开销；共 4 块。</text>
+  <line x1="180" y1="150" x2="180" y2="402" stroke="#CBD9E4" stroke-width="1.5" fill="none" stroke-dasharray="5 6" />
+  <text x="180" y="140" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#557084" text-anchor="middle">0</text>
+  <line x1="288" y1="150" x2="288" y2="402" stroke="#CBD9E4" stroke-width="1.5" fill="none" stroke-dasharray="5 6" />
+  <text x="288" y="140" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#557084" text-anchor="middle">3</text>
+  <line x1="468" y1="150" x2="468" y2="402" stroke="#CBD9E4" stroke-width="1.5" fill="none" stroke-dasharray="5 6" />
+  <text x="468" y="140" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#557084" text-anchor="middle">8</text>
+  <line x1="648" y1="150" x2="648" y2="402" stroke="#CBD9E4" stroke-width="1.5" fill="none" stroke-dasharray="5 6" />
+  <text x="648" y="140" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#557084" text-anchor="middle">13</text>
+  <line x1="828" y1="150" x2="828" y2="402" stroke="#CBD9E4" stroke-width="1.5" fill="none" stroke-dasharray="5 6" />
+  <text x="828" y="140" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#557084" text-anchor="middle">18</text>
+  <line x1="1008" y1="150" x2="1008" y2="402" stroke="#CBD9E4" stroke-width="1.5" fill="none" stroke-dasharray="5 6" />
+  <text x="1008" y="140" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#557084" text-anchor="middle">23</text>
+  <text x="40" y="219" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#258C83" text-anchor="start">搬运</text>
+  <text x="40" y="328" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="start">计算</text>
+  <rect x="180" y="177" width="108" height="73" rx="8" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="234.0" y="206" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#258C83" text-anchor="middle">搬 0</text>
+  <text x="234.0" y="236" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#258C83" text-anchor="middle">槽 0</text>
+  <rect x="288" y="177" width="108" height="73" rx="8" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="342.0" y="206" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#258C83" text-anchor="middle">搬 1</text>
+  <text x="342.0" y="236" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#258C83" text-anchor="middle">槽 1</text>
+  <rect x="468" y="177" width="108" height="73" rx="8" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="522.0" y="206" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#258C83" text-anchor="middle">搬 2</text>
+  <text x="522.0" y="236" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#258C83" text-anchor="middle">槽 0</text>
+  <rect x="648" y="177" width="108" height="73" rx="8" fill="#E9F6F3" stroke="#258C83" stroke-width="1.5" />
+  <text x="702.0" y="206" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#258C83" text-anchor="middle">搬 3</text>
+  <text x="702.0" y="236" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#258C83" text-anchor="middle">槽 1</text>
+  <rect x="288" y="284" width="180" height="75" rx="8" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="378.0" y="315" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="middle">计算 0</text>
+  <text x="378.0" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#377BC4" text-anchor="middle">读取槽 0</text>
+  <rect x="468" y="284" width="180" height="75" rx="8" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="558.0" y="315" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="middle">计算 1</text>
+  <text x="558.0" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#377BC4" text-anchor="middle">读取槽 1</text>
+  <rect x="648" y="284" width="180" height="75" rx="8" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="738.0" y="315" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="middle">计算 2</text>
+  <text x="738.0" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#377BC4" text-anchor="middle">读取槽 0</text>
+  <rect x="828" y="284" width="180" height="75" rx="8" fill="#EDF4FC" stroke="#377BC4" stroke-width="1.5" />
+  <text x="918.0" y="315" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="middle">计算 3</text>
+  <text x="918.0" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#377BC4" text-anchor="middle">读取槽 1</text>
+  <path d="M 468 359 L 468 392 L 456 392" stroke="#B26B16" stroke-width="3" fill="none" stroke-linejoin="round" />
+  <text x="40" y="429" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#B26B16" text-anchor="start">t = 8：计算 0 读完槽 0，搬运 2 才能覆盖槽 0。</text>
+  <rect x="40" y="467" width="480" height="192" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="505" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">串行执行</text>
+  <text x="60" y="545" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#304D63" text-anchor="start">每块：先搬 3，再算 5</text>
+  <text x="60" y="592" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#304D63" text-anchor="start">4 × (3 + 5) = 32</text>
+  <rect x="540" y="467" width="500" height="192" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="560" y="505" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">本例双缓冲</text>
+  <text x="560" y="545" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#304D63" text-anchor="start">首块先搬 3，后面连续计算</text>
+  <text x="560" y="592" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#304D63" text-anchor="start">3 + 4 × 5 = 23</text>
+  <text x="40" y="706" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#557084" text-anchor="start">要读输入，先等加载完成；要覆盖输入，先等旧计算不再读取。</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="385" viewBox="0 0 1000 385" role="img" aria-labelledby="title desc">
+  <title id="title">把两条序列的 token 排成四行</title>
+  <desc id="desc">左侧有两条序列，每条有两个 token，每个 token 有两个特征。序列 A 的两行是 [1,2] 和 [3,4]，序列 B 的两行是 [0,1] 和 [2,1]。右侧按先 A 后 B 排成四行两列，保留每个 token 的两个特征。第 12.1 节用前两行手算。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#557084"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="385" fill="#fff"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" fill="#18354D">
+    <text x="40" y="53" font-size="31" font-weight="700">把两条序列的 token 排成四行</text>
+    <text x="40" y="150" font-size="25" font-weight="700">原样分组 [B,S,H] = [2,2,2]</text>
+    <text x="642" y="150" font-size="25" font-weight="700">矩阵 X：[T,H] = [4,2]</text>
+
+    <rect x="40" y="174" width="334" height="80" rx="12" fill="#EDF4FC" stroke="#8DADD2"/>
+    <rect x="40" y="276" width="334" height="80" rx="12" fill="#F2F5F7" stroke="#A6B8C5"/>
+    <g font-size="22" font-weight="700">
+      <text x="59" y="222">序列 A</text>
+      <text x="59" y="324">序列 B</text>
+    </g>
+    <g font-size="19" text-anchor="middle" fill="#304D63">
+      <text x="207" y="205">第 1 个</text>
+      <text x="314" y="205">第 2 个</text>
+      <text x="207" y="307">第 1 个</text>
+      <text x="314" y="307">第 2 个</text>
+    </g>
+    <g font-size="23" text-anchor="middle">
+      <text x="207" y="236">[1, 2]</text>
+      <text x="314" y="236">[3, 4]</text>
+      <text x="207" y="338">[0, 1]</text>
+      <text x="314" y="338">[2, 1]</text>
+    </g>
+
+    <path d="M402 265 H610" stroke="#557084" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="506" y="245" text-anchor="middle" font-size="22">先 A，再 B</text>
+    <text x="506" y="299" text-anchor="middle" font-size="22">T = B × S = 4</text>
+
+    <rect x="642" y="174" width="318" height="90" rx="12" fill="#EDF4FC" stroke="#8DADD2"/>
+    <rect x="642" y="270" width="318" height="90" rx="12" fill="#F2F5F7" stroke="#A6B8C5"/>
+    <g font-size="22">
+      <text x="664" y="204">第 0 行</text><text x="806" y="204">[1, 2]</text>
+      <text x="664" y="242">第 1 行</text><text x="806" y="242">[3, 4]</text>
+      <text x="664" y="299">第 2 行</text><text x="806" y="299">[0, 1]</text>
+      <text x="664" y="337">第 3 行</text><text x="806" y="337">[2, 1]</text>
+    </g>
+  </g>
+</svg>

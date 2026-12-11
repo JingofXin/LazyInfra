@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 530" width="1080" height="530" role="img" aria-labelledby="title desc">
+  <title id="title">两种分工覆盖同一组 2050 项加法</title>
+  <desc id="desc">一次 2050 项向量加法。CUDA 每块 128 项，需要 17 个 CTA。Triton 每个 program 负责 1024 项，需要三个 program。第三个仅2048与2049有效，其余加载和写入都应屏蔽。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="530" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">同一组 2050 项加法，怎样分给 CUDA 和 Triton？</text>
+  <g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+    <text x="40" y="105" font-size="24" font-weight="700" fill="#18354D">CUDA · 每个 CTA 用 128 个线程，每线程算一项</text>
+    <rect x="40" y="126" width="650" height="58" rx="10" fill="#E9F6F3" />
+    <rect x="707" y="126" width="333" height="58" rx="10" fill="#EDF4FC" />
+    <text x="62" y="163" font-size="22" fill="#18354D">CTA 0–15　覆盖下标 0–2047</text>
+    <text x="725" y="163" font-size="22" fill="#18354D">CTA 16　仅算 2048、2049</text>
+    <text x="40" y="231" font-size="24" font-weight="700" fill="#18354D">Triton · 每个 program 处理 1024 项</text>
+  </g>
+  <g transform="translate(0,164)">
+  <rect x="40" y="137" width="320" height="175" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="175" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">program 0</text>
+  <text x="60" y="222" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#258C83" text-anchor="start">0 … 1023</text>
+  <text x="60" y="274" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">1024 个有效元素</text>
+  <rect x="380" y="137" width="320" height="175" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="400" y="175" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">program 1</text>
+  <text x="400" y="222" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#258C83" text-anchor="start">1024 … 2047</text>
+  <text x="400" y="274" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">1024 个有效元素</text>
+  <rect x="720" y="137" width="320" height="175" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="740" y="175" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">program 2</text>
+  <text x="740" y="222" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#377BC4" text-anchor="start">2048 … 3071</text>
+  <text x="740" y="274" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">只有 2 个有效元素</text>
+  <text x="40" y="357" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">展开最后一个 program（按位置示意，不按数量等比例）：</text>
+  <rect x="40" y="386" width="168" height="104" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="124" y="428" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#258C83" text-anchor="middle">2048</text>
+  <text x="124" y="466" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">有效</text>
+  <rect x="224" y="386" width="168" height="104" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="308" y="428" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#258C83" text-anchor="middle">2049</text>
+  <text x="308" y="466" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">有效</text>
+  <rect x="408" y="386" width="168" height="104" rx="14" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="492" y="428" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#B26B16" text-anchor="middle">2050</text>
+  <text x="492" y="466" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">屏蔽</text>
+  <rect x="592" y="386" width="168" height="104" rx="14" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="676" y="428" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#B26B16" text-anchor="middle">…</text>
+  <text x="676" y="466" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">屏蔽</text>
+  <rect x="776" y="386" width="168" height="104" rx="14" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="860" y="428" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#B26B16" text-anchor="middle">3071</text>
+  <text x="860" y="466" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">屏蔽</text>
+  </g>
+</svg>
