@@ -127,6 +127,8 @@ dialog{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
 .reader li > .inline-diagram { margin-inline-start: -40px; }
 .inline-diagram figcaption { font: .9rem/1.6 var(--sans); color: var(--muted); max-width: 48rem; margin: 0 auto; }
 .reader .inline-diagram img { margin-bottom: .4rem; }
+.reader .inline-diagram[id^="diagram-dp-"] { max-width: 32.5rem; margin: 1rem auto; }
+.reader .inline-diagram[id^="diagram-dp-"] img { width: auto; max-width: 100%; margin: 0 auto .35rem; }
 
 /* Chapter 2 figures fit the reading column and the available screen height. */
 @media screen{

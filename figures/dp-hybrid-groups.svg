@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="151" viewBox="0 0 480 151" role="img" aria-labelledby="title desc">
+  <title id="title">两机四卡的分片组和复制组</title>
+  <desc id="desc">机内按 A、B 分片，执行权重 AllGather 和梯度 ReduceScatter。跨机的 rank 0、2 归约 A 梯度，rank 1、3 归约 B 梯度。</desc>
+  <style>
+    text { font: 16px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
+    .label { font-size: 14px; fill: #526e69; }
+    .strong { font-weight: 600; }
+    .mid { text-anchor: middle; }
+    .wire { fill: none; stroke: #73968a; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .rule { fill: none; stroke: #d1ded7; }
+  </style>
+  <rect width="480" height="151" fill="#fcfdfb"/>
+  <g fill="#f1f5f2" stroke="#d0ddd5"><rect x="9" y="9" width="462" height="45" rx="7"/><rect x="9" y="96" width="462" height="45" rx="7"/></g>
+  <g class="mid"><text x="49" y="38" class="strong">主机 0</text><text x="49" y="126" class="strong">主机 1</text></g>
+  <g fill="#dfebf1"><rect x="94" y="18" width="100" height="28" rx="4"/><rect x="94" y="105" width="100" height="28" rx="4"/></g>
+  <g fill="#deece3"><rect x="351" y="18" width="100" height="28" rx="4"/><rect x="351" y="105" width="100" height="28" rx="4"/></g>
+  <g class="mid"><text x="144" y="38">rank 0 · A</text><text x="401" y="38">rank 1 · B</text><text x="144" y="125">rank 2 · A</text><text x="401" y="125">rank 3 · B</text></g>
+  <g class="mid label"><text x="273" y="38">↔ 机内 AG / RS</text><text x="273" y="125">↔ 机内 AG / RS</text>
+    <text x="144" y="81">跨机 AR · 梯度 A</text><text x="401" y="81">跨机 AR · 梯度 B</text></g>
+  <path d="M144 49v14m0 25v14 M401 49v14m0 25v14" class="wire" stroke-dasharray="3 3"/>
+</svg>

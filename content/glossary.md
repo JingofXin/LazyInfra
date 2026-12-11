@@ -44,7 +44,7 @@ FLOPs 计浮点运算量，一次乘加计两次。MFU 计模型有效计算相�
 
 > 数据并行 | data parallel | distributed data parallel
 
-[阅读正文](../chapters/data-parallel.md#一个梯度为何要在两张卡上相加)
+[阅读正文](../chapters/data-parallel.md#从平均损失推导梯度同步)
 
 数据并行让模型副本处理不同样本，再合并参数梯度。全局 token 平均还需对齐有效标签数与归约缩放。
 
@@ -52,7 +52,7 @@ FLOPs 计浮点运算量，一次乘加计两次。MFU 计模型有效计算相�
 
 > 状态分片 | fully sharded data parallel
 
-[阅读正文](../chapters/data-parallel.md#zero-3-与-fsdp-怎样按需恢复一层)
+[阅读正文](../chapters/data-parallel.md#zero-3与fsdp)
 
 按阶段分片优化器状态、梯度和参数。全参数分片在计算前恢复所需权重，计算后按策略重新分片。
 
@@ -212,7 +212,7 @@ RMSNorm 用本行均方根缩放；LayerNorm 还先减均值。两者共享行�
 
 > AR | 全归约 | 全规约 | all-reduce
 
-[阅读正文](../chapters/communication.md#allreduce-如何让每个副本获得同一份和)
+[阅读正文](../chapters/communication.md#allreduce-把逐元素和交给每个成员)
 
 把各 rank 对相同坐标的贡献归约，并把结果交给每个 rank；求和语义的可微反向同样归约输出梯度。
 
@@ -244,7 +244,7 @@ RMSNorm 用本行均方根缩放；LayerNorm 还先减均值。两者共享行�
 
 > 环算法 | 树算法 | collective
 
-[阅读正文](../chapters/communication.md#何时-ring-更好)
+[阅读正文](../chapters/communication.md#ringtree-与分层归约)
 
 环与树用不同的步骤和依赖组织集合通信；消息大小、启动成本、带宽及共享网卡影响实际选择。
 

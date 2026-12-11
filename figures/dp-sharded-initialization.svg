@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="169" viewBox="0 0 500 169" role="img" aria-labelledby="title desc">
+  <title id="title">先构建全量权重与直接加载本地分片</title>
+  <desc id="desc">同一 A、B 划分下，上方路径在每卡先产生一套完整权重，随后各留半片；下方路径在物化时已知本卡范围，rank 0 直接加载 A，rank 1 直接加载 B。</desc>
+  <style>
+    text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
+    .label { font-size: 14px; fill: #506c65; }
+    .bold { font-weight: 600; }
+  </style>
+  <rect width="500" height="169" fill="#fcfdfb"/>
+  <text x="10" y="22" text-anchor="start" class="bold">初始化路径</text>
+  <text x="250" y="22" text-anchor="middle" class="bold">rank 0</text>
+  <text x="416" y="22" text-anchor="middle" class="bold">rank 1</text>
+  <path d="M10 30 L491 30" stroke="#c4d4ca" fill="none"/>
+  <text x="12" y="54" text-anchor="start" class="label">各卡先建全量</text>
+  <rect x="176" y="35" width="71" height="26" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="211.5" y="53.0" text-anchor="middle" class="">A</text>
+  <rect x="252" y="35" width="71" height="26" rx="3" fill="#deede4" stroke="none"/>
+  <text x="287.5" y="53.0" text-anchor="middle" class="">B</text>
+  <rect x="340" y="35" width="71" height="26" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="375.5" y="53.0" text-anchor="middle" class="">A</text>
+  <rect x="416" y="35" width="71" height="26" rx="3" fill="#deede4" stroke="none"/>
+  <text x="451.5" y="53.0" text-anchor="middle" class="">B</text>
+  <text x="12" y="87" text-anchor="start" class="label">随后切分</text>
+  <rect x="176" y="68" width="71" height="26" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="211.5" y="86.0" text-anchor="middle" class="">A</text>
+  <rect x="416" y="68" width="71" height="26" rx="3" fill="#deede4" stroke="none"/>
+  <text x="451.5" y="86.0" text-anchor="middle" class="">B</text>
+  <path d="M10 105 L491 105" stroke="#c4d4ca" fill="none"/>
+  <text x="12" y="130" text-anchor="start" class="label">直接按坐标加载</text>
+  <rect x="176" y="111" width="71" height="26" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="211.5" y="129.0" text-anchor="middle" class="">A</text>
+  <rect x="416" y="111" width="71" height="26" rx="3" fill="#deede4" stroke="none"/>
+  <text x="451.5" y="129.0" text-anchor="middle" class="">B</text>
+  <text x="250" y="157" text-anchor="middle" class="label">下方路径只为各卡负责的坐标分配权重存储。</text>
+</svg>
