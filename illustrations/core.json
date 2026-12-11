@@ -767,47 +767,8 @@
     "adaptation": "确定性 SVG；按本节算例重绘"
   },
   {
-    "section": "11.1",
-    "heading": "",
-    "file": "core-gen-5-1-0.webp",
-    "caption": "M 表示存储，B 表示存储与计算之间的搬运带宽，C 是计算区域，圈内 P 表示一次计算。双向箭头分别示意读入与写回。读一张训练卡时分别核对容量、字节率和对应精度的计算峰值。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "确认模型状态和激活能否同时放进设备。能运行之后，再用算子的显存流量和对应精度的计算峰值估计耗时。若任务跨机，还要确认各训练进程（rank）从哪个网络接口卡（NIC）出机，以及哪些进程共用上行。",
-    "anchor_id": "fig-5-1-1"
-  },
-  {
-    "section": "11.1",
-    "heading": "一块加速器上，容量、带宽和计算峰值各管什么",
-    "file": "core-gen-5-1-1.webp",
-    "caption": "横轴 AI 是算术强度（FLOP/B），纵轴 P 是性能（FLOP/s）。BW 区的上界由带宽乘算术强度给出，C 区的上界由计算峰值给出；图是无刻度的关系示意，具体换卡对比见图 5.1-4。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "算术强度是每从显存读写一字节所做的浮点运算量。BF16 是一种 16 位浮点格式。两个各含十亿个 BF16 元素的向量相加，每个元素占 2 字节。忽略缓存复用，连续读两份输入、写一份输出，共搬运 60 亿字节，只做十亿次加法。在可用带宽 3 TB/s 时，搬运至少需 2 ms。矩阵乘可把一块权重留在更快的存储中，供更多输入行复用。每字节对应的运算量增加后，瓶颈可能由显存带宽转向算力。比较实测时固定形状、数据类型、布局和内核。",
-    "anchor_id": "fig-5-1-2"
-  },
-  {
-    "section": "11.1",
-    "heading": "从设备接口追到实际运行的算子",
-    "file": "core-gen-5-1-2.webp",
-    "caption": "API 是框架调用入口，Device、Op、Opt 分别代表设备可见、目标算子可调用、是否命中优化实现三个检查点；Kernel 是最终运行的设备内核。这是核查层次的示意，不代表某个后端已经通过验证。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "模型给出矩阵乘的形状、类型和设备，框架从已注册实现中选择内核。实现可来自供应商数学库、编译扩展或即时编译器，运行时把内核与缓冲区地址提交到设备队列，跨卡操作再交给集合通信库和设备互联。设备可见、算子可调度和命中目标内核分别取证。",
-    "anchor_id": "fig-5-1-3"
-  },
-  {
     "section": "11.2",
-    "heading": "容量与带宽变化怎样折算到整步",
+    "heading": "换卡后，一次参数更新能快多少？",
     "file": "r2-hardware-bandwidth-roofline.svg",
     "caption": "用 H100 SXM 的 3.35 TB/s 和 H200 SXM 的 4.8 TB/s 隔离带宽影响，两条曲线都固定在 989.4 TFLOP/s 的计算上界。横纵轴均为线性刻度；算术强度 100 FLOP/B 时，上界为 335 与 480 TFLOP/s，进入共同平台后差异消失。这是理想模型，未表示设备实测或整步加速比。",
     "source": "",
@@ -815,23 +776,9 @@
     "license": "本书原创插图",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "从 H100 SXM 换到 H200，Hopper 软件栈沿用，HBM 从 80 GB HBM3、3.35 TB/s 换为 141 GB HBM3e、4.8 TB/s。多出的容量可放激活或注意力的键值（KV）缓存。带宽收益则取决于同一算子落在带宽受限区间还是算力受限区间。",
+    "anchor_text": "把两卡的 BF16 稠密计算上界都固定为",
     "anchor_id": "fig-5-1-4",
     "adaptation": "第二轮按正文数据和显式前提确定性重绘；非设备实测"
-  },
-  {
-    "section": "11.3",
-    "heading": "按逻辑设备和输出坐标判断归约",
-    "file": "r3-hardware-logical-device-reduction.svg",
-    "caption": "上：两个芯粒属于一个逻辑 GPU 时，设备内部处理其协作，不按芯粒数增加 rank。中：沿 K 分片得到同坐标部分和 [7,4] 与 [11,12]，求和后为 [18,16]，按下游需求用 AR 或 RS。下：沿 N 分片得到不同列 [18] 与 [16]，需要完整输出时按列 AG。箭头表示数学数据依赖，不规定 collective 的物理算法。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "沿输出特征轴 N 切同一矩阵时，各 rank 拿完整的 `x` 乘各自的一列，直接得到 `[18]` 和 `[16]`。下游若需要全量输出，再用 AG 按列拼接。",
-    "anchor_id": "fig-5-1-5",
-    "adaptation": "第三轮原创确定性 SVG；按正文矩阵与一手机制说明绘制，不是硬件实测。"
   },
   {
     "section": "6.2",
