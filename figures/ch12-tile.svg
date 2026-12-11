@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 800" width="1080" height="800" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 395" width="1080" height="395" role="img" aria-labelledby="title desc">
   <title id="title">矩阵乘沿K分块的累加和复用</title>
   <desc id="desc">A为二乘六，B为六乘二，输出二乘二。沿K每次处理两个数，三轮相乘累加才能覆盖全部K。较大BF16示例展示输入流量与浮点运算量。</desc>
   <defs>
@@ -13,7 +13,7 @@
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
     </marker>
   </defs>
-  <rect x="0" y="0" width="1080" height="800" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <rect x="0" y="0" width="1080" height="395" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
   <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">tile 是一块输出的责任区，K 分段后仍要全部加完</text>
   <text x="40" y="98" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">例：A[2,6] × B[6,2] → C[2,2]；每轮取 Bₖ = 2，共三轮。</text>
   <text x="40" y="161" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#18354D" text-anchor="start">A：两行、六列</text>
@@ -78,15 +78,5 @@
   <text x="420" y="241" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="400" fill="#18354D" text-anchor="start">×</text>
   <line x1="630" y1="228" x2="746" y2="228" stroke="#377BC4" stroke-width="2.5" fill="none" marker-end="url(#arrow-blue)" />
   <text x="40" y="328" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">三种颜色标出第 0、1、2 块。</text>
-  <text x="40" y="363" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">A 的每个数参与多个输出列；</text>
-  <text x="40" y="398" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">B 的每个数参与多个输出行。</text>
   <text x="690" y="346" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">C = A₀B₀ + A₁B₁ + A₂B₂</text>
-  <text x="690" y="387" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">三轮使用同一块累加结果。</text>
-  <text x="690" y="422" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">全部 K 完成后才写最终输出。</text>
-  <rect x="40" y="500" width="1000" height="218" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
-  <text x="60" y="538" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">较大 tile：BF16，Bₘ = 64，Bₙ = 128，Bₖ = 32</text>
-  <text x="60" y="582" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#304D63" text-anchor="start">本轮输入：2 × 32 × (64 + 128) = 12288 B</text>
-  <text x="60" y="628" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#304D63" text-anchor="start">本轮运算：2 × 64 × 128 × 32 = 524288 FLOP</text>
-  <text x="60" y="674" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#304D63" text-anchor="start">仅计输入：42.67 FLOP/B；再写完本块输出：18.29 FLOP/B</text>
-  <text x="40" y="766" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#557084" text-anchor="start">tile 越大，复用可能越好；累加寄存器、缓冲和尾块浪费也可能更多。</text>
 </svg>

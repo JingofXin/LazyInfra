@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" width="1080" height="720" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 675" width="1080" height="675" role="img" aria-labelledby="title desc">
   <title id="title">线性层前向和两条反向路径</title>
   <desc id="desc">两个token共享权重列五、六，输出十七和三十九；上游梯度二、三分别返回输入梯度，同时累加成权重梯度十一、十六。</desc>
   <defs>
@@ -13,9 +13,8 @@
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
     </marker>
   </defs>
-  <rect x="0" y="0" width="1080" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <rect x="0" y="0" width="1080" height="675" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
   <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">同一张权重表被重复使用，参数梯度就要相加</text>
-  <text x="40" y="98" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">例：两个 token、两个输入特征、一个输出特征；偏置 b = 0。</text>
   <rect x="40" y="127" width="1000" height="215" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
   <text x="60" y="165" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">前向：每行单独计算 Y = XW + b</text>
   <text x="78" y="202" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">X</text>
@@ -54,5 +53,4 @@
   <text x="562" y="495" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">第 1 行贡献：[3,4]ᵀ × 3 = [9,12]ᵀ</text>
   <text x="562" y="540" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">相加得 dW = [11,16]ᵀ；db = 5</text>
   <text x="562" y="601" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#258C83" text-anchor="start">dW = XᵀG，需要 G 与前向输入 X</text>
-  <text x="40" y="687" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#557084" text-anchor="start">冻结 W 可以省 dW；只要还需向前面的层反传，就仍要算 dX。</text>
 </svg>

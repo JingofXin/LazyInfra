@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" width="1080" height="660" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-labelledby="title desc">
   <title id="title">RMSNorm与LayerNorm调整尺度的区别</title>
   <desc id="desc">用三组输入比较均方根缩放与减均值后的方差缩放。RMSNorm保持向量方向，LayerNorm去除共同偏移。示例固定epsilon零、gamma一、beta零。</desc>
   <defs>
@@ -13,12 +13,11 @@
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
     </marker>
   </defs>
-  <rect x="0" y="0" width="1080" height="660" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <rect x="0" y="0" width="1080" height="520" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
   <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">RMSNorm 调整幅度，LayerNorm 还减去共同偏移</text>
-  <text x="40" y="98" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">教学条件：ε = 0，γ = 1，β = 0；真实实现使用模型配置的正 ε。</text>
-  <rect x="40" y="132" width="480" height="420" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="40" y="132" width="480" height="365" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
   <text x="60" y="170" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">RMSNorm：x ÷ 均方根</text>
-  <rect x="540" y="132" width="500" height="420" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="540" y="132" width="500" height="365" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
   <text x="560" y="170" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">LayerNorm：(x − 均值) ÷ 标准差</text>
   <text x="60" y="209" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">原始</text>
   <text x="60" y="245" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">[3,4]</text>
@@ -44,8 +43,4 @@
   <text x="560" y="457" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">[103,104]</text>
   <line x1="726" y1="449" x2="766" y2="449" stroke="#258C83" stroke-width="2.5" fill="none" marker-end="url(#arrow-teal)" />
   <text x="782" y="457" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#258C83" text-anchor="start">[−1,1]</text>
-  <text x="60" y="526" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#377BC4" text-anchor="start">共同偏移会改变输入方向与输出。</text>
-  <text x="560" y="526" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#258C83" text-anchor="start">减均值后，这三行都只剩相对差异。</text>
-  <rect x="40" y="580" width="1000" height="53" rx="14" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
-  <text x="60" y="614" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#B26B16" text-anchor="start">一行共用同一统计量：某个输入变化，会通过分母影响其他通道。</text>
 </svg>

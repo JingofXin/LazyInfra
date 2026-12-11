@@ -1,4 +1,85 @@
 {
+  "plates": [
+    {
+      "file": "core-gen-0-1-1.webp"
+    },
+    {
+      "file": "operator-pytorch-gelu.png",
+      "section": "12.1",
+      "source": "https://github.com/pytorch/docs/blob/be5d7fea37b49394264b7a358ebc403fd22bd3ba/main/_images/GELU.png",
+      "author": "PyTorch 文档贡献者",
+      "license": "PyTorch BSD 许可",
+      "license_url": "https://github.com/pytorch/pytorch/blob/main/LICENSE"
+    },
+    {
+      "file": "r3-operators-linear-dependencies.svg"
+    },
+    {
+      "file": "core-gen-2-1-2.webp"
+    },
+    {
+      "file": "r4-operators-view-storage-lifetime.svg"
+    },
+    {
+      "file": "core-gen-2-3-1.webp"
+    },
+    {
+      "file": "r4-operators-triton-tail-mask.svg"
+    },
+    {
+      "file": "r2-operators-bank-addresses.svg"
+    },
+    {
+      "file": "r1-mo-parity.svg"
+    },
+    {
+      "file": "r4-operators-finite-difference-step.svg"
+    },
+    {
+      "file": "r4-operators-cross-stream-events.svg"
+    },
+    {
+      "file": "r1-mo-norm-shift.svg"
+    },
+    {
+      "file": "r4-operators-global-sectors.svg"
+    },
+    {
+      "file": "core-hf-torch-compile-triton-kernel.webp",
+      "section": "12.3",
+      "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/torch-compile-triton-kernel.png",
+      "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    {
+      "file": "core-hf-a1_profile_trace.webp",
+      "section": "12.4",
+      "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/a1_profile_trace.png",
+      "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    {
+      "file": "r4-operators-cpu-gpu-launch.svg"
+    },
+    {
+      "file": "pytorch-hta-launch_delay_outliers.webp",
+      "section": "12.4",
+      "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/hta/launch_delay_outliers.png",
+      "author": "PyTorch Tutorials 贡献者",
+      "license": "BSD 3-Clause",
+      "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE"
+    },
+    {
+      "file": "pytorch-dag_autograd.webp",
+      "section": "12.2",
+      "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/dag_autograd.png",
+      "author": "PyTorch Tutorials 贡献者",
+      "license": "BSD 3-Clause",
+      "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE"
+    }
+  ],
   "parts": {
     "basics": "1",
     "models": "2",

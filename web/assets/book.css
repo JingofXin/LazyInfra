@@ -60,11 +60,11 @@ main{min-width:0}
 .reader #fig-2-1-20 img,
 .reader #fig-2-6-3 img{display:block;width:1200px;min-width:1200px;max-width:none;max-height:none;height:auto;margin:0}
 .reader #fig-2-1-19 img{width:100%;min-width:0;max-width:100%}
-.book-plate figcaption,.frontispiece figcaption{font:.91rem/1.75 var(--sans);color:#4a4841;max-width:47rem;border-bottom:1px solid var(--line);margin:.65rem auto 0;padding:.45rem 0 .65rem}
+.book-plate figcaption,.frontispiece figcaption,.inline-diagram figcaption{font:.91rem/1.75 var(--sans);color:#4a4841;max-width:47rem;border-bottom:1px solid var(--line);margin:.65rem auto 0;padding:.45rem 0 .65rem}
 .book-plate figcaption b{color:var(--teal);font-weight:650}
-.book-plate figcaption small{display:block;color:var(--muted);font-size:.78rem;line-height:1.55;margin-top:.25rem}
-.book-plate figcaption a{color:inherit}
-.book-plate figcaption .plate-zoom{font-size:.875rem;text-underline-offset:.15em}
+:is(.book-plate,.inline-diagram) figcaption small{display:block;color:var(--muted);font-size:.78rem;line-height:1.55;margin-top:.25rem}
+:is(.book-plate,.inline-diagram) figcaption a{color:inherit}
+:is(.book-plate,.inline-diagram) figcaption .plate-zoom{font-size:.875rem;text-underline-offset:.15em}
 .reader .topic-question{background:none;border:0;border-top:1px solid var(--line);border-radius:0}
 .reader .topic-question summary{padding:.72rem 0;color:var(--teal)}
 .reader .topic-question summary h3{font:600 1.02rem/1.6 var(--serif);display:inline;margin:0;color:var(--ink)}
@@ -116,7 +116,6 @@ dialog{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
 .figure-refs a { white-space: nowrap; text-underline-offset: .15em; }
 
 .reader .inline-diagram { margin: 1.3em 0; }
-.inline-diagram figcaption { font: .9rem/1.6 var(--sans); color: var(--muted); }
 .reader .inline-diagram img { margin-bottom: .4rem; }
 
 .reader .reading-aside{margin:1.5rem 0;border-top:1px solid var(--line)}

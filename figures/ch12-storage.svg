@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" width="1080" height="720" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-labelledby="title desc">
   <title id="title">视图引用与独立副本的存储寿命</title>
   <desc id="desc">左侧保存四KiB视图仍引用八MiB底层分配。右侧复制四KiB后，如果原分配没有其他引用，才可释放八MiB。复制瞬间两块共存。</desc>
   <defs>
@@ -13,12 +13,11 @@
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
     </marker>
   </defs>
-  <rect x="0" y="0" width="1080" height="720" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <rect x="0" y="0" width="1080" height="520" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
   <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">小张量不一定只留住小块显存</text>
-  <text x="40" y="98" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">view 描述如何访问原存储；它本身不把所需数据复制出来。</text>
-  <rect x="40" y="135" width="480" height="445" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="40" y="135" width="480" height="365" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
   <text x="60" y="173" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">方案 A：为反向保存 view</text>
-  <rect x="540" y="135" width="500" height="445" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <rect x="540" y="135" width="500" height="365" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
   <text x="560" y="173" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">方案 B：复制所需的 4 KiB</text>
   <rect x="60" y="220" width="440" height="94" rx="14" fill="#FFFFFF" stroke="#CBD9E4" stroke-width="1.5" />
   <text x="78" y="253" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">原底层分配：8 MiB</text>
@@ -36,9 +35,4 @@
   <text x="280" y="459" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">直到最后一个引用被释放</text>
   <text x="790" y="430" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#258C83" text-anchor="middle">保存独立的 4 KiB 副本</text>
   <text x="790" y="459" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">原块无其他引用时即可释放</text>
-  <text x="60" y="537" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#377BC4" text-anchor="start">保存对象虽小，原分配仍然存活。</text>
-  <text x="560" y="537" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#258C83" text-anchor="start">若别处还引用原块，仍不能释放。</text>
-  <rect x="40" y="610" width="1000" height="75" rx="14" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
-  <text x="60" y="640" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#B26B16" text-anchor="start">复制瞬间：8 MiB 与 4 KiB 同时存在。</text>
-  <text x="60" y="670" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#B26B16" text-anchor="start">能否降低整步峰值，取决于释放时刻与峰值发生时刻，还要计复制成本。</text>
 </svg>
