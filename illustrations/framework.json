@@ -23,7 +23,8 @@
     "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
     "method": "source",
     "anchor_text": "前向结束若释放了完整权重，计算输入梯度前要重新收集。反向 dW 经 RS 交给 owner，更新后的分片留在原处，待下次使用再拼。",
-    "anchor_id": "fig-1-1-12"
+    "anchor_id": "fig-1-1-12",
+    "replaced_by": "topic-7-2-zero-3与fsdp"
   },
   {
     "section": "7.3",
@@ -36,7 +37,8 @@
     "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
     "method": "source",
     "anchor_text": "按单元和前反向阶段数逻辑请求，并核对完整缓冲的释放位置。一次请求可以拆成多个内核，重算也可能再次调用前向并触发 AG。FSDP2 的 `reshard_after_forward=None` 对根单元按 `False`，对其他单元按 `True`。",
-    "anchor_id": "fig-1-1-17"
+    "anchor_id": "fig-1-1-17",
+    "replaced_by": "topic-7-3-前向释放权重后的反向拼回"
   },
   {
     "section": "10.3",

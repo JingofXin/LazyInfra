@@ -54,7 +54,8 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "method": "source",
     "anchor_text": "分片的持有和更新者称为 owner。R0 持 A 的 FP32 主权重和两份动量，R1 持 B 的对应状态。",
-    "anchor_id": "fig-1-1-8"
+    "anchor_id": "fig-1-1-8",
+    "replaced_by": "topic-7-2-zero-1"
   },
   {
     "section": "22.1",

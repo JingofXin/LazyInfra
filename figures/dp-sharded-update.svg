@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="506" height="156" viewBox="0 0 506 156" role="img" aria-labelledby="title desc">
+  <title id="title">共同起点：归约两份本地梯度</title>
+  <desc id="desc">A 表示前两个参数，B 表示后两个。图中折线表示跨卡传输。rank 0 将 B 的本地贡献 [3,4] 送给 rank 1，rank 1 将 A 的 [5,6] 送给 rank 0。两端分别加入自己的贡献，得 [6,8]、[10,12]；除以 2 后，rank 0 留 [3,4]，rank 1 留 [5,6]。</desc>
+  <style>
+    text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
+    .head { font-weight: 600; text-anchor: middle; }
+    .label { font-size: 14px; fill: #49665f; }
+    .cell { text-anchor: middle; font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1l5 2.5L1 6" fill="none" stroke="#517d98" stroke-width="1.3"/></marker>
+    <marker id="b" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1l5 2.5L1 6" fill="none" stroke="#467b68" stroke-width="1.3"/></marker>
+  </defs>
+  <rect width="506" height="156" fill="#fcfdfb"/>
+  <text x="189" y="20" class="head">rank 0</text>
+  <text x="405" y="20" class="head">rank 1</text>
+  <path d="M9 28h487 M297 8v140" stroke="#d1ded7" fill="none"/>
+  <text x="10" y="52" class="label">本地梯度</text>
+  <rect x="98" y="35" width="88" height="24" rx="4" fill="#e4edf3"/>
+  <text x="142" y="52" class="cell">A [1, 2]</text>
+  <rect x="192" y="35" width="88" height="24" rx="4" fill="#e0ede5"/>
+  <text x="236" y="52" class="cell">B [3, 4]</text>
+  <rect x="314" y="35" width="88" height="24" rx="4" fill="#e4edf3"/>
+  <text x="358" y="52" class="cell">A [5, 6]</text>
+  <rect x="408" y="35" width="88" height="24" rx="4" fill="#e0ede5"/>
+  <text x="452" y="52" class="cell">B [7, 8]</text>
+  <path d="M129 59 V87 M465 59 V87" fill="none" stroke="#879890" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <path d="M358 59 V68 H142 V87" fill="none" stroke="#517d98" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M236 59 V78 H452 V87" fill="none" stroke="#467b68" stroke-width="1.6" marker-end="url(#b)"/>
+  <text x="10" y="106" class="label">RS 求和</text>
+  <rect x="98" y="89" width="88" height="24" rx="4" fill="#e4edf3"/>
+  <text x="142" y="106" class="cell">A [6, 8]</text>
+  <rect x="408" y="89" width="88" height="24" rx="4" fill="#e0ede5"/>
+  <text x="452" y="106" class="cell">B [10, 12]</text>
+  <text x="10" y="140" class="label">除以 2</text>
+  <rect x="98" y="123" width="88" height="24" rx="4" fill="#e4edf3"/>
+  <text x="142" y="140" class="cell">A [3, 4]</text>
+  <rect x="408" y="123" width="88" height="24" rx="4" fill="#e0ede5"/>
+  <text x="452" y="140" class="cell">B [5, 6]</text>
+</svg>

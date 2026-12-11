@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="143" viewBox="0 0 500 143" role="img" aria-labelledby="title desc">
+  <title id="title">由分片平方和得到共同的裁剪系数</title>
+  <desc id="desc">本图另取已归一化、已反缩放且通过全组有限性检查的梯度片 A=[3,0]、B=[4,0]。平方和分别是 9 和 16，求和后开方得到全局范数 5。阈值为 2.5，两片都乘以 0.5，结果为 [1.5,0] 和 [2,0]。</desc>
+  <style>
+    text { font: 15px "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #25433f; }
+    .label { font-size: 14px; fill: #506c65; }
+    .bold { font-weight: 600; }
+  </style>
+  <rect width="500" height="143" fill="#fcfdfb"/>
+  <text x="80" y="22" text-anchor="middle" class="bold">rank 0 · A [3, 0]</text>
+  <text x="417" y="22" text-anchor="middle" class="bold">rank 1 · B [4, 0]</text>
+  <text x="250" y="22" text-anchor="middle" class="label">已反缩放</text>
+  <rect x="14" y="34" width="132" height="27" rx="3" fill="#dfeaf2" stroke="none"/>
+  <text x="80.0" y="52.5" text-anchor="middle" class="">平方和 9</text>
+  <rect x="352" y="34" width="132" height="27" rx="3" fill="#deede4" stroke="none"/>
+  <text x="418.0" y="52.5" text-anchor="middle" class="">平方和 16</text>
+  <text x="248" y="51" text-anchor="middle" class="">9 + 16 = 25</text>
+  <text x="154" y="53" text-anchor="start" class="">→</text>
+  <text x="327" y="53" text-anchor="start" class="">←</text>
+  <rect x="121" y="74" width="256" height="25" rx="3" fill="#e2eaf2" stroke="none"/>
+  <text x="249.0" y="91.5" text-anchor="middle" class="">全局范数 5  ·  阈值 2.5</text>
+  <text x="80" y="127" text-anchor="middle" class="">A′ [1.5, 0]</text>
+  <text x="417" y="127" text-anchor="middle" class="">B′ [2, 0]</text>
+  <path d="M121 88H81v19m-3-4 3 4 3-4 M377 88h40v19m-3-4 3 4 3-4" stroke="#799387" fill="none"/>
+</svg>

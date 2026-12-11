@@ -62,6 +62,7 @@ class PlateLibrary:
     def __init__(self, root):
         self.groups = defaultdict(list)
         self.used = set()
+        self.superseded = []
         self.directory = root / "illustrations" / "assets"
         files = set()
         anchors = set()
@@ -88,6 +89,9 @@ class PlateLibrary:
                     if anchor in anchors or not re.fullmatch(r"fig-[A-Za-z0-9]+-\d+-\d+", anchor):
                         raise ValueError(f"Repeated or invalid published figure link: {anchor}")
                     anchors.add(anchor)
+                if "replaced_by" in row:
+                    self.superseded.append(row)
+                    continue
                 row["dimensions"] = image_size(root / directory / name)
                 self.groups[row["section"], row["heading"]].append(row)
 
@@ -96,7 +100,7 @@ class PlateLibrary:
         target.mkdir(exist_ok=True)
         notices = self.directory.parent / "notices"
         credits = ["Infra宝典 · 插图来源与许可", "", "引用图按原作者的许可使用，各图对应的作品页与许可列于下方。部分原图转码为 WebP 或采用局部裁切，图意与标注见正文。"]
-        active = [row for group in self.groups.values() for row in group]
+        active = [row for group in self.groups.values() for row in group] + self.superseded
         files = {self.directory / row["file"] for row in active if row.get("directory") != "figures"}
         for row in legacy_plates:
             name = row["file"]
