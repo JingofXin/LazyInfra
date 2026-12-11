@@ -61,11 +61,11 @@ main{min-width:0}
 .book-plate .plate-image{display:block;text-align:center;cursor:zoom-in}
 .reader .book-plate img{margin:0 auto;width:auto;height:auto;max-width:100%;max-height:38rem;object-fit:contain;background:white}
 .reader img[src="https://arxiv.org/html/2106.09685v2/figure1.svg"] { width: auto; }
-.book-plate figcaption,.frontispiece figcaption{font:.91rem/1.75 var(--sans);color:#4a4841;max-width:47rem;border-bottom:1px solid var(--line);margin:.65rem auto 0;padding:.45rem 0 .65rem}
+.book-plate figcaption,.frontispiece figcaption,.inline-diagram[id] figcaption{font:.91rem/1.75 var(--sans);color:#4a4841;max-width:47rem;border-bottom:1px solid var(--line);margin:.65rem auto 0;padding:.45rem 0 .65rem}
 .book-plate figcaption b{color:var(--teal);font-weight:650}
-.book-plate figcaption small{display:block;color:var(--muted);font-size:.78rem;line-height:1.55;margin-top:.25rem}
-.book-plate figcaption a{color:inherit}
-.book-plate figcaption .plate-zoom{font-size:.875rem;text-underline-offset:.15em}
+:is(.book-plate,.inline-diagram) figcaption small{display:block;color:var(--muted);font-size:.78rem;line-height:1.55;margin-top:.25rem}
+:is(.book-plate,.inline-diagram) figcaption a{color:inherit}
+:is(.book-plate,.inline-diagram) figcaption .plate-zoom{font-size:.875rem;text-underline-offset:.15em}
 .reader .topic-question{background:none;border:0;border-top:1px solid var(--line);border-radius:0}
 .reader .topic-question summary{padding:.72rem 0;color:var(--teal)}
 .reader .topic-question summary h3{font:600 1.02rem/1.6 var(--serif);display:inline;margin:0;color:var(--ink)}

@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">RMSNorm与LayerNorm调整尺度的区别</title>
+  <desc id="desc">用三组输入比较均方根缩放与减均值后的方差缩放。RMSNorm保持向量方向，LayerNorm去除共同偏移。示例固定epsilon零、gamma一、beta零。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="520" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">RMSNorm 调整幅度，LayerNorm 还减去共同偏移</text>
+  <rect x="40" y="132" width="480" height="365" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="170" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">RMSNorm：x ÷ 均方根</text>
+  <rect x="540" y="132" width="500" height="365" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="560" y="170" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">LayerNorm：(x − 均值) ÷ 标准差</text>
+  <text x="60" y="209" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">原始</text>
+  <text x="60" y="245" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">[3,4]</text>
+  <line x1="226" y1="237" x2="266" y2="237" stroke="#377BC4" stroke-width="2.5" fill="none" marker-end="url(#arrow-blue)" />
+  <text x="282" y="245" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="start">[0.849,1.131]</text>
+  <text x="560" y="209" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">原始</text>
+  <text x="560" y="245" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">[3,4]</text>
+  <line x1="726" y1="237" x2="766" y2="237" stroke="#258C83" stroke-width="2.5" fill="none" marker-end="url(#arrow-teal)" />
+  <text x="782" y="245" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#258C83" text-anchor="start">[−1,1]</text>
+  <text x="60" y="315" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">放大 10 倍</text>
+  <text x="60" y="351" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">[30,40]</text>
+  <line x1="226" y1="343" x2="266" y2="343" stroke="#377BC4" stroke-width="2.5" fill="none" marker-end="url(#arrow-blue)" />
+  <text x="282" y="351" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="start">[0.849,1.131]</text>
+  <text x="560" y="315" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">放大 10 倍</text>
+  <text x="560" y="351" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">[30,40]</text>
+  <line x1="726" y1="343" x2="766" y2="343" stroke="#258C83" stroke-width="2.5" fill="none" marker-end="url(#arrow-teal)" />
+  <text x="782" y="351" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#258C83" text-anchor="start">[−1,1]</text>
+  <text x="60" y="421" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">整体加 100</text>
+  <text x="60" y="457" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">[103,104]</text>
+  <line x1="226" y1="449" x2="266" y2="449" stroke="#377BC4" stroke-width="2.5" fill="none" marker-end="url(#arrow-blue)" />
+  <text x="282" y="457" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="start">[0.995,1.005]</text>
+  <text x="560" y="421" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">整体加 100</text>
+  <text x="560" y="457" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#304D63" text-anchor="start">[103,104]</text>
+  <line x1="726" y1="449" x2="766" y2="449" stroke="#258C83" stroke-width="2.5" fill="none" marker-end="url(#arrow-teal)" />
+  <text x="782" y="457" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#258C83" text-anchor="start">[−1,1]</text>
+</svg>

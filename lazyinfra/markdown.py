@@ -24,7 +24,8 @@ CAPTIONED_FIGURE = re.compile(
 def inline_diagram(match):
     image, name, caption = match.groups()
     return (f'<figure class="inline-diagram" id="diagram-{name}">{image}'
-            f'<figcaption>{caption}</figcaption></figure>')
+            f'<figcaption>{caption}<small><a class="plate-zoom" href="{name}.svg" target="_blank" '
+            f'rel="noopener" aria-label="查看插图大图，在新标签页打开">查看大图</a></small></figcaption></figure>')
 
 
 def captioned_figure(match):

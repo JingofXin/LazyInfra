@@ -105,7 +105,7 @@ def legacy_links(path, targets, source_links):
         redirects[f"part-{old}"] = f"contents.html#part-{part}"
     for old, new in data.get("source_links", {}).items():
         source_links[old] = targets[quote(new)]
-    return data["pages"], redirects, old_urls
+    return data["pages"], redirects, old_urls, data.get("plates", [])
 
 
 def subanchor(parent, title):
@@ -167,7 +167,7 @@ class Catalog:
         self.source_links = {slug + ".md": slug + ".html" for slug in self.sources}
         targets = self._index_headings()
         self._index_figures(targets, illustrations)
-        self.legacy_pages, self.redirects, self.old_urls = legacy_links(
+        self.legacy_pages, self.redirects, self.old_urls, self.legacy_plates = legacy_links(
             root / "web" / "legacy-links.json", targets, self.source_links
         )
 

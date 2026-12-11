@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 795" width="1080" height="795" role="img" aria-labelledby="title desc">
+  <title id="title">前向一致但梯度交换导致下一步不同</title>
+  <desc id="desc">线性层输入一二和三四、权重五六，输出十七三十九。正确上游二三得到梯度十一十六，交换上游三二得到九十四。学习率零点一更新后下次输出不同。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="795" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">当前输出相同，反向错误仍会改变下一次训练</text>
+  <text x="40" y="98" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">例：无偏置线性层；X 两行为 [1,2]、[3,4]，W = [5,6]ᵀ。</text>
+  <rect x="40" y="135" width="1000" height="90" rx="14" fill="#F7FAFC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="173" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#18354D" text-anchor="start">同一次前向：两条实现都得到 Y = [17,39]ᵀ</text>
+  <text x="60" y="207" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">只比较输出，会让下面的错误通过。</text>
+  <rect x="40" y="264" width="480" height="375" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="302" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">正确路径：G = [2,3]ᵀ</text>
+  <rect x="540" y="264" width="500" height="375" rx="14" fill="#FFF5E6" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="560" y="302" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#B26B16" text-anchor="start">错误路径：把 G 两行交换</text>
+  <text x="60" y="352" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#304D63" text-anchor="start">dW = [11,16]ᵀ</text>
+  <line x1="260" y1="369" x2="260" y2="394" stroke="#557084" stroke-width="2.5" fill="none" marker-end="url(#arrow-muted)" />
+  <text x="60" y="430" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#304D63" text-anchor="start">SGD 学习率 η = 0.1</text>
+  <line x1="260" y1="447" x2="260" y2="472" stroke="#557084" stroke-width="2.5" fill="none" marker-end="url(#arrow-muted)" />
+  <text x="60" y="508" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#304D63" text-anchor="start">新 W = [3.9,4.4]ᵀ</text>
+  <line x1="260" y1="525" x2="260" y2="550" stroke="#557084" stroke-width="2.5" fill="none" marker-end="url(#arrow-muted)" />
+  <text x="60" y="586" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#258C83" text-anchor="start">下一次 Y = [12.7,29.3]ᵀ</text>
+  <text x="560" y="352" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#304D63" text-anchor="start">G 错成 [3,2]ᵀ → dW = [9,14]ᵀ</text>
+  <line x1="760" y1="369" x2="760" y2="394" stroke="#557084" stroke-width="2.5" fill="none" marker-end="url(#arrow-muted)" />
+  <text x="560" y="430" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#304D63" text-anchor="start">同样使用 η = 0.1</text>
+  <line x1="760" y1="447" x2="760" y2="472" stroke="#557084" stroke-width="2.5" fill="none" marker-end="url(#arrow-muted)" />
+  <text x="560" y="508" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#304D63" text-anchor="start">新 W = [4.1,4.6]ᵀ</text>
+  <line x1="760" y1="525" x2="760" y2="550" stroke="#557084" stroke-width="2.5" fill="none" marker-end="url(#arrow-muted)" />
+  <text x="560" y="586" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#B26B16" text-anchor="start">下一次 Y = [13.3,30.7]ᵀ</text>
+  <rect x="40" y="676" width="1000" height="83" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="712" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="start">验收顺序：输出 → 输入与参数梯度 → 参数更新 → 下一次真实计算。</text>
+  <text x="60" y="745" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">使用不对称上游；全 1 上游无法发现“上游两行交换”这个错误。</text>
+</svg>

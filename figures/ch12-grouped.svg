@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 780" width="1080" height="780" role="img" aria-labelledby="title desc">
+  <title id="title">Grouped GEMM的专家行数与任务映射</title>
+  <desc id="desc">专家行数二、零、五，每行输入二和五。A权重一零得二，C权重零一得五。每tile两行生成四个任务，最后任务一行无效。两个持久CTA可先处理零一，再处理二三。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#557084" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="780" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">Grouped GEMM：先找有效行，再排分块任务</text>
+  <text x="40" y="98" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">每行输入 [2,5]，K = 2，N = 1；三个专家收到的行数为 [2,0,5]。</text>
+  <rect x="40" y="137" width="280" height="127" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="175" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">专家 A：2 行</text>
+  <text x="60" y="224" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">W = [1,0] → 输出 2</text>
+  <rect x="340" y="137" width="280" height="127" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="360" y="175" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">专家 B：0 行</text>
+  <text x="360" y="224" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">不产生任务，不读保留区</text>
+  <rect x="640" y="137" width="400" height="127" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="660" y="175" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">专家 C：5 行</text>
+  <text x="660" y="224" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">W = [0,1] → 输出 5</text>
+  <text x="40" y="312" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#18354D" text-anchor="start">每个 tile 最多负责两行：</text>
+  <rect x="40" y="340" width="235" height="190" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="378" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">任务 0</text>
+  <text x="56" y="418" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">A 行 0–1</text>
+  <text x="56" y="456" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#377BC4" text-anchor="start">输出 2，2</text>
+  <text x="56" y="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">全有效</text>
+  <rect x="295" y="340" width="235" height="190" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="315" y="378" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">任务 1</text>
+  <text x="311" y="418" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">C 行 0–1</text>
+  <text x="311" y="456" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#377BC4" text-anchor="start">输出 5，5</text>
+  <text x="311" y="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">全有效</text>
+  <rect x="550" y="340" width="235" height="190" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="570" y="378" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">任务 2</text>
+  <text x="566" y="418" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">C 行 2–3</text>
+  <text x="566" y="456" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#377BC4" text-anchor="start">输出 5，5</text>
+  <text x="566" y="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">全有效</text>
+  <rect x="805" y="340" width="235" height="190" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="825" y="378" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#377BC4" text-anchor="start">任务 3</text>
+  <text x="821" y="418" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">C 行 4 + 尾位</text>
+  <text x="821" y="456" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#377BC4" text-anchor="start">输出 5，屏蔽</text>
+  <text x="821" y="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#557084" text-anchor="start">只有一行有效</text>
+  <rect x="40" y="565" width="1000" height="125" rx="14" fill="#E9F6F3" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="60" y="603" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="start">两个 persistent CTA 的一种合法分工</text>
+  <text x="60" y="649" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#304D63" text-anchor="start">CTA 0：任务 0 → 任务 2        CTA 1：任务 1 → 任务 3</text>
+  <text x="40" y="739" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#557084" text-anchor="start">任务可静态或动态领取；每组仍读自己的权重，计时还要包含分发与恢复顺序。</text>
+</svg>

@@ -298,35 +298,6 @@
     "anchor_id": "fig-2-1-20"
   },
   {
-    "section": "12.1",
-    "heading": "从形状推出线性层",
-    "file": "r3-operators-linear-dependencies.svg",
-    "caption": "两 token、两输入通道、一个输出通道。dX 读取 G 与 W，dW 读取 G 与 X；两行的权重贡献 [2,4]ᵀ 和 [9,12]ᵀ 相加为 [11,16]ᵀ，偏置梯度为 5。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "取输入 [1,2]、[3,4]，共享权重列 [5,6]，偏置为零。前向得 17、39。上游为 2、3 时，权重第一项收 1×2+3×3=11，第二项收 2×2+4×3=16，偏置收 2+3=5。两行输入各自反传，得到 [10,12]、[15,18]。所以算权重梯度需要取得输入，算输入梯度需要取得该次前向的权重。",
-    "anchor_id": "fig-2-1-1",
-    "anchor_aliases": [
-      "fig-2-1-2"
-    ]
-  },
-  {
-    "section": "12.1",
-    "heading": "归一化的两种反向",
-    "file": "core-gen-2-1-2.webp",
-    "caption": "同一输入行的各通道共用一个逆均方根，改变一个通道也会改变同一行其他输出的归一化比例。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "RMSNorm 用一行特征的平方均值定尺度。",
-    "anchor_id": "fig-2-1-3"
-  },
-  {
     "section": "2.1",
     "heading": "SwiGLU",
     "file": "core-gen-2-1-4.webp",
@@ -399,19 +370,6 @@
     "alt": "两卡分别持有两个类别和一个类别。先统一最大值，再归约平移指数和与目标分数，最后各自形成本地梯度；三类概率为 1/6、1/3、1/2。"
   },
   {
-    "section": "12.2",
-    "heading": "反向保存值与存储寿命",
-    "file": "r4-operators-view-storage-lifetime.svg",
-    "caption": "左侧：保存 4 KiB view 仍让原 8 MiB 底层分配存活，直到最后引用释放。右侧：复制 4 KiB 为独立存储后，原分配在没有其他引用时可以释放；复制瞬间两块存储共存，整步峰值仍须实测。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "沿自动微分的依赖边确定反向会读取什么，再沿别名追到实际分配。两个引用共用一块存储时，删掉其一还不会释放内存。保留一小段视图也会留住整块缓冲区。结合分配器快照核对最后引用的释放时机，按存储归属计算峰值。",
-    "anchor_id": "fig-2-1-17"
-  },
-  {
     "section": "2.2",
     "heading": "同一行查询如何访问 KV",
     "file": "r3-operators-masked-kv-invariance.svg",
@@ -436,91 +394,6 @@
     "method": "svg",
     "anchor_text": "下图把同一查询位置 11 的滑窗、索引与递推三种方案并排画出",
     "anchor_id": "fig-2-2-6"
-  },
-  {
-    "section": "12.3",
-    "heading": "用实际 tile 估算资源和访存",
-    "file": "core-gen-2-3-1.webp",
-    "caption": "这个 2×2 输出 tile 由 A 的两行与 B 的两列相乘得到。每个输出元素沿共同的 6 个位置做乘加，B 底部两行虽用虚线绘制，也计入这 6 行。同一行块和列块可在 tile 内复用。增大输出 tile 可提高复用，也会增加寄存器与共享内存用量。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "插图先用",
-    "anchor_id": "fig-2-3-2"
-  },
-  {
-    "section": "12.3",
-    "heading": "线程块与 Triton program 怎样覆盖数据",
-    "file": "r4-operators-triton-tail-mask.svg",
-    "caption": "N=2050、BLOCK=1024 时有三个 program。最后一个只有位置 2048、2049 有效，其余 1022 个逻辑位置必须在加载和写回两侧以 offset<N 屏蔽；归约中的无效值另用相应中性值。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "Triton 是编写 GPU kernel 的工具",
-    "anchor_id": "fig-2-3-5",
-    "alt": "N=2050、BLOCK=1024 时有三个 program。最后一个只有位置 2048、2049 有效，其余 1022 个逻辑位置必须在加载和写回两侧以 offset<N 屏蔽；归约中的无效值另用相应中性值。"
-  },
-  {
-    "section": "12.3",
-    "heading": "同一个转置 tile 的 Padding 与 XOR Swizzle",
-    "file": "r2-operators-bank-addresses.svg",
-    "caption": "固定列 3 时，行跨度 32 的字地址 3、35、67 都命中 bank 3；填充到 33 后，字地址 3、36、69 分别命中 bank 3、4、5。左侧把不同地址的访问汇入同一个 bank，右侧分别落入不同 bank。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "大矩阵也可按 tile 连续读写全局的行，把转置的列读留在共享内存。图中的 32 字跨度使固定列的不同地址争用同一 bank。补到 33 后，每换一行 bank 号就进一格，逻辑列数与输出坐标照旧。若地址以字节计，先除以 4 换成字下标。同一个字可广播。",
-    "anchor_id": "fig-2-3-6",
-    "anchor_aliases": [
-      "fig-2-3-7"
-    ]
-  },
-  {
-    "section": "12.4",
-    "heading": "参考、真实回放与失败诊断",
-    "file": "r1-mo-parity.svg",
-    "caption": "通用算子替换验收图：参考与候选固定同一输入、参数和上游梯度，比较输出、输入梯度和参数梯度；mask、位置、随机状态仅在相应算子需要时固定。本节 RMSNorm 固定 X、γ、ε、D。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "让 R 与待测实现使用同一个 $X,\\gamma,\\epsilon,D$，分别比较 $Y,dX,d\\gamma$。",
-    "anchor_id": "fig-2-5-2",
-    "alt": "通用算子替换验收图：参考与候选固定同一输入、参数和上游梯度，比较输出、输入梯度和参数梯度；mask、位置、随机状态仅在相应算子需要时固定。本节 RMSNorm 固定 X、γ、ε、D。"
-  },
-  {
-    "section": "12.4",
-    "heading": "最小 CPU 参考与候选对照",
-    "file": "r4-operators-finite-difference-step.svg",
-    "caption": "中心差分方向导数误差随步长 h 的概念性趋势：h 太小时浮点舍入影响变大，太大时截断误差变大。曲线不是本节 RMSNorm 的实测数据，需在目标精度下扫描多个 h。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "具体只选输入方向 $d_x$ 或权重方向 $d_\\gamma$，固定另一组变量。",
-    "anchor_id": "fig-2-5-3",
-    "alt": "中心差分方向导数误差随步长 h 的概念性趋势：h 太小时浮点舍入影响变大，太大时截断误差变大。曲线不是本节 RMSNorm 的实测数据，需在目标精度下扫描多个 h。"
-  },
-  {
-    "section": "12.4",
-    "heading": "最小设备计时",
-    "file": "r4-operators-cross-stream-events.svg",
-    "caption": "S0 记录 start；S1 等 start 后执行 work 并记录 done1；S2 等 start 和 done1 后执行 read 并记录 done2；S0 等 done2 才记 end。少等一个完成事件就会把尚未结束的设备工作漏出计时窗口。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "跨流图用 S0 作计时流，S1 做 work，S2 在等 S1 的 `done1` 后做 read。",
-    "anchor_id": "fig-2-5-4",
-    "alt": "S0 记录 start；S1 等 start 后执行 work 并记录 done1；S2 等 start 和 done1 后执行 read 并记录 done2；S0 等 done2 才记 end。少等一个完成事件就会把尚未结束的设备工作漏出计时窗口。"
   },
   {
     "section": "6.1",
@@ -1178,20 +1051,6 @@
     "anchor_id": "fig-1-6-4"
   },
   {
-    "section": "12.1",
-    "heading": "归一化的两种反向",
-    "file": "r1-mo-norm-shift.svg",
-    "caption": "在相同仿射参数且 ε=0 的教学条件下，[3,4] 与 [103,104] 的 LayerNorm 输出相同，RMSNorm 输出不同。图中明确列出两种分母及结果。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "LayerNorm 先减行均值 $\\mu=\\operatorname{mean}_H(x)$，消去各通道共有的偏移",
-    "anchor_id": "fig-2-1-4",
-    "alt": "在相同仿射参数且 ε=0 的教学条件下，[3,4] 与 [103,104] 的 LayerNorm 输出相同，RMSNorm 输出不同。图中明确列出两种分母及结果。"
-  },
-  {
     "section": "2.2",
     "heading": "RoPE",
     "file": "r4-operators-rope-pair-layouts.svg",
@@ -1217,20 +1076,6 @@
     "method": "imagegen",
     "anchor_text": "目标落在第二张卡首行时，先判定本卡是否持有该类，再用全局 ID 减去本卡起始索引。若前向对齐但整行梯度和明显偏离零，检查是否有非目标卡也扣了一次一。把局部梯度沿词表轴拼回，逐类别对比，并覆盖跨分片目标、标签平滑和 ignore index。若参考语义排除词表补齐类，最大值、指数和与平滑类别计数都要采用同一词表范围。按有效监督 token 做全局平均时，分母按 DP 更新窗口统计。整个窗口无有效标签时，按训练契约处理。",
     "anchor_id": "fig-2-1-14"
-  },
-  {
-    "section": "12.3",
-    "heading": "全局访存与 sector",
-    "file": "r4-operators-global-sectors.svg",
-    "caption": "32 lane 各读 4 B：对齐连续访问覆盖 4 个 32 B sector，偏移 4 B 后覆盖 5 个；相隔 32 B 时覆盖 32 个。图计触及的 sector，不承诺一次 sector 就是一笔硬件事务。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "先数全局访问覆盖的 32 B 段",
-    "anchor_id": "fig-2-3-3",
-    "alt": "32 lane 各读 4 B：对齐连续访问覆盖 4 个 32 B sector，偏移 4 B 后覆盖 5 个；相隔 32 B 时覆盖 32 个。图计触及的 sector，不承诺一次 sector 就是一笔硬件事务。"
   },
   {
     "section": "6.3",
@@ -1900,23 +1745,9 @@
     "license": "Apache-2.0",
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
-    "anchor_text": "单核指标要分清对象。",
+    "anchor_text": "用下方 H100 上的 LayerNorm 截图练习",
     "anchor_id": "fig-2-3-1",
     "alt": "外部 H100 的 LayerNorm Nsight Compute 截图显示 Compute Throughput 24.06%、Memory/DRAM Throughput 78.13%；这些是相对峰值的吞吐率，不是本节算例的测量，也不能读成驻留 warp 比例。Occupancy 需另查。"
-  },
-  {
-    "section": "12.3",
-    "heading": "回到整步验收",
-    "file": "core-hf-torch-compile-triton-kernel.webp",
-    "caption": "外部向量实验的有效带宽（GB/s）随输入规模 N 变化；它不是本地训练步的毫秒延迟。比较本地候选时，须用同一工作量和读写字节口径另测。",
-    "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/torch-compile-triton-kernel.png",
-    "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
-    "license": "Apache-2.0",
-    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-    "method": "source",
-    "anchor_text": "比较改动前后的性能时",
-    "anchor_id": "fig-2-3-4",
-    "alt": "外部向量实验的有效带宽（GB/s）随输入规模 N 变化；它不是本地训练步的毫秒延迟。比较本地候选时，须用同一工作量和读写字节口径另测。"
   },
   {
     "section": "14.2",
@@ -1941,22 +1772,8 @@
     "license": "Apache-2.0",
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
-    "anchor_text": "替换算子要回答两个问题：同一次调用的数值是否对齐，以及实际训练步是否变快。逐项对照输出与梯度后再计时。读 profiler 时，先分清框架算子、设备 kernel 与整步的父子关系。",
+    "anchor_text": "先认出 `ProfilerStep` 整步",
     "anchor_id": "fig-2-5-1"
-  },
-  {
-    "section": "12.4",
-    "heading": "问：设备事件测了 kernel，为什么还要量 wall time？",
-    "file": "core-hf-a1_profile_trace.webp",
-    "caption": "外部 LayerNorm profiler 时间线，和正文 2→5→3 ms、并行 max(5,6) 两个教学数字无关。图用于配对 CPU 提交与 GPU 执行，定位排队或空闲；设备事件与整步墙钟须按各自边界量。",
-    "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/a1_profile_trace.png",
-    "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
-    "license": "Apache-2.0",
-    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-    "method": "source",
-    "anchor_text": "这两个算例分别是假设“2→5→3 顺序依赖”和“5、6 并行后汇合”",
-    "anchor_id": "fig-2-5-6",
-    "alt": "外部 LayerNorm profiler 时间线，和正文 2→5→3 ms、并行 max(5,6) 两个教学数字无关。图用于配对 CPU 提交与 GPU 执行，定位排队或空闲；设备事件与整步墙钟须按各自边界量。"
   },
   {
     "section": "6.1",
